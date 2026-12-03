@@ -30,6 +30,7 @@ const COMPONENTS = [
   "checkbox",
   "collapsible",
   "combobox",
+  "command",
   "dialog",
   "empty",
   "field",

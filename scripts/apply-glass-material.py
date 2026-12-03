@@ -499,6 +499,56 @@ def transform_combobox_chip(old: str) -> str:
     )
 
 
+def transform_command_root(old: str) -> str:
+    if "bg-glass-tint" in old or "backdrop-blur-glass" in old:
+        return old
+    keep = [
+        t
+        for t in old.split()
+        if not t.split(":")[-1].startswith("bg-popover")
+        and not t.split(":")[-1].startswith("text-popover")
+    ]
+    return (
+        "bg-glass-tint-strong text-popover-foreground border border-glass-border "
+        "supports-backdrop-filter:backdrop-blur-glass-strong shadow-glass-raised "
+        "reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none "
+        "contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none "
+        "contrast-more:border-foreground " + " ".join(keep)
+    )
+
+
+def transform_command_input_group(old: str) -> str:
+    if "bg-glass-tint" in old or "backdrop-blur-glass" in old:
+        return old
+    keep: list[str] = []
+    for t in old.split():
+        if "bg-input" in t or "border-input" in t:
+            continue
+        if t == "shadow-none!" or t.endswith(":shadow-none!"):
+            continue
+        keep.append(t)
+    return (
+        f"bg-glass-tint-subtle border-glass-border "
+        f"supports-backdrop-filter:backdrop-blur-glass shadow-glass {GLASS_FALLBACK} "
+        + " ".join(keep)
+    )
+
+
+def transform_command_item(old: str) -> str:
+    if "data-selected:bg-glass-tint" in old or "data-focused:bg-glass-tint" in old:
+        return old
+    out: list[str] = []
+    for t in old.split():
+        if "data-selected:bg-muted" in t:
+            out.append(t.replace("bg-muted", "bg-glass-tint"))
+            continue
+        if "data-focused:bg-muted" in t:
+            out.append(t.replace("bg-muted", "bg-glass-tint"))
+            continue
+        out.append(t)
+    return " ".join(out)
+
+
 TRANSFORMS = {
     "cn-button-variant-default": transform_button_default,
     "cn-button-variant-outline": transform_button_outline,
@@ -543,6 +593,11 @@ TRANSFORMS = {
     "cn-combobox-chips": transform_field_control,
     "cn-combobox-chip": transform_combobox_chip,
     "cn-combobox-separator": transform_combobox_separator,
+    "cn-command": transform_command_root,
+    "cn-command-input-group": transform_command_input_group,
+    "cn-command-separator": transform_combobox_separator,
+    "cn-command-item": transform_command_item,
+    "cn-command-item-aria": transform_command_item,
 }
 
 
