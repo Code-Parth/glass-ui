@@ -76,8 +76,10 @@ Recorded so migration can proceed. Revisit before publishing.
 | Fallbacks | `reduced-transparency` and `contrast-more` variants force opaque surfaces; `supports-backdrop-filter:` gates blur. No SVG displacement in the baseline. |
 | Consumer CSS | Installable components inline Tailwind from style maps; consumers still need the glass CSS variables (and the two custom variants) in their theme. Document beside init instructions before release. |
 | Browsers | Chromium is the verification browser in this environment. Safari and Firefox remain unchecked until available; record skips per component. |
-| First release scope | Prototype set first: `button`, `card`, `input`, `dialog`. Broader batches follow the checklist order after Gate 1–2. |
+| First release scope | Converted `bases/{base,radix,aria}` UI (checklist §§1–6) + shared style maps + tokens. Blocks inherit UI glass; block page scaffold restyle deferred. `new-york-v4` out of scope. |
+| Consumer theme | Required `--glass-*` vars + `reduced-transparency` / `contrast-more` variants — see `docs/glass-ui-consumer-theme.md`. |
 | Refraction | Deferred. Cursor SVG filter stays reference-only. |
+| Publish | Not in this PR. Gate 5 procedure recorded; publish only when explicitly requested. |
 
 ## Decisions still open
 

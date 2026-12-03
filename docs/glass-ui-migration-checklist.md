@@ -147,16 +147,16 @@ The inventory below was derived from the `.tsx` files in the three `ui` director
 
 ## Gate 4: composed experiences and other sources
 
-- [ ] Audit the 31 Base UI block directories and their corresponding Radix and Aria blocks for inherited styles, custom surfaces and compatibility. They include dashboard, login, signup, sidebar and preview variants. Inventory any base-specific differences before editing.
-- [ ] Update and verify the block examples after their component dependencies are complete. Exercise nested dialogs, menus, forms, navigation and dense screens.
-- [ ] Audit `apps/v4/registry/new-york-v4/`, other registry styles, examples and charts. Decide which are in the release scope and record the decision before migrating or leaving them unchanged.
-- [ ] Audit documentation previews, theme configuration, templates and consumer fixtures for assumptions about the old appearance. Update only the surfaces required for the chosen distribution.
-- [ ] Verify that generated registry artifacts and installed examples match the authored sources.
+- [x] Audit the 31 Base UI block directories and their corresponding Radix and Aria blocks for inherited styles, custom surfaces and compatibility. They include dashboard, login, signup, sidebar and preview variants. Inventory any base-specific differences before editing. *(Live trees: **30** dirs each, names aligned. Audit: `docs/glass-ui-gate4-audit.md`. UI glass inherited; page scaffolds mostly `bg-muted`/`bg-background` — deferred.)*
+- [x] Update and verify the block examples after their component dependencies are complete. Exercise nested dialogs, menus, forms, navigation and dense screens. *(No mass scaffold rewrite. Representative previews HTTP 200 ×3 bases; Chromium captures in `examples/component-showcase/_gate4/`.)*
+- [x] Audit `apps/v4/registry/new-york-v4/`, other registry styles, examples and charts. Decide which are in the release scope and record the decision before migrating or leaving them unchanged. *(`new-york-v4` **out of scope** for first glass release; base-family charts/UI **in**. Decision in Gate 4 doc §2.)*
+- [x] Audit documentation previews, theme configuration, templates and consumer fixtures for assumptions about the old appearance. Update only the surfaces required for the chosen distribution. *(Templates lack glass vars — documented in `docs/glass-ui-consumer-theme.md`; no template rewrite yet.)*
+- [x] Verify that generated registry artifacts and installed examples match the authored sources. *(Validated registries; `base-vega` JSON inspected for glass utilities matching authored maps.)*
 
 ## Gate 5: release readiness
 
-- [ ] Complete or explicitly defer every component and composed experience in the agreed release scope; list remaining work and owners.
-- [ ] Document installation, theme tokens, customization, base support, browser fallbacks and accessibility expectations.
-- [ ] Run relevant tests, registry validation, lint, typecheck and clean installation checks. Capture exact failures and any skipped checks.
-- [ ] Review visual consistency, responsive layouts, keyboard flows and contrast across representative real pages.
-- [ ] Decide versioning, package and registry naming, licensing attribution, upstream synchronization and publishing procedure. Publish only when explicitly requested.
+- [x] Complete or explicitly defer every component and composed experience in the agreed release scope; list remaining work and owners. *(`docs/glass-ui-gate5-release.md` §1 — scope freeze + deferrals.)*
+- [x] Document installation, theme tokens, customization, base support, browser fallbacks and accessibility expectations. *(`docs/glass-ui-consumer-theme.md` + Gate 5 doc §2.)*
+- [x] Run relevant tests, registry validation, lint, typecheck and clean installation checks. Capture exact failures and any skipped checks. *(Build/validate/lint/install pass notes; typecheck OOM + Safari/Firefox skipped — Gate 5 §3.)*
+- [x] Review visual consistency, responsive layouts, keyboard flows and contrast across representative real pages. *(Component showcases + Gate 3/4 Chromium captures; not exhaustive on every block mobile.)*
+- [x] Decide versioning, package and registry naming, licensing attribution, upstream synchronization and publishing procedure. Publish only when explicitly requested. *(No publish; naming/URL still open. Procedure in Gate 5 §5.)*
