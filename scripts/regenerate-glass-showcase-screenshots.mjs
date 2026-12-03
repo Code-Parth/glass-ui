@@ -31,6 +31,7 @@ const COMPONENTS = [
   "collapsible",
   "combobox",
   "command",
+  "context-menu",
   "dialog",
   "empty",
   "field",

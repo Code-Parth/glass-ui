@@ -129,24 +129,62 @@ def transform_input(old: str) -> str:
     return glass + " " + " ".join(keep)
 
 
+def _strip_dialog_overlay_glass(tokens: list[str]) -> list[str]:
+    drop = {
+        "bg-glass-overlay",
+        "supports-backdrop-filter:backdrop-blur-glass",
+        "reduced-transparency:bg-black/50",
+        "reduced-transparency:backdrop-blur-none",
+    }
+    return [t for t in tokens if t not in drop and not t.startswith("bg-black")]
+
+
 def transform_dialog_overlay(old: str) -> str:
-    tokens = [t for t in old.split() if not t.startswith("bg-black")]
+    rest = _strip_dialog_overlay_glass(old.split())
     return (
         "bg-glass-overlay supports-backdrop-filter:backdrop-blur-glass "
         "reduced-transparency:bg-black/50 reduced-transparency:backdrop-blur-none "
-        + " ".join(tokens)
+        + " ".join(rest)
     )
 
 
-def transform_dialog_content(old: str) -> str:
+def _strip_dialog_content_glass(tokens: list[str]) -> list[str]:
+    drop = {
+        "bg-glass-tint-strong",
+        "text-popover-foreground",
+        "border",
+        "border-glass-border",
+        "supports-backdrop-filter:backdrop-blur-glass-strong",
+        "shadow-glass-raised",
+        "reduced-transparency:bg-glass-opaque",
+        "reduced-transparency:backdrop-blur-none",
+        "contrast-more:bg-glass-opaque",
+        "contrast-more:backdrop-blur-none",
+        "contrast-more:border-foreground",
+    }
     keep = []
-    for t in old.split():
+    for t in tokens:
         bare = t.split(":")[-1]
+        if t in drop:
+            continue
         if bare.startswith("bg-popover") or bare.startswith("text-popover"):
+            continue
+        if bare.startswith("bg-glass") or bare.startswith("shadow-glass"):
             continue
         if bare.startswith("ring-foreground") or bare == "ring-1":
             continue
+        if t.startswith("supports-backdrop-filter:backdrop-blur-glass"):
+            continue
+        if t.startswith(("reduced-transparency:", "contrast-more:")) and (
+            "glass" in t or "backdrop-blur-none" in t or t.endswith("border-foreground")
+        ):
+            continue
         keep.append(t)
+    return keep
+
+
+def transform_dialog_content(old: str) -> str:
+    keep = _strip_dialog_content_glass(old.split())
     glass = (
         "bg-glass-tint-strong text-popover-foreground border border-glass-border "
         "supports-backdrop-filter:backdrop-blur-glass-strong shadow-glass-raised "
@@ -598,6 +636,11 @@ TRANSFORMS = {
     "cn-command-separator": transform_combobox_separator,
     "cn-command-item": transform_command_item,
     "cn-command-item-aria": transform_command_item,
+    "cn-context-menu-content": transform_combobox_content,
+    "cn-context-menu-content-aria": transform_combobox_content,
+    "cn-context-menu-sub-content": transform_combobox_content,
+    "cn-context-menu-sub-content-aria": transform_combobox_content,
+    "cn-context-menu-separator": transform_combobox_separator,
 }
 
 
