@@ -2,6 +2,8 @@
 
 This is the working tracker for the complete registry conversion. All items start open; the repository has not yet been converted. The visual and technical direction is in [the conversion plan](glass-ui-conversion.md). The reference implementation is in `examples/glass-cursor-reference/`.
 
+For the execution prompt, see [the agent prompt](glass-ui-agent-prompt.md). Component demo and screenshot records belong in `examples/component-showcase/` as described in its README.
+
 ## How to use this tracker
 
 - Work through the gates in order. The first four components are a prototype: approve their material and integration before converting the rest.

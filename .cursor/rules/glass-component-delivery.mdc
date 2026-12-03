@@ -1,0 +1,13 @@
+---
+description: Deliver each glass component with a state demo, review artifacts and an isolated commit when requested
+globs: apps/v4/registry/bases/**
+alwaysApply: false
+---
+
+# Component delivery
+
+- Follow `docs/glass-ui-migration-checklist.md` and `examples/component-showcase/README.md` for every migrated component.
+- Build or update runnable demos in the existing example system for each applicable base. Show variants and applicable interaction states, with light and dark themes and representative backgrounds.
+- Create `examples/component-showcase/<component>/README.md` linking to real sources and demos, listing verified states, environments, limitations and capture instructions. Save real screenshots in its `screenshots/` directory; never substitute mock output for a captured demo.
+- Verify functionality, accessibility, appearance and registry installation as specified in the checklist. Record skipped checks and do not mark incomplete work done.
+- When the user requests per-component commits, finish and verify one component across its applicable bases, update its checklist and artifacts, inspect the staged diff, then commit that component before starting the next. Keep unrelated or pre-existing changes out of the commit. Never commit to main unless explicitly authorized.

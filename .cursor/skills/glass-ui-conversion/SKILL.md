@@ -10,7 +10,8 @@ description: Converts shadcn registry components to the project's glass visual s
 3. Apply the approved semantic glass tokens and established component patterns. Use CSS layers for tint, blur, highlight, bevel and shadow; keep content clear and overlays non-interactive.
 4. Cover relevant interaction states, keyboard focus and accessible names. Provide reduced-transparency, high-contrast, reduced-motion and unsupported-filter fallbacks.
 5. Update matching variants and examples. Edit source rather than generated styles. Avoid new dependencies or refraction effects without a demonstrated need and compatibility checks.
-6. Run the applicable checks in the plan, including registry generation and a clean consumer installation when registry output changes. Inspect representative light, dark and busy backgrounds and report anything not verified.
+6. Follow `.cursor/rules/glass-component-delivery.mdc` and `examples/component-showcase/README.md` for runnable state demos and captured review artifacts.
+7. Run the applicable checks in the plan, including registry generation and a clean consumer installation when registry output changes. Inspect representative light, dark and busy backgrounds and report anything not verified.
 
 If the visual tokens or distribution decision are not yet established, create or refine the four-component prototype described in the plan before converting the library broadly.
 
