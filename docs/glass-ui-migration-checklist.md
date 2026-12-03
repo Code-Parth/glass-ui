@@ -82,7 +82,7 @@ The inventory below was derived from the `.tsx` files in the three `ui` director
 | `collapsible` | [x] | [x] | [x] | Behavior primitive; no glass surface. Showcase: `examples/component-showcase/collapsible/`. |
 | `empty` | [x] | [x] | [x] | Glass dashed panel via cn-empty. Showcase: `examples/component-showcase/empty/`. |
 | `item` | [x] | [x] | [x] | Glass borders/muted fills via cn-item*. Showcase: `examples/component-showcase/item/`. |
-| `kbd` | [ ] | [ ] | [ ] | |
+| `kbd` | [x] | [x] | [x] | Glass chip via cn-kbd. Showcase: `examples/component-showcase/kbd/`. |
 | `progress` | [ ] | [ ] | [ ] | |
 | `separator` | [ ] | [ ] | [ ] | |
 | `skeleton` | [ ] | [ ] | [ ] | |
