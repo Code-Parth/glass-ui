@@ -60,7 +60,7 @@ The inventory below was derived from the `.tsx` files in the three `ui` director
 | `label` | [x] | [x] | [x] | Typography-only; no glass surface. Showcase: `examples/component-showcase/label/`. |
 | `field` | [x] | [x] | [x] | Choice-card glass via `cn-field-label`; separator chip `bg-glass-opaque`. Showcase: `examples/component-showcase/field/`. |
 | `input-group` | [x] | [x] | [x] | Glass shell via `cn-input-group`. Showcase: `examples/component-showcase/input-group/`. |
-| `input-otp` | [ ] | [ ] | [ ] | |
+| `input-otp` | [x] | [x] | [x] | Glass slots via `cn-input-otp-slot`. Showcase: `examples/component-showcase/input-otp/`. |
 | `textarea` | [ ] | [ ] | [ ] | |
 | `native-select` | [ ] | [ ] | [ ] | |
 | `checkbox` | [ ] | [ ] | [ ] | |
