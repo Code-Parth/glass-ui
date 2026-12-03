@@ -393,6 +393,41 @@ def transform_accordion_item(old: str) -> str:
     return " ".join(keep)
 
 
+def transform_alert_root(old: str) -> str:
+    if "border-glass-border" in old:
+        return old
+    out: list[str] = []
+    for t in old.split():
+        out.append(t)
+        if t == "border":
+            out.append("border-glass-border")
+    return " ".join(out)
+
+
+def transform_alert_variant(old: str) -> str:
+    if "bg-glass-tint" in old or "backdrop-blur-glass" in old:
+        return old
+    keep = [
+        t
+        for t in old.split()
+        if not t.startswith("bg-card") and not t.split(":")[-1].startswith("bg-card")
+    ]
+    return (
+        f"bg-glass-tint border-glass-border supports-backdrop-filter:backdrop-blur-glass "
+        f"shadow-glass {GLASS_FALLBACK} contrast-more:border-foreground " + " ".join(keep)
+    )
+
+
+def transform_alert_dialog_media(old: str) -> str:
+    if "bg-glass-tint" in old:
+        return old
+    keep = [t for t in old.split() if t != "bg-muted" and not t.startswith("bg-muted")]
+    return (
+        f"bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass {GLASS_FALLBACK} "
+        + " ".join(keep)
+    )
+
+
 TRANSFORMS = {
     "cn-button-variant-default": transform_button_default,
     "cn-button-variant-outline": transform_button_outline,
@@ -414,6 +449,14 @@ TRANSFORMS = {
     "cn-input-otp-slot": transform_field_control,
     "cn-accordion": transform_accordion_shell,
     "cn-accordion-item": transform_accordion_item,
+    "cn-alert": transform_alert_root,
+    "cn-alert-variant-default": transform_alert_variant,
+    "cn-alert-variant-destructive": transform_alert_variant,
+    "cn-alert-dialog-overlay": transform_dialog_overlay,
+    "cn-alert-dialog-content": transform_dialog_content,
+    "cn-alert-dialog-overlay-aria": transform_dialog_overlay,
+    "cn-alert-dialog-content-aria": transform_dialog_content,
+    "cn-alert-dialog-media": transform_alert_dialog_media,
     "cn-checkbox": transform_checkbox_like,
     "cn-radio-group-item": transform_checkbox_like,
     "cn-switch": transform_switch,

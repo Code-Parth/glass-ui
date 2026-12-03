@@ -75,7 +75,7 @@ The inventory below was derived from the `.tsx` files in the three `ui` director
 | Component | Base UI | Radix | Aria | Notes |
 | --- | --- | --- | --- | --- |
 | `accordion` | [x] | [x] | [x] | Glass shell/items via style maps + bordered demos. Showcase: `examples/component-showcase/accordion/`. |
-| `alert` | [ ] | [ ] | [ ] | |
+| `alert` | [x] | [x] | [x] | Glass card via alert variants. Showcase: `examples/component-showcase/alert/`. |
 | `alert-dialog` | [ ] | [ ] | [ ] | |
 | `avatar` | [ ] | [ ] | [ ] | |
 | `badge` | [ ] | [ ] | [ ] | |
