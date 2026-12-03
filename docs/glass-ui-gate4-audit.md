@@ -30,7 +30,7 @@ Custom classes still present in block sources (Base scan; Radix/Aria similar):
 | `bg-card` | 4 | Occasional local panels |
 | `shadow-xs` | 1 | Legacy elevation |
 
-**Decision for first glass release:** do **not** mass-rewrite block page scaffolds. UI-level glass is the product surface; page `bg-muted` / `bg-background` remain layout contrast. Optional block-scaffold glass pass is deferred (listed under Gate 5 remaining work).
+**Decision for first glass release:** originally deferred scaffold restyle. **Superseded:** remaining-work pass glassified decorative `bg-muted` / page `bg-background` scaffolds across bases (with contrast / reduced-transparency fallbacks).
 
 ### Verification
 
@@ -44,17 +44,17 @@ Custom classes still present in block sources (Base scan; Radix/Aria similar):
 | --- | --- | --- |
 | `apps/v4/registry/bases/{base,radix,aria}` | Converted UI + blocks + examples | **In scope** |
 | `apps/v4/registry/styles/style-*.css` | Shared glass `cn-*` maps | **In scope** |
-| `apps/v4/registry/new-york-v4/` | Legacy parallel UI (~61), blocks (~27), charts (~70), examples (~239) | **Out of scope** — leave unchanged; do not migrate in this PR |
-| Charts | Base-family `chart` UI converted; `new-york-v4/charts` deferred with that tree | Base chart **in**; NY charts **out** |
+| `apps/v4/registry/new-york-v4/` | Legacy parallel UI (~61), blocks (~27), charts (~70), examples (~239) | **Glass-aligned (first cut)** in remaining-work pass — UI surfaces + block/chart scaffolds; site chrome moved off this tree onto `styles/radix-nova` |
+| Charts | Base-family `chart` UI converted; NY charts inherit glassified NY `chart` UI + scaffold pass | Base chart **in**; NY charts **partially glass** |
 
-Rationale: glass work targets the multi-base (`base`/`radix`/`aria`) + style-map pipeline. Migrating `new-york-v4` would duplicate effort and confuse distribution until naming/publish decisions land.
+Rationale: glass work primarily targets the multi-base (`base`/`radix`/`aria`) + style-map pipeline. NY was later glass-aligned so docs examples/charts that still resolve through that tree are not solid-only.
 
 ## 3. Docs, themes, templates, fixtures
 
 | Area | Finding | Action |
 | --- | --- | --- |
 | Docs site (`apps/v4`) | Uses `glass-tokens.css` via `globals.css` | Keep |
-| Templates (`templates/*`) | Consumer `globals.css` / `index.css` lack `--glass-*` | Document required snippet (`docs/glass-ui-consumer-theme.md`); no template rewrite until distribution choice |
+| Templates (`templates/*`) | Consumer `globals.css` / `index.css` lacked `--glass-*` | Injected `glass-tokens.css` into template CSS entrypoints (remaining-work pass); see also `docs/glass-ui-consumer-theme.md` |
 | `packages/tests` fixtures | Install paths work with local `base-vega` JSON (Gate 3) | Same theme-var requirement |
 | Theme config | Semantic tokens live in app theme + glass overlay vars | No old solid-only assumption changes beyond glass docs |
 
@@ -68,4 +68,4 @@ After `pnpm --filter=v4 registry:build --style all` (Gate 3) and ongoing builds:
 
 ## Outcome
 
-Gate 4 complete for audit + scope decisions + representative verification. Block scaffold restyle and `new-york-v4` migration explicitly deferred.
+Gate 4 complete for audit + scope decisions + representative verification. Block scaffold restyle and `new-york-v4` glass alignment completed in the later remaining-work pass (see `docs/glass-ui-remaining-work.md`).

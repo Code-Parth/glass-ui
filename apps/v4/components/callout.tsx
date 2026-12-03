@@ -4,7 +4,7 @@ import {
   Alert,
   AlertDescription,
   AlertTitle,
-} from "@/registry/new-york-v4/ui/alert"
+} from "@/styles/radix-nova/ui/alert"
 
 export function Callout({
   title,

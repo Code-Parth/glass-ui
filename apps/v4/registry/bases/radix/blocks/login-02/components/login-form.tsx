@@ -30,7 +30,7 @@ export function LoginForm({
             type="email"
             placeholder="m@example.com"
             required
-            className="bg-background"
+            className="bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass contrast-more:bg-background contrast-more:backdrop-blur-none reduced-transparency:bg-background reduced-transparency:backdrop-blur-none"
           />
         </Field>
         <Field>
@@ -47,7 +47,7 @@ export function LoginForm({
             id="password"
             type="password"
             required
-            className="bg-background"
+            className="bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass contrast-more:bg-background contrast-more:backdrop-blur-none reduced-transparency:bg-background reduced-transparency:backdrop-blur-none"
           />
         </Field>
         <Field>

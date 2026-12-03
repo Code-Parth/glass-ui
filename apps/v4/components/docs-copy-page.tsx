@@ -3,20 +3,20 @@
 import { IconCheck, IconChevronDown, IconCopy } from "@tabler/icons-react"
 
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard"
-import { Button } from "@/registry/new-york-v4/ui/button"
+import { Button } from "@/styles/radix-nova/ui/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/registry/new-york-v4/ui/dropdown-menu"
+} from "@/styles/radix-nova/ui/dropdown-menu"
 import {
   Popover,
   PopoverAnchor,
   PopoverContent,
   PopoverTrigger,
-} from "@/registry/new-york-v4/ui/popover"
-import { Separator } from "@/registry/new-york-v4/ui/separator"
+} from "@/styles/radix-nova/ui/popover"
+import { Separator } from "@/styles/radix-nova/ui/separator"
 
 function getPromptUrl(baseURL: string, url: string) {
   return `${baseURL}?q=${encodeURIComponent(
@@ -202,7 +202,7 @@ export function DocsCopyPage({ page, url }: { page: string; url: string }) {
           {trigger}
         </PopoverTrigger>
         <PopoverContent
-          className="w-52 origin-center! rounded-lg bg-background/70 p-1 shadow-none backdrop-blur-sm dark:bg-background/60"
+          className="w-52 origin-center! rounded-lg border border-glass-border bg-glass-tint-strong p-1 shadow-glass supports-backdrop-filter:backdrop-blur-glass contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none"
           align="start"
         >
           {Object.entries(menuItems).map(([key, value]) => (

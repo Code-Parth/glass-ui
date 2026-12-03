@@ -9,7 +9,7 @@ Preparation record for the glass conversion. **Do not publish** until explicitly
 - Semantic glass tokens: `apps/v4/app/glass-tokens.css`
 - Shared style maps: `apps/v4/registry/styles/style-*.css`
 - UI components under `apps/v4/registry/bases/{base,radix,aria}/ui` per checklist Sections 1–6
-- Composed blocks that inherit those UI components (verified Gate 4; scaffold restyle deferred)
+- Composed blocks that inherit those UI components (verified Gate 4; scaffolds glassified in remaining-work pass)
 - Showcases: `examples/component-showcase/`
 - Verification: Gates 3–4 docs
 
@@ -19,7 +19,7 @@ Preparation record for the glass conversion. **Do not publish** until explicitly
 | --- | --- |
 | Safari / Firefox visual sign-off | Needs those browsers |
 | Full `tsc` typecheck green under default heap | Re-run with larger Node heap before tag |
-| Block page scaffold mass restyle (`bg-muted` → glass) | Optional polish |
+| Block page scaffold mass restyle (`bg-muted` → glass) | Done (remaining-work pass) |
 | `apps/v4/registry/new-york-v4/**` | Out of first glass release |
 | Template globals auto-injection of glass tokens | After distribution URL/name decision |
 | Public package rename / registry URL | Still open |

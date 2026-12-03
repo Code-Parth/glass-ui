@@ -2,7 +2,7 @@
 
 import { Area, AreaChart, Line, LineChart } from "recharts"
 
-import { Button } from "@/registry/new-york-v4/ui/button"
+import { Button } from "@/styles/radix-nova/ui/button"
 import {
   Card,
   CardAction,
@@ -10,11 +10,11 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/registry/new-york-v4/ui/card"
+} from "@/styles/radix-nova/ui/card"
 import {
   ChartContainer,
   type ChartConfig,
-} from "@/registry/new-york-v4/ui/chart"
+} from "@/styles/radix-nova/ui/chart"
 
 const data = [
   {

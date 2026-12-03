@@ -34,10 +34,10 @@ import { UpcomingPayments } from "@/registry/bases/radix/blocks/preview-02/cards
 
 export default function Preview02Example() {
   return (
-    <div className="overflow-x-auto overflow-y-hidden bg-muted contain-[paint] [--gap:--spacing(4)] 3xl:[--gap:--spacing(12)] md:[--gap:--spacing(10)] dark:bg-background style-lyra:md:[--gap:--spacing(6)] style-mira:md:[--gap:--spacing(6)]">
+    <div className="overflow-x-auto overflow-y-hidden bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass contrast-more:bg-muted contrast-more:backdrop-blur-none reduced-transparency:bg-muted reduced-transparency:backdrop-blur-none contain-[paint] [--gap:--spacing(4)] 3xl:[--gap:--spacing(12)] md:[--gap:--spacing(10)] dark:bg-glass-tint-subtle dark:supports-backdrop-filter:backdrop-blur-glass dark:contrast-more:bg-background dark:contrast-more:backdrop-blur-none dark:reduced-transparency:bg-background dark:reduced-transparency:backdrop-blur-none style-lyra:md:[--gap:--spacing(6)] style-mira:md:[--gap:--spacing(6)]">
       <div className="flex w-full min-w-max justify-center">
         <div
-          className="grid w-[2400px] grid-cols-7 items-start gap-(--gap) bg-muted p-(--gap) md:w-[3000px] dark:bg-background style-lyra:md:w-[2600px] style-mira:md:w-[2600px] *:[div]:gap-(--gap)"
+          className="grid w-[2400px] grid-cols-7 items-start gap-(--gap) bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass contrast-more:bg-muted contrast-more:backdrop-blur-none reduced-transparency:bg-muted reduced-transparency:backdrop-blur-none p-(--gap) md:w-[3000px] dark:bg-glass-tint-subtle dark:supports-backdrop-filter:backdrop-blur-glass dark:contrast-more:bg-background dark:contrast-more:backdrop-blur-none dark:reduced-transparency:bg-background dark:reduced-transparency:backdrop-blur-none style-lyra:md:w-[2600px] style-mira:md:w-[2600px] *:[div]:gap-(--gap)"
           data-slot="capture-target"
         >
           <div className="flex flex-col p-1 [contain-intrinsic-size:380px_1200px] [content-visibility:auto]">

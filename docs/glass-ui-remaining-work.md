@@ -34,29 +34,27 @@ There is **no glass section in the public docs site** (`apps/v4/content/docs`).
 
 ## Elements still needing glass conversion
 
-### A. Docs / marketing site chrome (high impact on “does the site look glass?”)
+### A. Docs / marketing site chrome — **done (this pass)**
 
-~**45** files under `apps/v4/components/` still import `@/registry/new-york-v4/ui/*` (non-glass), including:
+Site chrome and examples under `apps/v4/components/` + `apps/v4/app/(app)/…` now import `@/styles/radix-nova/ui/*` (glass) instead of `@/registry/new-york-v4/ui/*`.
 
-`command-menu`, `docs-sidebar`, `docs-breadcrumb`, `docs-toc`, `docs-copy-page`, `site-header`, `mobile-nav`, `theme-customizer`, `block-viewer`, chart tooling, copy buttons, etc.
+Glassified shells include `site-header`, `command-menu`, `mobile-nav`, `docs-toc`, `docs-copy-page`, `block-viewer`, dashboard `site-header`, and related surfaces (`bg-glass-tint-*` + blur fallbacks).
 
-Also hard-coded `bg-background` / `bg-muted` / `bg-card` in several of those shells.
+`apps/v4/components.json` `aliases.ui` → `@/styles/radix-nova/ui`.
 
-**Convert by:** point imports to `bases/base` (or active docs base) + glass style maps, or re-skin local chrome with glass tokens.
+### B. Block page scaffolds — **done (this pass)**
 
-### B. Block page scaffolds (deferred Gate 4)
+Batch restyle across `bases/{base,radix,aria}/blocks`: decorative `bg-muted` / `bg-muted/50` / page `bg-background` → glass tint + blur with contrast / reduced-transparency fallbacks. Interactive `hover:` / `aria-expanded:` variants left alone.
 
-30 block dirs × 3 bases. UI inside blocks already inherits glass; many pages still use `bg-muted` / `bg-background` wrappers (~93 `bg-muted` hits in base blocks alone).
+### C. `new-york-v4` registry — **done (this pass, first cut)**
 
-**Optional polish:** restyle scaffolds to `bg-glass-tint-*` where they are decorative surfaces.
+- **UI:** glass surface/overlay/button/input/menu patterns applied to NY UI TSX (sizing/API preserved). Structural primitives without fills (e.g. `aspect-ratio`, `label`, `direction`) unchanged.
+- **Blocks / charts:** scaffold `bg-muted` / `bg-background` glassified like bases.
+- Examples under `new-york-v4/examples` largely inherit UI glass; not every example shell was rewritten.
 
-### C. `new-york-v4` registry (explicitly out of first release)
+### D. Templates & fixtures — **done (this pass)**
 
-~61 UI, ~27 blocks, ~70 charts, ~239 examples — **unchanged / non-glass**. Site chrome still depends on this tree heavily.
-
-### D. Templates & fixtures
-
-`templates/*` globals lack `--glass-*`. Documented only; not injected.
+`templates/*/…` CSS entrypoints now include the contents of `apps/v4/app/glass-tokens.css` (`--glass-*` + `@theme` + dark + custom variants).
 
 ### E. Verification leftovers
 
@@ -64,14 +62,13 @@ Also hard-coded `bg-background` / `bg-muted` / `bg-card` in several of those she
 - `pnpm --filter=v4 typecheck` (OOM under default heap)
 - Forced `prefers-reduced-transparency` / `prefers-contrast` screenshots
 - Package/registry naming + publish (not requested)
+- Public `/docs` glass theming page (see documentation gaps above)
 
 ## Suggested next conversion order
 
 1. **Public glass docs** (theming + install) — unblocks consumers locally  
-2. **Docs site chrome** (`command-menu`, header, docs sidebar/toc) — site reads as glass  
-3. **Remaining `apps/v4/components` off `new-york-v4`**  
-4. **Block scaffolds** (batch script)  
-5. **`new-york-v4` / charts** only if that registry stays in distribution  
+2. Visual QA of `/docs` chrome + a few block previews after this pass  
+3. Optional polish on remaining NY examples / structural components  
 
 ## Quick local check
 
@@ -79,6 +76,6 @@ Also hard-coded `bg-background` / `bg-muted` / `bg-card` in several of those she
 pnpm build:packages && pnpm --filter=v4 dev
 # Glass registry demos:
 open http://localhost:4000/preview/base/button-example?style=vega
-# Docs site still largely New York chrome:
+# Docs site chrome should now use glass radix-nova:
 open http://localhost:4000/docs
 ```
