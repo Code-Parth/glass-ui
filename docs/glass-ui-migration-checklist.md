@@ -68,7 +68,7 @@ The inventory below was derived from the `.tsx` files in the three `ui` director
 | `switch` | [x] | [x] | [x] | Glass unchecked track via cn-switch. Showcase: examples/component-showcase/switch/. |
 | `slider` | [x] | [x] | [x] | Glass track/thumb via cn-slider-*. Showcase: examples/component-showcase/slider/. |
 | `toggle` | [x] | [x] | [x] | Glass outline/pressed via cn-toggle*. Showcase: examples/component-showcase/toggle/. |
-| `toggle-group` | [ ] | [ ] | [ ] | |
+| `toggle-group` | [x] | [x] | [x] | Glass group/on-state via cn-toggle-group*. Showcase: examples/component-showcase/toggle-group/. |
 
 ### 3. Surfaces and feedback
 
