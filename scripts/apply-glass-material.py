@@ -218,6 +218,35 @@ def transform_field_label(old: str) -> str:
     return " ".join(out)
 
 
+def transform_field_control(old: str) -> str:
+    """Shared glass field surface for input-group, textarea, native-select, otp slots."""
+    if "bg-glass-tint-subtle" in old or "backdrop-blur-glass" in old:
+        return old
+    keep: list[str] = []
+    for t in old.split():
+        bare = t.split(":")[-1]
+        if "bg-input" in bare or re.search(r"(^|:)bg-input", t):
+            continue
+        if bare == "bg-transparent" or t.endswith(":bg-transparent") or t == "bg-transparent":
+            continue
+        if t == "shadow-xs" or t.endswith(":shadow-xs"):
+            continue
+        if bare == "border-input" or t in (
+            "border-input",
+            "dark:border-input",
+            "border-transparent",
+        ):
+            continue
+        if "hover:bg-input" in t:
+            continue
+        keep.append(t)
+    return (
+        f"bg-glass-tint-subtle border-glass-border "
+        f"supports-backdrop-filter:backdrop-blur-glass shadow-glass {GLASS_FALLBACK} "
+        + " ".join(keep)
+    )
+
+
 TRANSFORMS = {
     "cn-button-variant-default": transform_button_default,
     "cn-button-variant-outline": transform_button_outline,
@@ -233,6 +262,10 @@ TRANSFORMS = {
     "cn-button-group-text": transform_button_group_text,
     "cn-button-group-separator": transform_button_group_separator,
     "cn-field-label": transform_field_label,
+    "cn-input-group": transform_field_control,
+    "cn-textarea": transform_field_control,
+    "cn-native-select": transform_field_control,
+    "cn-input-otp-slot": transform_field_control,
 }
 
 
