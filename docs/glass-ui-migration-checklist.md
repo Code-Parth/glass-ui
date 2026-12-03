@@ -85,7 +85,7 @@ The inventory below was derived from the `.tsx` files in the three `ui` director
 | `kbd` | [x] | [x] | [x] | Glass chip via cn-kbd. Showcase: `examples/component-showcase/kbd/`. |
 | `progress` | [x] | [x] | [x] | Glass track via cn-progress*. Showcase: `examples/component-showcase/progress/`. |
 | `separator` | [x] | [x] | [x] | Hairline bg-glass-border via cn-separator. Showcase: `examples/component-showcase/separator/`. |
-| `skeleton` | [ ] | [ ] | [ ] | |
+| `skeleton` | [x] | [x] | [x] | Glass placeholder via cn-skeleton. Showcase: `examples/component-showcase/skeleton/`. |
 | `spinner` | [ ] | [ ] | [ ] | |
 
 ### 4. Overlays and selection
