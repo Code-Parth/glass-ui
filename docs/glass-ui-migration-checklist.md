@@ -86,7 +86,7 @@ The inventory below was derived from the `.tsx` files in the three `ui` director
 | `progress` | [x] | [x] | [x] | Glass track via cn-progress*. Showcase: `examples/component-showcase/progress/`. |
 | `separator` | [x] | [x] | [x] | Hairline bg-glass-border via cn-separator. Showcase: `examples/component-showcase/separator/`. |
 | `skeleton` | [x] | [x] | [x] | Glass placeholder via cn-skeleton. Showcase: `examples/component-showcase/skeleton/`. |
-| `spinner` | [ ] | [ ] | [ ] | |
+| `spinner` | [x] | [x] | [x] | Icon primitive; no glass fill. Showcase: `examples/component-showcase/spinner/`. |
 
 ### 4. Overlays and selection
 
