@@ -92,7 +92,7 @@ The inventory below was derived from the `.tsx` files in the three `ui` director
 
 | Component | Base UI | Radix | Aria | Notes |
 | --- | --- | --- | --- | --- |
-| `combobox` | [ ] | [ ] | [ ] | |
+| `combobox` | [x] | [x] | [x] | Glass popup via `cn-combobox-content` (+ Aria), chips/separator; shared `cn-menu-translucent` frosted shell. Showcase: `examples/component-showcase/combobox/`. |
 | `command` | [ ] | [ ] | [ ] | |
 | `context-menu` | [ ] | [ ] | [ ] | |
 | `drawer` | [ ] | [ ] | [ ] | |

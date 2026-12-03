@@ -43,11 +43,11 @@
 
   /* MARK: Alert Dialog */
   .cn-alert-dialog-overlay {
-    @apply bg-glass-overlay supports-backdrop-filter:backdrop-blur-glass reduced-transparency:bg-black/50 reduced-transparency:backdrop-blur-none data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 duration-100 supports-backdrop-filter:backdrop-blur-sm;
+    @apply bg-glass-overlay supports-backdrop-filter:backdrop-blur-glass reduced-transparency:bg-black/50 reduced-transparency:backdrop-blur-none bg-glass-overlay supports-backdrop-filter:backdrop-blur-glass reduced-transparency:bg-black/50 reduced-transparency:backdrop-blur-none data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 duration-100 supports-backdrop-filter:backdrop-blur-sm;
   }
 
   .cn-alert-dialog-content {
-    @apply bg-glass-tint-strong text-popover-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass-strong shadow-glass-raised reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 gap-6 rounded-none p-6 shadow-md duration-100 data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-md;
+    @apply bg-glass-tint-strong text-popover-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass-strong shadow-glass-raised reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground bg-glass-tint-strong border border-glass-border supports-backdrop-filter:backdrop-blur-glass-strong shadow-glass-raised reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 gap-6 rounded-none p-6 shadow-md duration-100 data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-md;
   }
 
   .cn-alert-dialog-header {
@@ -151,7 +151,7 @@
   }
 
   .cn-button-variant-outline {
-    @apply border-glass-border bg-glass-tint-subtle text-foreground supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground/80 hover:bg-glass-tint hover:text-foreground dark:bg-glass-tint-subtle dark:border-glass-border dark:hover:bg-glass-tint aria-expanded:bg-glass-tint aria-expanded:text-foreground;
+    @apply border-glass-border bg-glass-tint-subtle text-foreground border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground/80 hover:bg-glass-tint hover:text-foreground dark:bg-glass-tint-subtle dark:border-glass-border dark:hover:bg-glass-tint aria-expanded:bg-glass-tint aria-expanded:text-foreground;
   }
 
   .cn-button-variant-secondary {
@@ -242,7 +242,7 @@
 
   /* MARK: Card */
   .cn-card {
-    @apply bg-glass-tint text-card-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground text-card-foreground gap-(--card-spacing) overflow-hidden py-(--card-spacing) text-sm shadow-sm [--card-spacing:--spacing(8)] has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(5)] *:[img:first-child]:rounded-none *:[img:last-child]:rounded-none;
+    @apply bg-glass-tint text-card-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground bg-glass-tint text-card-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground text-card-foreground gap-(--card-spacing) overflow-hidden py-(--card-spacing) text-sm shadow-sm [--card-spacing:--spacing(8)] has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(5)] *:[img:first-child]:rounded-none *:[img:last-child]:rounded-none;
   }
 
   .cn-card-header {
@@ -285,7 +285,7 @@
 
   /* MARK: Combobox */
   .cn-combobox-content {
-    @apply bg-popover text-popover-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 ring-foreground/10 *:data-[slot=input-group]:bg-transparent *:data-[slot=input-group]:border-b-input max-h-72 min-w-36 overflow-hidden rounded-none shadow-md ring-1 duration-100 *:data-[slot=input-group]:m-1.5 *:data-[slot=input-group]:mb-0 *:data-[slot=input-group]:h-8 *:data-[slot=input-group]:border-transparent *:data-[slot=input-group]:focus-within:border-transparent *:data-[slot=input-group]:px-2.5;
+    @apply bg-glass-tint-strong text-popover-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass-strong shadow-glass-raised reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 *:data-[slot=input-group]:bg-transparent *:data-[slot=input-group]:border-b-input max-h-72 min-w-36 overflow-hidden rounded-none duration-100 *:data-[slot=input-group]:m-1.5 *:data-[slot=input-group]:mb-0 *:data-[slot=input-group]:h-8 *:data-[slot=input-group]:border-transparent *:data-[slot=input-group]:focus-within:border-transparent *:data-[slot=input-group]:px-2.5;
   }
 
   .cn-combobox-content-logical {
@@ -321,7 +321,7 @@
   }
 
   .cn-combobox-separator {
-    @apply bg-border/50 -mx-1.5 my-1.5 h-px;
+    @apply bg-glass-border -mx-1.5 my-1.5 h-px;
   }
 
   .cn-combobox-trigger {
@@ -333,11 +333,11 @@
   }
 
   .cn-combobox-chips {
-    @apply border-transparent border-b-input bg-transparent focus-within:border-b-ring has-aria-invalid:border-b-destructive dark:has-aria-invalid:border-b-destructive/50 flex min-h-10 flex-wrap items-center gap-1.5 rounded-none border bg-clip-padding px-0 py-1.5 text-sm transition-[color,border-color] has-data-[slot=combobox-chip]:px-0;
+    @apply bg-glass-tint-subtle border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground/80 border-b-input focus-within:border-b-ring has-aria-invalid:border-b-destructive dark:has-aria-invalid:border-b-destructive/50 flex min-h-10 flex-wrap items-center gap-1.5 rounded-none border bg-clip-padding px-0 py-1.5 text-sm transition-[color,border-color] has-data-[slot=combobox-chip]:px-0;
   }
 
   .cn-combobox-chip {
-    @apply bg-muted text-foreground flex h-[calc(--spacing(5.5))] w-fit items-center justify-center gap-1 rounded-none px-2 text-xs font-medium whitespace-nowrap has-data-[slot=combobox-chip-remove]:pr-0;
+    @apply bg-glass-tint-subtle border border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground/80 text-foreground flex h-[calc(--spacing(5.5))] w-fit items-center justify-center gap-1 rounded-none px-2 text-xs font-medium whitespace-nowrap has-data-[slot=combobox-chip-remove]:pr-0;
   }
 
   .cn-combobox-chip-remove {
@@ -452,11 +452,11 @@
 
   /* MARK: Dialog */
   .cn-dialog-overlay {
-    @apply bg-glass-overlay supports-backdrop-filter:backdrop-blur-glass reduced-transparency:bg-black/50 reduced-transparency:backdrop-blur-none data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 duration-100 supports-backdrop-filter:backdrop-blur-sm;
+    @apply bg-glass-overlay supports-backdrop-filter:backdrop-blur-glass reduced-transparency:bg-black/50 reduced-transparency:backdrop-blur-none bg-glass-overlay supports-backdrop-filter:backdrop-blur-glass reduced-transparency:bg-black/50 reduced-transparency:backdrop-blur-none data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 duration-100 supports-backdrop-filter:backdrop-blur-sm;
   }
 
   .cn-dialog-content {
-    @apply bg-glass-tint-strong text-popover-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass-strong shadow-glass-raised reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 grid max-w-[calc(100%-2rem)] gap-6 rounded-none p-6 text-sm shadow-md duration-100 sm:max-w-md;
+    @apply bg-glass-tint-strong text-popover-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass-strong shadow-glass-raised reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground bg-glass-tint-strong border border-glass-border supports-backdrop-filter:backdrop-blur-glass-strong shadow-glass-raised reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 grid max-w-[calc(100%-2rem)] gap-6 rounded-none p-6 text-sm shadow-md duration-100 sm:max-w-md;
   }
 
   .cn-dialog-close {
@@ -666,7 +666,7 @@
 
   /* MARK: Input */
   .cn-input {
-    @apply bg-glass-tint-subtle border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none border-b-input focus-visible:border-b-ring aria-invalid:border-b-destructive dark:aria-invalid:border-b-destructive/50 h-10 border px-0 py-1 text-base transition-[color,border-color] file:h-7 file:text-sm file:font-medium md:text-sm;
+    @apply bg-glass-tint-subtle border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:backdrop-blur-none contrast-more:backdrop-blur-none border-b-input focus-visible:border-b-ring aria-invalid:border-b-destructive dark:aria-invalid:border-b-destructive/50 h-10 border px-0 py-1 text-base transition-[color,border-color] file:h-7 file:text-sm file:font-medium md:text-sm;
   }
 
   /* MARK: Input OTP */
@@ -1435,7 +1435,7 @@
 
   /* MARK: Menu Translucent */
   .cn-menu-translucent {
-    @apply animate-none! relative bg-popover/70 before:pointer-events-none before:absolute before:inset-0 before:-z-1 before:rounded-[inherit] before:backdrop-blur-2xl before:backdrop-saturate-150 **:data-[slot$=-item]:focus:bg-foreground/10 **:data-[slot$=-item]:data-highlighted:bg-foreground/10 **:data-[slot$=-separator]:bg-foreground/5 **:data-[slot$=-trigger]:focus:bg-foreground/10 **:data-[slot$=-trigger]:aria-expanded:bg-foreground/10! **:data-[variant=destructive]:focus:bg-foreground/10! **:data-[variant=destructive]:text-accent-foreground! **:data-[variant=destructive]:**:text-accent-foreground!;
+    @apply bg-glass-tint-strong border border-glass-border shadow-glass-raised before:backdrop-blur-glass-strong before:backdrop-saturate-150 reduced-transparency:bg-glass-opaque reduced-transparency:before:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:before:backdrop-blur-none contrast-more:border-foreground animate-none! relative before:pointer-events-none before:absolute before:inset-0 before:-z-1 before:rounded-[inherit] **:data-[slot$=-item]:focus:bg-foreground/10 **:data-[slot$=-item]:data-highlighted:bg-foreground/10 **:data-[slot$=-separator]:bg-foreground/5 **:data-[slot$=-trigger]:focus:bg-foreground/10 **:data-[slot$=-trigger]:aria-expanded:bg-foreground/10! **:data-[variant=destructive]:focus:bg-foreground/10! **:data-[variant=destructive]:text-accent-foreground! **:data-[variant=destructive]:**:text-accent-foreground!;
   }
 
   .cn-menu-translucent-aria {
@@ -1759,15 +1759,15 @@
 
   /* MARK: React Aria */
   .cn-alert-dialog-overlay-aria {
-    @apply bg-glass-overlay supports-backdrop-filter:backdrop-blur-glass reduced-transparency:bg-black/50 reduced-transparency:backdrop-blur-none data-entering:animate-in data-exiting:animate-out data-exiting:fade-out-0 data-entering:fade-in-0 duration-100 supports-backdrop-filter:backdrop-blur-sm;
+    @apply bg-glass-overlay supports-backdrop-filter:backdrop-blur-glass reduced-transparency:bg-black/50 reduced-transparency:backdrop-blur-none bg-glass-overlay supports-backdrop-filter:backdrop-blur-glass reduced-transparency:bg-black/50 reduced-transparency:backdrop-blur-none data-entering:animate-in data-exiting:animate-out data-exiting:fade-out-0 data-entering:fade-in-0 duration-100 supports-backdrop-filter:backdrop-blur-sm;
   }
 
   .cn-alert-dialog-content-aria {
-    @apply bg-glass-tint-strong text-popover-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass-strong shadow-glass-raised reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground data-entering:animate-in data-exiting:animate-out data-exiting:fade-out-0 data-entering:fade-in-0 data-exiting:zoom-out-95 data-entering:zoom-in-95 gap-6 rounded-none p-6 shadow-md duration-100 data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-md;
+    @apply bg-glass-tint-strong text-popover-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass-strong shadow-glass-raised reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground bg-glass-tint-strong border border-glass-border supports-backdrop-filter:backdrop-blur-glass-strong shadow-glass-raised reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground data-entering:animate-in data-exiting:animate-out data-exiting:fade-out-0 data-entering:fade-in-0 data-exiting:zoom-out-95 data-entering:zoom-in-95 gap-6 rounded-none p-6 shadow-md duration-100 data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-md;
   }
 
   .cn-combobox-content-aria {
-    @apply bg-popover text-popover-foreground data-entering:animate-in data-exiting:animate-out data-exiting:fade-out-0 data-entering:fade-in-0 data-exiting:zoom-out-95 data-entering:zoom-in-95 data-[placement=bottom]:slide-in-from-top-2 data-[placement=left]:slide-in-from-right-2 data-[placement=right]:slide-in-from-left-2 data-[placement=top]:slide-in-from-bottom-2 ring-foreground/10 *:data-[slot=input-group]:bg-transparent *:data-[slot=input-group]:border-b-input max-h-72 min-w-36 overflow-hidden rounded-none shadow-md ring-1 duration-100 *:data-[slot=input-group]:m-1.5 *:data-[slot=input-group]:mb-0 *:data-[slot=input-group]:h-8 *:data-[slot=input-group]:border-transparent *:data-[slot=input-group]:focus-within:border-transparent *:data-[slot=input-group]:px-2.5;
+    @apply bg-glass-tint-strong text-popover-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass-strong shadow-glass-raised reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground data-entering:animate-in data-exiting:animate-out data-exiting:fade-out-0 data-entering:fade-in-0 data-exiting:zoom-out-95 data-entering:zoom-in-95 data-[placement=bottom]:slide-in-from-top-2 data-[placement=left]:slide-in-from-right-2 data-[placement=right]:slide-in-from-left-2 data-[placement=top]:slide-in-from-bottom-2 *:data-[slot=input-group]:bg-transparent *:data-[slot=input-group]:border-b-input max-h-72 min-w-36 overflow-hidden rounded-none duration-100 *:data-[slot=input-group]:m-1.5 *:data-[slot=input-group]:mb-0 *:data-[slot=input-group]:h-8 *:data-[slot=input-group]:border-transparent *:data-[slot=input-group]:focus-within:border-transparent *:data-[slot=input-group]:px-2.5;
   }
 
   .cn-context-menu-content-aria {
@@ -1775,11 +1775,11 @@
   }
 
   .cn-dialog-overlay-aria {
-    @apply bg-glass-overlay supports-backdrop-filter:backdrop-blur-glass reduced-transparency:bg-black/50 reduced-transparency:backdrop-blur-none data-entering:animate-in data-exiting:animate-out data-exiting:fade-out-0 data-entering:fade-in-0 duration-100 supports-backdrop-filter:backdrop-blur-sm;
+    @apply bg-glass-overlay supports-backdrop-filter:backdrop-blur-glass reduced-transparency:bg-black/50 reduced-transparency:backdrop-blur-none bg-glass-overlay supports-backdrop-filter:backdrop-blur-glass reduced-transparency:bg-black/50 reduced-transparency:backdrop-blur-none data-entering:animate-in data-exiting:animate-out data-exiting:fade-out-0 data-entering:fade-in-0 duration-100 supports-backdrop-filter:backdrop-blur-sm;
   }
 
   .cn-dialog-content-aria {
-    @apply bg-glass-tint-strong text-popover-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass-strong shadow-glass-raised reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground data-entering:animate-in data-exiting:animate-out data-exiting:fade-out-0 data-entering:fade-in-0 data-exiting:zoom-out-95 data-entering:zoom-in-95 grid max-w-[calc(100%-2rem)] gap-6 rounded-none p-6 text-sm shadow-md duration-100 sm:max-w-md;
+    @apply bg-glass-tint-strong text-popover-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass-strong shadow-glass-raised reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground bg-glass-tint-strong border border-glass-border supports-backdrop-filter:backdrop-blur-glass-strong shadow-glass-raised reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground data-entering:animate-in data-exiting:animate-out data-exiting:fade-out-0 data-entering:fade-in-0 data-exiting:zoom-out-95 data-entering:zoom-in-95 grid max-w-[calc(100%-2rem)] gap-6 rounded-none p-6 text-sm shadow-md duration-100 sm:max-w-md;
   }
 
   .cn-dropdown-menu-content-aria {

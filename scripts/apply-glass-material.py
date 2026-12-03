@@ -428,6 +428,77 @@ def transform_alert_dialog_media(old: str) -> str:
     )
 
 
+def transform_menu_translucent(old: str) -> str:
+    """Shared frosted shell for combobox/select/menu overlays."""
+    if "bg-glass-tint" in old or "backdrop-blur-glass" in old:
+        return old
+    keep: list[str] = []
+    for t in old.split():
+        if "bg-popover" in t:
+            continue
+        if t.startswith("before:backdrop-blur") or t.startswith("before:backdrop-saturate"):
+            continue
+        keep.append(t)
+    glass = (
+        "bg-glass-tint-strong border border-glass-border shadow-glass-raised "
+        "before:backdrop-blur-glass-strong before:backdrop-saturate-150 "
+        "reduced-transparency:bg-glass-opaque reduced-transparency:before:backdrop-blur-none "
+        "contrast-more:bg-glass-opaque contrast-more:before:backdrop-blur-none "
+        "contrast-more:border-foreground"
+    )
+    return glass + " " + " ".join(keep)
+
+
+def transform_combobox_content(old: str) -> str:
+    if "bg-glass-tint" in old or "backdrop-blur-glass" in old:
+        return old
+    keep: list[str] = []
+    for t in old.split():
+        bare = t.split(":")[-1]
+        if bare.startswith("bg-popover") or bare.startswith("text-popover"):
+            continue
+        if bare.startswith("ring-foreground") or bare == "ring-1":
+            continue
+        if t == "shadow-md" or t.endswith(":shadow-md"):
+            continue
+        if "*:data-[slot=input-group]:bg-input" in t:
+            keep.append("*:data-[slot=input-group]:bg-glass-tint-subtle")
+            continue
+        if "*:data-[slot=input-group]:border-input" in t:
+            keep.append("*:data-[slot=input-group]:border-glass-border")
+            continue
+        keep.append(t)
+    glass = (
+        "bg-glass-tint-strong text-popover-foreground border border-glass-border "
+        "supports-backdrop-filter:backdrop-blur-glass-strong shadow-glass-raised "
+        "reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none "
+        "contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground"
+    )
+    return glass + " " + " ".join(keep)
+
+
+def transform_combobox_separator(old: str) -> str:
+    if "bg-glass-border" in old:
+        return old
+    keep = [t for t in old.split() if t != "bg-border" and not t.startswith("bg-border")]
+    return ("bg-glass-border " + " ".join(keep)).strip()
+
+
+def transform_combobox_chip(old: str) -> str:
+    if "bg-glass-tint" in old or "backdrop-blur-glass" in old:
+        return old
+    keep = [
+        t
+        for t in old.split()
+        if t != "bg-muted" and not t.startswith("bg-muted")
+    ]
+    return (
+        f"bg-glass-tint-subtle border border-glass-border "
+        f"supports-backdrop-filter:backdrop-blur-glass shadow-glass {GLASS_FALLBACK} "
+        + " ".join(keep)
+    )
+
+
 TRANSFORMS = {
     "cn-button-variant-default": transform_button_default,
     "cn-button-variant-outline": transform_button_outline,
@@ -466,6 +537,12 @@ TRANSFORMS = {
     "cn-toggle-variant-outline": transform_toggle_outline,
     "cn-toggle-group": transform_toggle_group,
     "cn-toggle-group-item": transform_toggle_group_item,
+    "cn-menu-translucent": transform_menu_translucent,
+    "cn-combobox-content": transform_combobox_content,
+    "cn-combobox-content-aria": transform_combobox_content,
+    "cn-combobox-chips": transform_field_control,
+    "cn-combobox-chip": transform_combobox_chip,
+    "cn-combobox-separator": transform_combobox_separator,
 }
 
 
