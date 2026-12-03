@@ -72,7 +72,7 @@
   }
 
   .cn-avatar-fallback {
-    @apply bg-muted text-muted-foreground rounded-full;
+    @apply bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none text-muted-foreground rounded-full;
   }
 
   .cn-avatar-image {
@@ -84,7 +84,7 @@
   }
 
   .cn-avatar-group-count {
-    @apply bg-muted text-muted-foreground size-8 rounded-full text-xs group-has-data-[size=lg]/avatar-group:size-10 group-has-data-[size=sm]/avatar-group:size-6 [&>svg]:size-4 group-has-data-[size=lg]/avatar-group:[&>svg]:size-5 group-has-data-[size=sm]/avatar-group:[&>svg]:size-3;
+    @apply bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none text-muted-foreground size-8 rounded-full text-xs group-has-data-[size=lg]/avatar-group:size-10 group-has-data-[size=sm]/avatar-group:size-6 [&>svg]:size-4 group-has-data-[size=lg]/avatar-group:[&>svg]:size-5 group-has-data-[size=sm]/avatar-group:[&>svg]:size-3;
   }
 
   /* MARK: Badge */
@@ -97,11 +97,11 @@
   }
 
   .cn-badge-variant-secondary {
-    @apply bg-secondary text-secondary-foreground [a]:hover:bg-secondary/80;
+    @apply bg-[color-mix(in_oklch,var(--secondary)_70%,transparent)] border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-secondary reduced-transparency:backdrop-blur-none contrast-more:bg-secondary contrast-more:backdrop-blur-none text-secondary-foreground;
   }
 
   .cn-badge-variant-outline {
-    @apply border-border text-foreground [a]:hover:bg-muted [a]:hover:text-muted-foreground;
+    @apply bg-glass-tint-subtle border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none text-foreground [a]:hover:bg-glass-tint [a]:hover:text-muted-foreground;
   }
 
   .cn-badge-variant-destructive {
@@ -109,7 +109,7 @@
   }
 
   .cn-badge-variant-ghost {
-    @apply hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50;
+    @apply hover:bg-glass-tint-subtle hover:text-muted-foreground dark:hover:bg-glass-tint-subtle;
   }
 
   .cn-badge-variant-link {
@@ -559,7 +559,7 @@
 
   /* MARK: Empty */
   .cn-empty {
-    @apply gap-4 rounded-none border-dashed p-6;
+    @apply border border-dashed border-glass-border bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none gap-4 rounded-none p-6;
   }
 
   .cn-empty-header {
@@ -575,7 +575,7 @@
   }
 
   .cn-empty-media-icon {
-    @apply bg-muted text-foreground flex size-8 shrink-0 items-center justify-center rounded-none [&_svg:not([class*='size-'])]:size-4;
+    @apply bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none text-foreground flex size-8 shrink-0 items-center justify-center rounded-none [&_svg:not([class*='size-'])]:size-4;
   }
 
   .cn-empty-title {
@@ -676,7 +676,7 @@
 
   /* MARK: Item */
   .cn-item {
-    @apply [a]:hover:bg-muted rounded-none border text-xs;
+    @apply [a]:hover:bg-glass-tint rounded-none border border-glass-border text-xs;
   }
 
   .cn-item-variant-default {
@@ -684,11 +684,11 @@
   }
 
   .cn-item-variant-outline {
-    @apply border-border;
+    @apply border-glass-border ;
   }
 
   .cn-item-variant-muted {
-    @apply bg-muted/50 border-transparent;
+    @apply bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none border-transparent;
   }
 
   .cn-item-size-default {
@@ -753,7 +753,7 @@
 
   /* MARK: Kbd */
   .cn-kbd {
-    @apply bg-muted text-muted-foreground in-data-[slot=tooltip-content]:bg-background/20 in-data-[slot=tooltip-content]:text-background dark:in-data-[slot=tooltip-content]:bg-background/10 h-5 w-fit min-w-5 gap-1 rounded-none px-1 font-sans text-xs font-medium [&_svg:not([class*='size-'])]:size-3;
+    @apply bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none text-muted-foreground in-data-[slot=tooltip-content]:bg-background/20 in-data-[slot=tooltip-content]:text-background dark:in-data-[slot=tooltip-content]:bg-background/10 h-5 w-fit min-w-5 gap-1 rounded-none px-1 font-sans text-xs font-medium [&_svg:not([class*='size-'])]:size-3;
   }
 
   .cn-kbd-group {
@@ -920,11 +920,11 @@
 
   /* MARK: Progress */
   .cn-progress {
-    @apply bg-muted h-1 rounded-none;
+    @apply bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none h-1 rounded-none;
   }
 
   .cn-progress-track {
-    @apply bg-muted h-1 rounded-none;
+    @apply bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none h-1 rounded-none;
   }
 
   .cn-progress-indicator {
@@ -1041,7 +1041,7 @@
 
   /* MARK: Separator */
   .cn-separator {
-    @apply bg-border shrink-0;
+    @apply bg-glass-border shrink-0;
   }
 
   .cn-separator-horizontal {
@@ -1196,7 +1196,7 @@
 
   /* MARK: Skeleton */
   .cn-skeleton {
-    @apply bg-muted rounded-none;
+    @apply bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none rounded-none;
   }
 
   /* MARK: Slider */

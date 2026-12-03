@@ -77,7 +77,7 @@ The inventory below was derived from the `.tsx` files in the three `ui` director
 | `accordion` | [x] | [x] | [x] | Glass shell/items via style maps + bordered demos. Showcase: `examples/component-showcase/accordion/`. |
 | `alert` | [x] | [x] | [x] | Glass card via alert variants. Showcase: `examples/component-showcase/alert/`. |
 | `alert-dialog` | [x] | [x] | [x] | Overlay/content glass like dialog. Showcase: `examples/component-showcase/alert-dialog/`. |
-| `avatar` | [ ] | [ ] | [ ] | |
+| `avatar` | [x] | [x] | [x] | Glass fallback/count via style maps. Showcase: `examples/component-showcase/avatar/`. |
 | `badge` | [ ] | [ ] | [ ] | |
 | `collapsible` | [ ] | [ ] | [ ] | |
 | `empty` | [ ] | [ ] | [ ] | |
