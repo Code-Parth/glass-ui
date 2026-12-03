@@ -57,7 +57,7 @@ The inventory below was derived from the `.tsx` files in the three `ui` director
 | Component | Base UI | Radix | Aria | Notes |
 | --- | --- | --- | --- | --- |
 | `button-group` | [x] | [x] | [x] | Glass text + separator via style maps. Showcase: `examples/component-showcase/button-group/`. Chrome verified; Safari/Firefox skipped. |
-| `label` | [ ] | [ ] | [ ] | |
+| `label` | [x] | [x] | [x] | Typography-only; no glass surface. Showcase: `examples/component-showcase/label/`. |
 | `field` | [ ] | [ ] | [ ] | |
 | `input-group` | [ ] | [ ] | [ ] | |
 | `input-otp` | [ ] | [ ] | [ ] | |
