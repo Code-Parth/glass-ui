@@ -1,0 +1,15 @@
+---
+description: Preserve the glass design direction when converting registry components
+globs: apps/v4/registry/**
+alwaysApply: false
+---
+
+# Glass UI conversion
+
+- Read `docs/glass-ui-conversion.md` and `docs/glass-ui-migration-checklist.md` and the reference in `examples/glass-cursor-reference/`, and inspect the existing component, registry and applicable `AGENTS.md` before editing.
+- Follow the existing Tailwind, semantic token, variant and `cn()` conventions. Preserve primitive behavior, public APIs, accessibility and keyboard interactions.
+- Use layered tint, blur, highlights, bevel and shadows with readable content. Provide opaque or reduced-transparency and unsupported-filter fallbacks.
+- Do not make shader or SVG displacement effects a baseline dependency. Test performance and browser support before adopting optional refraction.
+- Edit source files, not generated `apps/v4/styles/`. Keep shared Base UI and Radix surfaces aligned; inspect Aria coverage and document intentional differences.
+- Verify component states, focus, contrast, reduced motion and representative backgrounds. Rebuild and test installable registry output for the changed components.
+- Update the component tracker only after the applicable definition of done is satisfied; record exceptions and unverified checks.

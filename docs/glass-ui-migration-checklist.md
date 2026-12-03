@@ -1,0 +1,160 @@
+# Glass UI migration checklist
+
+This is the working tracker for the complete registry conversion. All items start open; the repository has not yet been converted. The visual and technical direction is in [the conversion plan](glass-ui-conversion.md). The reference implementation is in `examples/glass-cursor-reference/`.
+
+## How to use this tracker
+
+- Work through the gates in order. The first four components are a prototype: approve their material and integration before converting the rest.
+- Each component row tracks the existing source in `apps/v4/registry/bases/<base>/ui/`. An unchecked box means the implementation still needs conversion and verification; `n/a` means no file existed in that base when this inventory was made. Refresh this inventory if the registry changes.
+- Check a base only after the component-level definition of done below is satisfied. Use the Notes column to link a change, record an exception or explain why a component is intentionally unchanged. Do not mark prototype work done until the approved version passes the same checks.
+- Shared Base UI and Radix components must remain aligned according to `apps/v4/registry/bases/README.md`. Aria is included in this full inventory; confirm release support separately before publishing. A missing implementation is not an instruction to create a new primitive.
+
+## Gate 0: preparation
+
+- [ ] Confirm target library name, distribution model, initial browser support and whether all three bases are release targets.
+- [ ] Map each base's source, registration, theme sources, generated output, examples and test coverage; record commands and known failures.
+- [ ] Establish an unchanged baseline for keyboard behavior, accessible names, screenshots and registry installation.
+- [ ] Inspect the local cursor example and agree on the desired glass material and backgrounds.
+- [ ] Decide how progress, exceptions and upstream changes will be tracked; preserve attribution and license notices.
+
+## Gate 1: material and prototype
+
+- [ ] Create a preview covering solid light, solid dark, textured and high-detail backgrounds at desktop and mobile sizes.
+- [ ] Prototype button, card, input and dialog across the existing bases, including focus, disabled, invalid and open states where applicable.
+- [ ] Define semantic surface, text, border, highlight, shadow, blur and focus tokens for light and dark themes.
+- [ ] Verify opaque or low-transparency fallback, higher contrast, reduced motion and unsupported backdrop filtering.
+- [ ] Check visual quality, keyboard access and performance on the target browsers; record results and resolve failures.
+- [ ] Agree on the material and token contract before proceeding. SVG displacement and shaders are optional research, not prerequisites.
+
+## Gate 2: registry and consumer integration
+
+- [ ] Implement approved tokens in the actual theme and registry source; determine how installed components receive required CSS.
+- [ ] Trace registry entries, dependencies and style generation for all targeted bases. Do not edit generated `apps/v4/styles/` directly.
+- [ ] Generate the registry and install representative prototype components into clean consumer fixtures. Verify imports, CSS, themes and dependencies.
+- [ ] Record a repeatable visual and functional verification procedure for subsequent batches.
+
+## Component-level definition of done
+
+For every applicable base: inspect source, dependencies, exports, variants and examples; apply the approved material without changing public behavior; review default and applicable hover, focus-visible, active, disabled, selected, invalid and open states; check keyboard operation, accessible names and contrast; verify light, dark, busy and fallback backgrounds; update examples and documentation as needed; build registry output and verify installation in a clean consumer for the batch. Run relevant tests, lint and typecheck. Record failures, unverified browsers and intentional exceptions. Nonvisual primitives such as `direction` may be marked complete after a documented review without adding a glass effect.
+
+## Component inventory and migration order
+
+The inventory below was derived from the `.tsx` files in the three `ui` directories. Base UI has 64, Radix has 63 and Aria has 61. `menubar` and `navigation-menu` do not have Aria UI files; `toast` exists only in Base UI. File presence does not establish feature parity or release support.
+
+### 1. Prototype and foundations
+
+| Component | Base UI | Radix | Aria | Notes |
+| --- | --- | --- | --- | --- |
+| `button` | [ ] | [ ] | [ ] | |
+| `card` | [ ] | [ ] | [ ] | |
+| `input` | [ ] | [ ] | [ ] | |
+| `dialog` | [ ] | [ ] | [ ] | |
+
+### 2. Basic controls and forms
+
+| Component | Base UI | Radix | Aria | Notes |
+| --- | --- | --- | --- | --- |
+| `button-group` | [ ] | [ ] | [ ] | |
+| `label` | [ ] | [ ] | [ ] | |
+| `field` | [ ] | [ ] | [ ] | |
+| `input-group` | [ ] | [ ] | [ ] | |
+| `input-otp` | [ ] | [ ] | [ ] | |
+| `textarea` | [ ] | [ ] | [ ] | |
+| `native-select` | [ ] | [ ] | [ ] | |
+| `checkbox` | [ ] | [ ] | [ ] | |
+| `radio-group` | [ ] | [ ] | [ ] | |
+| `switch` | [ ] | [ ] | [ ] | |
+| `slider` | [ ] | [ ] | [ ] | |
+| `toggle` | [ ] | [ ] | [ ] | |
+| `toggle-group` | [ ] | [ ] | [ ] | |
+
+### 3. Surfaces and feedback
+
+| Component | Base UI | Radix | Aria | Notes |
+| --- | --- | --- | --- | --- |
+| `accordion` | [ ] | [ ] | [ ] | |
+| `alert` | [ ] | [ ] | [ ] | |
+| `alert-dialog` | [ ] | [ ] | [ ] | |
+| `avatar` | [ ] | [ ] | [ ] | |
+| `badge` | [ ] | [ ] | [ ] | |
+| `collapsible` | [ ] | [ ] | [ ] | |
+| `empty` | [ ] | [ ] | [ ] | |
+| `item` | [ ] | [ ] | [ ] | |
+| `kbd` | [ ] | [ ] | [ ] | |
+| `progress` | [ ] | [ ] | [ ] | |
+| `separator` | [ ] | [ ] | [ ] | |
+| `skeleton` | [ ] | [ ] | [ ] | |
+| `spinner` | [ ] | [ ] | [ ] | |
+
+### 4. Overlays and selection
+
+| Component | Base UI | Radix | Aria | Notes |
+| --- | --- | --- | --- | --- |
+| `combobox` | [ ] | [ ] | [ ] | |
+| `command` | [ ] | [ ] | [ ] | |
+| `context-menu` | [ ] | [ ] | [ ] | |
+| `drawer` | [ ] | [ ] | [ ] | |
+| `dropdown-menu` | [ ] | [ ] | [ ] | |
+| `hover-card` | [ ] | [ ] | [ ] | |
+| `menubar` | [ ] | [ ] | n/a | |
+| `navigation-menu` | [ ] | [ ] | n/a | |
+| `popover` | [ ] | [ ] | [ ] | |
+| `select` | [ ] | [ ] | [ ] | |
+| `sheet` | [ ] | [ ] | [ ] | |
+| `sonner` | [ ] | [ ] | [ ] | |
+| `toast` | [ ] | n/a | n/a | |
+| `tooltip` | [ ] | [ ] | [ ] | |
+
+### 5. Navigation and layout
+
+| Component | Base UI | Radix | Aria | Notes |
+| --- | --- | --- | --- | --- |
+| `aspect-ratio` | [ ] | [ ] | [ ] | |
+| `breadcrumb` | [ ] | [ ] | [ ] | |
+| `carousel` | [ ] | [ ] | [ ] | |
+| `pagination` | [ ] | [ ] | [ ] | |
+| `resizable` | [ ] | [ ] | [ ] | |
+| `scroll-area` | [ ] | [ ] | [ ] | |
+| `sidebar` | [ ] | [ ] | [ ] | |
+| `tabs` | [ ] | [ ] | [ ] | |
+
+### 6. Data and specialized interfaces
+
+| Component | Base UI | Radix | Aria | Notes |
+| --- | --- | --- | --- | --- |
+| `attachment` | [ ] | [ ] | [ ] | |
+| `bubble` | [ ] | [ ] | [ ] | |
+| `calendar` | [ ] | [ ] | [ ] | |
+| `chart` | [ ] | [ ] | [ ] | |
+| `code-block` | [ ] | [ ] | [ ] | |
+| `direction` | [ ] | [ ] | [ ] | |
+| `marker` | [ ] | [ ] | [ ] | |
+| `message` | [ ] | [ ] | [ ] | |
+| `message-scroller` | [ ] | [ ] | [ ] | |
+| `questionnaire` | [ ] | [ ] | [ ] | |
+| `table` | [ ] | [ ] | [ ] | |
+| `trace` | [ ] | [ ] | [ ] | |
+
+## Gate 3: batch verification
+
+- [ ] After each component group, compare equivalent implementations and document base-specific differences.
+- [ ] Verify each component's applicable states and behavior, including overlays, nested surfaces and composited blur.
+- [ ] Check Chromium, Safari and Firefox plus a mobile viewport, or record which target browsers remain unverified.
+- [ ] Profile representative pages with multiple glass surfaces; tune blur and layer count if scrolling or interaction is impaired.
+- [ ] Rebuild the affected registry, install representative components in a clean fixture and run relevant checks. Record results before proceeding.
+
+## Gate 4: composed experiences and other sources
+
+- [ ] Audit the 31 Base UI block directories and their corresponding Radix and Aria blocks for inherited styles, custom surfaces and compatibility. They include dashboard, login, signup, sidebar and preview variants. Inventory any base-specific differences before editing.
+- [ ] Update and verify the block examples after their component dependencies are complete. Exercise nested dialogs, menus, forms, navigation and dense screens.
+- [ ] Audit `apps/v4/registry/new-york-v4/`, other registry styles, examples and charts. Decide which are in the release scope and record the decision before migrating or leaving them unchanged.
+- [ ] Audit documentation previews, theme configuration, templates and consumer fixtures for assumptions about the old appearance. Update only the surfaces required for the chosen distribution.
+- [ ] Verify that generated registry artifacts and installed examples match the authored sources.
+
+## Gate 5: release readiness
+
+- [ ] Complete or explicitly defer every component and composed experience in the agreed release scope; list remaining work and owners.
+- [ ] Document installation, theme tokens, customization, base support, browser fallbacks and accessibility expectations.
+- [ ] Run relevant tests, registry validation, lint, typecheck and clean installation checks. Capture exact failures and any skipped checks.
+- [ ] Review visual consistency, responsive layouts, keyboard flows and contrast across representative real pages.
+- [ ] Decide versioning, package and registry naming, licensing attribution, upstream synchronization and publishing procedure. Publish only when explicitly requested.
