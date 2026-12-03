@@ -63,7 +63,7 @@ The inventory below was derived from the `.tsx` files in the three `ui` director
 | `input-otp` | [x] | [x] | [x] | Glass slots via `cn-input-otp-slot`. Showcase: `examples/component-showcase/input-otp/`. |
 | `textarea` | [x] | [x] | [x] | Glass field via `cn-textarea`. Showcase: `examples/component-showcase/textarea/`. |
 | `native-select` | [x] | [x] | [x] | Glass trigger via `cn-native-select`. Showcase: `examples/component-showcase/native-select/`. Native menu OS-styled. |
-| `checkbox` | [ ] | [ ] | [ ] | |
+| `checkbox` | [x] | [x] | [x] | Glass unchecked via `cn-checkbox`. Showcase: `examples/component-showcase/checkbox/`. |
 | `radio-group` | [ ] | [ ] | [ ] | |
 | `switch` | [ ] | [ ] | [ ] | |
 | `slider` | [ ] | [ ] | [ ] | |

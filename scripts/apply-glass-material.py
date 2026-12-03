@@ -247,6 +247,123 @@ def transform_field_control(old: str) -> str:
     )
 
 
+def transform_checkbox_like(old: str) -> str:
+    if "border-glass-border" in old and "bg-glass-tint-subtle" in old:
+        return old
+    keep: list[str] = []
+    for t in old.split():
+        bare = t.split(":")[-1]
+        if re.search(r"(^|:)bg-input", t) or "bg-input" in bare:
+            continue
+        if t == "shadow-xs" or t.endswith(":shadow-xs"):
+            continue
+        if bare == "border-input" or t in ("border-input", "dark:border-input"):
+            continue
+        if t.endswith(":border-input") and "field-label" in t:
+            keep.append(t.replace("border-input", "border-glass-border"))
+            continue
+        keep.append(t)
+    return (
+        f"bg-glass-tint-subtle border-glass-border "
+        f"supports-backdrop-filter:backdrop-blur-glass shadow-glass {GLASS_FALLBACK} "
+        + " ".join(keep)
+    )
+
+
+def transform_switch(old: str) -> str:
+    if "data-unchecked:bg-glass" in old or "border-glass-border" in old:
+        return old
+    keep: list[str] = []
+    for t in old.split():
+        if "data-unchecked:bg-input" in t or "dark:data-unchecked:bg-input" in t:
+            continue
+        if t == "shadow-xs" or t.endswith(":shadow-xs"):
+            continue
+        if t == "border-transparent":
+            keep.append("border-glass-border")
+            continue
+        keep.append(t)
+    return (
+        "data-unchecked:bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass "
+        "shadow-glass reduced-transparency:data-unchecked:bg-glass-opaque "
+        "reduced-transparency:backdrop-blur-none contrast-more:data-unchecked:bg-glass-opaque "
+        "contrast-more:backdrop-blur-none " + " ".join(keep)
+    )
+
+
+def transform_slider_track(old: str) -> str:
+    if "bg-glass-tint" in old:
+        return old
+    keep = [t for t in old.split() if t != "bg-muted" and not t.startswith("bg-muted")]
+    return (
+        f"bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass {GLASS_FALLBACK} "
+        + " ".join(keep)
+    )
+
+
+def transform_slider_thumb(old: str) -> str:
+    if "shadow-glass" in old or "bg-glass-tint-strong" in old:
+        return old
+    keep: list[str] = []
+    for t in old.split():
+        if t in ("bg-white", "shadow-sm"):
+            continue
+        if t == "border-primary":
+            keep.append("border-glass-border")
+            continue
+        keep.append(t)
+    return (
+        f"bg-glass-tint-strong shadow-glass-raised {GLASS_FALLBACK} " + " ".join(keep)
+    )
+
+
+def transform_toggle(old: str) -> str:
+    if "aria-pressed:bg-glass" in old:
+        return old
+    return " ".join(
+        "aria-pressed:bg-glass-tint" if t == "aria-pressed:bg-muted" else t
+        for t in old.split()
+    )
+
+
+def transform_toggle_outline(old: str) -> str:
+    if "bg-glass-tint-subtle" in old or "backdrop-blur-glass" in old:
+        return old
+    keep: list[str] = []
+    for t in old.split():
+        if t in ("bg-transparent", "shadow-xs") or t.endswith(":bg-transparent"):
+            continue
+        if t == "border-input" or t.endswith(":border-input"):
+            continue
+        if t == "hover:bg-muted":
+            keep.append("hover:bg-glass-tint")
+            continue
+        keep.append(t)
+    return (
+        f"border-glass-border bg-glass-tint-subtle "
+        f"supports-backdrop-filter:backdrop-blur-glass shadow-glass {GLASS_FALLBACK} "
+        + " ".join(keep)
+    )
+
+
+def transform_toggle_group(old: str) -> str:
+    if "shadow-glass" in old:
+        return old
+    return " ".join(
+        t.replace("shadow-xs", "shadow-glass") if "shadow-xs" in t else t
+        for t in old.split()
+    )
+
+
+def transform_toggle_group_item(old: str) -> str:
+    if "data-[state=on]:bg-glass" in old:
+        return old
+    return " ".join(
+        "data-[state=on]:bg-glass-tint" if t == "data-[state=on]:bg-muted" else t
+        for t in old.split()
+    )
+
+
 TRANSFORMS = {
     "cn-button-variant-default": transform_button_default,
     "cn-button-variant-outline": transform_button_outline,
@@ -266,6 +383,15 @@ TRANSFORMS = {
     "cn-textarea": transform_field_control,
     "cn-native-select": transform_field_control,
     "cn-input-otp-slot": transform_field_control,
+    "cn-checkbox": transform_checkbox_like,
+    "cn-radio-group-item": transform_checkbox_like,
+    "cn-switch": transform_switch,
+    "cn-slider-track": transform_slider_track,
+    "cn-slider-thumb": transform_slider_thumb,
+    "cn-toggle": transform_toggle,
+    "cn-toggle-variant-outline": transform_toggle_outline,
+    "cn-toggle-group": transform_toggle_group,
+    "cn-toggle-group-item": transform_toggle_group_item,
 }
 
 
