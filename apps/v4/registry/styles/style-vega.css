@@ -126,7 +126,7 @@
   }
 
   .cn-breadcrumb-link {
-    @apply hover:text-foreground transition-colors;
+    @apply hover:text-foreground hover:bg-glass-tint-subtle hover:supports-backdrop-filter:backdrop-blur-glass rounded-sm px-1 transition-[color,background-color,box-shadow];
   }
 
   .cn-breadcrumb-page {
@@ -238,7 +238,7 @@
 
   /* MARK: Card */
   .cn-card {
-    @apply bg-glass-tint text-card-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground bg-glass-tint text-card-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground bg-glass-tint text-card-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground bg-glass-tint text-card-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground bg-glass-tint text-card-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground bg-glass-tint text-card-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground bg-glass-tint text-card-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground bg-glass-tint text-card-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground text-card-foreground gap-(--card-spacing) overflow-hidden rounded-xl py-(--card-spacing) text-sm [--card-spacing:--spacing(6)] has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(4)] *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl;
+    @apply bg-glass-tint text-card-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground bg-glass-tint text-card-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground bg-glass-tint text-card-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground bg-glass-tint text-card-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground bg-glass-tint text-card-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground bg-glass-tint text-card-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground bg-glass-tint text-card-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground bg-glass-tint text-card-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground bg-glass-tint text-card-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground bg-glass-tint text-card-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground text-card-foreground gap-(--card-spacing) overflow-hidden rounded-xl py-(--card-spacing) text-sm [--card-spacing:--spacing(6)] has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(4)] *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl;
   }
 
   .cn-card-header {
@@ -675,7 +675,7 @@
 
   /* MARK: Input */
   .cn-input {
-    @apply bg-glass-tint-subtle border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:backdrop-blur-none contrast-more:backdrop-blur-none border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:backdrop-blur-none contrast-more:backdrop-blur-none border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:backdrop-blur-none contrast-more:backdrop-blur-none border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:backdrop-blur-none contrast-more:backdrop-blur-none border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:backdrop-blur-none contrast-more:backdrop-blur-none border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:backdrop-blur-none contrast-more:backdrop-blur-none border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:backdrop-blur-none contrast-more:backdrop-blur-none focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 h-9 rounded-md border px-2.5 py-1 text-base transition-[color,box-shadow] file:h-7 file:text-sm file:font-medium focus-visible:ring-3 aria-invalid:ring-3 md:text-sm;
+    @apply bg-glass-tint-subtle border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:backdrop-blur-none contrast-more:backdrop-blur-none border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:backdrop-blur-none contrast-more:backdrop-blur-none border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:backdrop-blur-none contrast-more:backdrop-blur-none border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:backdrop-blur-none contrast-more:backdrop-blur-none border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:backdrop-blur-none contrast-more:backdrop-blur-none border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:backdrop-blur-none contrast-more:backdrop-blur-none border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:backdrop-blur-none contrast-more:backdrop-blur-none border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:backdrop-blur-none contrast-more:backdrop-blur-none border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:backdrop-blur-none contrast-more:backdrop-blur-none focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 h-9 rounded-md border px-2.5 py-1 text-base transition-[color,box-shadow] file:h-7 file:text-sm file:font-medium focus-visible:ring-3 aria-invalid:ring-3 md:text-sm;
   }
 
   /* MARK: Input OTP */
@@ -987,7 +987,7 @@
 
   /* MARK: Resizable */
   .cn-resizable-handle-icon {
-    @apply bg-border h-6 w-1 rounded-lg;
+    @apply bg-glass-tint-strong border border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground/80 h-6 w-1 rounded-lg;
   }
 
   /* MARK: Scroll Area */
@@ -996,7 +996,7 @@
   }
 
   .cn-scroll-area-thumb {
-    @apply rounded-full;
+    @apply bg-glass-border rounded-full;
   }
 
   /* MARK: Select */
@@ -1112,7 +1112,7 @@
   }
 
   .cn-sidebar-inner {
-    @apply bg-sidebar group-data-[variant=floating]:ring-sidebar-border group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:shadow-sm group-data-[variant=floating]:ring-1;
+    @apply bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass-strong shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground/80 group-data-[variant=floating]:ring-glass-border group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:shadow-glass-raised group-data-[variant=floating]:ring-1;
   }
 
   .cn-sidebar-rail {
@@ -1120,11 +1120,11 @@
   }
 
   .cn-sidebar-inset {
-    @apply bg-background md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow-sm md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2;
+    @apply bg-background md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow-glass md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2;
   }
 
   .cn-sidebar-input {
-    @apply bg-background h-8 w-full shadow-none;
+    @apply bg-glass-tint-subtle text-foreground border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground/80 h-8 w-full;
   }
 
   .cn-sidebar-header {
@@ -1140,7 +1140,7 @@
   }
 
   .cn-sidebar-separator {
-    @apply bg-sidebar-border mx-2;
+    @apply bg-glass-border mx-2;
   }
 
   .cn-sidebar-group {
@@ -1160,23 +1160,23 @@
   }
 
   .cn-sidebar-group-action {
-    @apply text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground absolute top-3.5 right-3 w-5 rounded-md p-0 focus-visible:ring-2 [&>svg]:size-4;
+    @apply text-sidebar-foreground ring-sidebar-ring hover:bg-glass-tint hover:text-foreground absolute top-3.5 right-3 w-5 rounded-md p-0 focus-visible:ring-2 [&>svg]:size-4;
   }
 
   .cn-sidebar-menu-button {
-    @apply ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground active:bg-sidebar-accent active:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground gap-2 rounded-md p-2 text-left text-sm transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 data-active:font-medium;
+    @apply ring-sidebar-ring hover:bg-glass-tint hover:text-foreground active:bg-glass-tint active:text-foreground data-active:bg-glass-tint data-active:text-foreground data-open:hover:bg-glass-tint data-open:hover:text-foreground gap-2 rounded-md p-2 text-left text-sm transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 data-active:font-medium;
   }
 
   .cn-sidebar-menu-button-aria {
-    @apply aria-expanded:hover:bg-sidebar-accent aria-expanded:hover:text-sidebar-accent-foreground;
+    @apply aria-expanded:hover:bg-glass-tint aria-expanded:hover:text-foreground;
   }
 
   .cn-sidebar-menu-button-variant-default {
-    @apply hover:bg-sidebar-accent hover:text-sidebar-accent-foreground;
+    @apply hover:bg-glass-tint hover:text-foreground;
   }
 
   .cn-sidebar-menu-button-variant-outline {
-    @apply bg-background hover:bg-sidebar-accent hover:text-sidebar-accent-foreground shadow-[0_0_0_1px_var(--sidebar-border)] hover:shadow-[0_0_0_1px_var(--sidebar-accent)];
+    @apply bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground/80 hover:bg-glass-tint hover:text-foreground border border-glass-border shadow-glass hover:border-glass-border;
   }
 
   .cn-sidebar-menu-button-size-default {
@@ -1192,7 +1192,7 @@
   }
 
   .cn-sidebar-menu-action {
-    @apply text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground peer-hover/menu-button:text-sidebar-accent-foreground absolute top-1.5 right-1 aspect-square w-5 rounded-md p-0 peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1 focus-visible:ring-2 [&>svg]:size-4;
+    @apply text-sidebar-foreground ring-sidebar-ring hover:bg-glass-tint hover:text-foreground peer-hover/menu-button:text-foreground absolute top-1.5 right-1 aspect-square w-5 rounded-md p-0 peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1 focus-visible:ring-2 [&>svg]:size-4;
   }
 
   .cn-sidebar-menu-badge {
@@ -1216,7 +1216,7 @@
   }
 
   .cn-sidebar-menu-sub-button {
-    @apply text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground active:bg-sidebar-accent active:text-sidebar-accent-foreground [&>svg]:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground h-7 gap-2 rounded-md px-2 focus-visible:ring-2 data-[size=md]:text-sm data-[size=sm]:text-xs [&>svg]:size-4;
+    @apply text-sidebar-foreground ring-sidebar-ring hover:bg-glass-tint hover:text-foreground active:bg-glass-tint active:text-foreground [&>svg]:text-foreground data-active:bg-glass-tint data-active:text-foreground h-7 gap-2 rounded-md px-2 focus-visible:ring-2 data-[size=md]:text-sm data-[size=sm]:text-xs [&>svg]:size-4;
   }
 
   /* MARK: Skeleton */
@@ -1318,15 +1318,15 @@
   }
 
   .cn-tabs-list {
-    @apply rounded-lg p-[3px] group-data-horizontal/tabs:h-9 data-[variant=line]:rounded-none;
+    @apply rounded-lg p-[3px] group-data-horizontal/tabs:h-9 data-[variant=line]:rounded-none data-[variant=default]:border data-[variant=default]:border-glass-border data-[variant=default]:shadow-glass;
   }
 
   .cn-tabs-trigger {
-    @apply gap-1.5 rounded-md border border-transparent px-2 py-1 text-sm font-medium group-data-[variant=default]/tabs-list:data-active:shadow-sm group-data-[variant=line]/tabs-list:data-active:shadow-none [&_svg:not([class*='size-'])]:size-4 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5;
+    @apply gap-1.5 rounded-md border border-transparent px-2 py-1 text-sm font-medium group-data-[variant=default]/tabs-list:data-active:shadow-glass group-data-[variant=line]/tabs-list:data-active:shadow-none [&_svg:not([class*='size-'])]:size-4 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5;
   }
 
   .cn-tabs-trigger-aria {
-    @apply group-data-[variant=default]/tabs-list:data-selected:shadow-sm group-data-[variant=line]/tabs-list:data-selected:shadow-none;
+    @apply group-data-[variant=default]/tabs-list:data-selected:shadow-glass group-data-[variant=line]/tabs-list:data-selected:shadow-none;
   }
 
   .cn-tabs-content {

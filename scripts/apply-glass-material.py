@@ -674,6 +674,146 @@ def transform_tooltip_content(old: str) -> str:
     )
 
 
+def transform_breadcrumb_link(old: str) -> str:
+    if "hover:bg-glass" in old:
+        return old
+    keep = [t for t in old.split() if t != "transition-colors"]
+    return (
+        " ".join(keep)
+        + " hover:bg-glass-tint-subtle hover:supports-backdrop-filter:backdrop-blur-glass "
+        "rounded-sm px-1 transition-[color,background-color,box-shadow]"
+    )
+
+
+def transform_resizable_handle_icon(old: str) -> str:
+    if "bg-glass" in old:
+        return old
+    keep = [t for t in old.split() if t != "bg-border"]
+    return (
+        "bg-glass-tint-strong border border-glass-border supports-backdrop-filter:backdrop-blur-glass "
+        f"shadow-glass {GLASS_FALLBACK} " + " ".join(keep)
+    )
+
+
+def transform_scroll_area_thumb(old: str) -> str:
+    if "bg-glass" in old:
+        return old
+    keep = [t for t in old.split() if t != "bg-border"]
+    return "bg-glass-border " + " ".join(keep)
+
+
+def transform_sidebar_inner(old: str) -> str:
+    if "bg-glass-tint" in old or "backdrop-blur-glass" in old:
+        return old
+    keep: list[str] = []
+    for t in old.split():
+        if t.startswith("bg-sidebar") or t == "bg-sidebar":
+            continue
+        if "ring-sidebar-border" in t:
+            keep.append(t.replace("ring-sidebar-border", "ring-glass-border"))
+            continue
+        if t == "group-data-[variant=floating]:shadow-sm":
+            keep.append("group-data-[variant=floating]:shadow-glass-raised")
+            continue
+        keep.append(t)
+    return (
+        "bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass-strong "
+        f"shadow-glass {GLASS_FALLBACK} " + " ".join(keep)
+    )
+
+
+def transform_sidebar_input(old: str) -> str:
+    if "bg-glass" in old or "backdrop-blur-glass" in old:
+        return old
+    keep = [t for t in old.split() if t not in ("bg-background", "shadow-none")]
+    return f"{GLASS_CONTROL} " + " ".join(keep)
+
+
+def transform_sidebar_separator(old: str) -> str:
+    if "bg-glass-border" in old:
+        return old
+    keep = [t for t in old.split() if t != "bg-sidebar-border"]
+    return "bg-glass-border " + " ".join(keep)
+
+
+def _sidebar_accent_to_glass(token: str) -> str:
+    replacements = {
+        "hover:bg-sidebar-accent": "hover:bg-glass-tint",
+        "hover:text-sidebar-accent-foreground": "hover:text-foreground",
+        "active:bg-sidebar-accent": "active:bg-glass-tint",
+        "active:text-sidebar-accent-foreground": "active:text-foreground",
+        "data-active:bg-sidebar-accent": "data-active:bg-glass-tint",
+        "data-active:text-sidebar-accent-foreground": "data-active:text-foreground",
+        "data-open:hover:bg-sidebar-accent": "data-open:hover:bg-glass-tint",
+        "data-open:hover:text-sidebar-accent-foreground": "data-open:hover:text-foreground",
+        "aria-expanded:hover:bg-sidebar-accent": "aria-expanded:hover:bg-glass-tint",
+        "aria-expanded:hover:text-sidebar-accent-foreground": "aria-expanded:hover:text-foreground",
+        "peer-hover/menu-button:text-sidebar-accent-foreground": "peer-hover/menu-button:text-foreground",
+        "peer-data-active/menu-button:text-sidebar-accent-foreground": "peer-data-active/menu-button:text-foreground",
+        "[&>svg]:text-sidebar-accent-foreground": "[&>svg]:text-foreground",
+    }
+    return replacements.get(token, token)
+
+
+def transform_sidebar_interactive(old: str) -> str:
+    if "hover:bg-glass-tint" in old and "data-active:bg-glass-tint" in old:
+        return old
+    return " ".join(_sidebar_accent_to_glass(t) for t in old.split())
+
+
+def transform_sidebar_menu_button_outline(old: str) -> str:
+    if "bg-glass" in old or "backdrop-blur-glass" in old:
+        return old
+    keep: list[str] = []
+    for t in old.split():
+        if t == "bg-background":
+            continue
+        if "shadow-[0_0_0_1px_var(--sidebar-border)]" in t:
+            keep.append("border border-glass-border shadow-glass")
+            continue
+        if "hover:shadow-[0_0_0_1px_var(--sidebar-accent)]" in t:
+            keep.append("hover:border-glass-border")
+            continue
+        keep.append(_sidebar_accent_to_glass(t))
+    return (
+        f"bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass {GLASS_FALLBACK} "
+        + " ".join(keep)
+    )
+
+
+def transform_sidebar_inset(old: str) -> str:
+    if "shadow-glass" in old:
+        return old
+    keep: list[str] = []
+    for t in old.split():
+        if t.endswith("shadow-sm") or t == "md:peer-data-[variant=inset]:shadow-sm":
+            keep.append(t.replace("shadow-sm", "shadow-glass"))
+            continue
+        keep.append(t)
+    return " ".join(keep)
+
+
+def transform_tabs_list(old: str) -> str:
+    if "border-glass-border" in old or "bg-glass" in old:
+        return old
+    return (
+        f"{old} data-[variant=default]:border data-[variant=default]:border-glass-border "
+        "data-[variant=default]:shadow-glass"
+    )
+
+
+def transform_tabs_trigger(old: str) -> str:
+    if "data-active:shadow-glass" in old or "data-selected:shadow-glass" in old:
+        return old
+    keep: list[str] = []
+    for t in old.split():
+        if t.endswith("data-active:shadow-sm") or t.endswith("data-selected:shadow-sm"):
+            keep.append(t.replace("shadow-sm", "shadow-glass"))
+            continue
+        keep.append(t)
+    return " ".join(keep)
+
+
 TRANSFORMS = {
     "cn-button-variant-default": transform_button_default,
     "cn-button-variant-outline": transform_button_outline,
@@ -759,6 +899,23 @@ TRANSFORMS = {
     "cn-toast": transform_toast,
     "cn-tooltip-content": transform_tooltip_content,
     "cn-tooltip-content-aria": transform_tooltip_content,
+    "cn-breadcrumb-link": transform_breadcrumb_link,
+    "cn-resizable-handle-icon": transform_resizable_handle_icon,
+    "cn-scroll-area-thumb": transform_scroll_area_thumb,
+    "cn-sidebar-inner": transform_sidebar_inner,
+    "cn-sidebar-input": transform_sidebar_input,
+    "cn-sidebar-separator": transform_sidebar_separator,
+    "cn-sidebar-inset": transform_sidebar_inset,
+    "cn-sidebar-group-action": transform_sidebar_interactive,
+    "cn-sidebar-menu-button": transform_sidebar_interactive,
+    "cn-sidebar-menu-button-aria": transform_sidebar_interactive,
+    "cn-sidebar-menu-button-variant-default": transform_sidebar_interactive,
+    "cn-sidebar-menu-button-variant-outline": transform_sidebar_menu_button_outline,
+    "cn-sidebar-menu-action": transform_sidebar_interactive,
+    "cn-sidebar-menu-sub-button": transform_sidebar_interactive,
+    "cn-tabs-list": transform_tabs_list,
+    "cn-tabs-trigger": transform_tabs_trigger,
+    "cn-tabs-trigger-aria": transform_tabs_trigger,
 }
 
 

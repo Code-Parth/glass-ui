@@ -111,14 +111,14 @@ The inventory below was derived from the `.tsx` files in the three `ui` director
 
 | Component | Base UI | Radix | Aria | Notes |
 | --- | --- | --- | --- | --- |
-| `aspect-ratio` | [ ] | [ ] | [ ] | |
-| `breadcrumb` | [ ] | [ ] | [ ] | |
-| `carousel` | [ ] | [ ] | [ ] | |
-| `pagination` | [ ] | [ ] | [ ] | |
-| `resizable` | [ ] | [ ] | [ ] | |
-| `scroll-area` | [ ] | [ ] | [ ] | |
-| `sidebar` | [ ] | [ ] | [ ] | |
-| `tabs` | [ ] | [ ] | [ ] | |
+| `aspect-ratio` | [x] | [x] | [x] | Layout primitive; no glass surface. Showcase: `examples/component-showcase/aspect-ratio/`. |
+| `breadcrumb` | [x] | [x] | [x] | Glass link hover via `cn-breadcrumb-link`. Showcase: `examples/component-showcase/breadcrumb/`. |
+| `carousel` | [x] | [x] | [x] | Prev/next inherit glass Button. Showcase: `examples/component-showcase/carousel/`. |
+| `pagination` | [x] | [x] | [x] | Active/ghost links inherit glass Button. Showcase: `examples/component-showcase/pagination/`. |
+| `resizable` | [x] | [x] | [x] | Glass handle + frosted handle icon. Showcase: `examples/component-showcase/resizable/`. |
+| `scroll-area` | [x] | [x] | [x] | Glass scrollbar thumb (+ Aria color token). Showcase: `examples/component-showcase/scroll-area/`. |
+| `sidebar` | [x] | [x] | [x] | Frosted shell + glass interactive accents. Showcase: `examples/component-showcase/sidebar/`. |
+| `tabs` | [x] | [x] | [x] | Glass list + frosted active trigger (+ Aria). Showcase: `examples/component-showcase/tabs/`. |
 
 ### 6. Data and specialized interfaces
 
