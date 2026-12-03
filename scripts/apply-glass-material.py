@@ -188,6 +188,36 @@ def transform_button_group_separator(old: str) -> str:
     return ("bg-glass-border " + " ".join(keep)).strip()
 
 
+def transform_field_label(old: str) -> str:
+    if "border-glass-border" in old or "bg-glass-tint-subtle" in old:
+        return old
+    out: list[str] = []
+    for t in old.split():
+        if "hover:bg-muted/50" in t:
+            out.append(t.replace("bg-muted/50", "bg-glass-tint"))
+            continue
+        if "hover:bg-input/40" in t:
+            out.append(t.replace("bg-input/40", "bg-glass-tint"))
+            continue
+        if t == "has-[>[data-slot=field]]:border":
+            out.extend(
+                [
+                    "has-[>[data-slot=field]]:border",
+                    "has-[>[data-slot=field]]:border-glass-border",
+                    "has-[>[data-slot=field]]:bg-glass-tint-subtle",
+                    "has-[>[data-slot=field]]:supports-backdrop-filter:backdrop-blur-glass",
+                    "has-[>[data-slot=field]]:shadow-glass",
+                    "has-[>[data-slot=field]]:reduced-transparency:bg-glass-opaque",
+                    "has-[>[data-slot=field]]:reduced-transparency:backdrop-blur-none",
+                    "has-[>[data-slot=field]]:contrast-more:bg-glass-opaque",
+                    "has-[>[data-slot=field]]:contrast-more:backdrop-blur-none",
+                ]
+            )
+            continue
+        out.append(t)
+    return " ".join(out)
+
+
 TRANSFORMS = {
     "cn-button-variant-default": transform_button_default,
     "cn-button-variant-outline": transform_button_outline,
@@ -202,6 +232,7 @@ TRANSFORMS = {
     "cn-dialog-content-aria": transform_dialog_content,
     "cn-button-group-text": transform_button_group_text,
     "cn-button-group-separator": transform_button_group_separator,
+    "cn-field-label": transform_field_label,
 }
 
 

@@ -58,7 +58,7 @@ The inventory below was derived from the `.tsx` files in the three `ui` director
 | --- | --- | --- | --- | --- |
 | `button-group` | [x] | [x] | [x] | Glass text + separator via style maps. Showcase: `examples/component-showcase/button-group/`. Chrome verified; Safari/Firefox skipped. |
 | `label` | [x] | [x] | [x] | Typography-only; no glass surface. Showcase: `examples/component-showcase/label/`. |
-| `field` | [ ] | [ ] | [ ] | |
+| `field` | [x] | [x] | [x] | Choice-card glass via `cn-field-label`; separator chip `bg-glass-opaque`. Showcase: `examples/component-showcase/field/`. |
 | `input-group` | [ ] | [ ] | [ ] | |
 | `input-otp` | [ ] | [ ] | [ ] | |
 | `textarea` | [ ] | [ ] | [ ] | |
