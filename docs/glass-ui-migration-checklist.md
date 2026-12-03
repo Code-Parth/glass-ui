@@ -84,7 +84,7 @@ The inventory below was derived from the `.tsx` files in the three `ui` director
 | `item` | [x] | [x] | [x] | Glass borders/muted fills via cn-item*. Showcase: `examples/component-showcase/item/`. |
 | `kbd` | [x] | [x] | [x] | Glass chip via cn-kbd. Showcase: `examples/component-showcase/kbd/`. |
 | `progress` | [x] | [x] | [x] | Glass track via cn-progress*. Showcase: `examples/component-showcase/progress/`. |
-| `separator` | [ ] | [ ] | [ ] | |
+| `separator` | [x] | [x] | [x] | Hairline bg-glass-border via cn-separator. Showcase: `examples/component-showcase/separator/`. |
 | `skeleton` | [ ] | [ ] | [ ] | |
 | `spinner` | [ ] | [ ] | [ ] | |
 
