@@ -49,7 +49,7 @@ function TooltipContent({
         <TooltipPrimitive.Popup
           data-slot="tooltip-content"
           className={cn(
-            "cn-tooltip-content cn-tooltip-content-logical z-50 w-fit max-w-xs origin-(--transform-origin) bg-foreground text-background",
+            "cn-tooltip-content cn-tooltip-content-logical z-50 w-fit max-w-xs origin-(--transform-origin) border-glass-border bg-[color-mix(in_oklch,var(--foreground)_82%,transparent)] text-background supports-backdrop-filter:backdrop-blur-glass-strong shadow-glass-raised",
             className
           )}
           {...props}

@@ -97,15 +97,15 @@ The inventory below was derived from the `.tsx` files in the three `ui` director
 | `context-menu` | [x] | [x] | [x] | Glass content/sub-content (+ Aria) + separator; uses shared `cn-menu-translucent`. Showcase: `examples/component-showcase/context-menu/`. |
 | `drawer` | [x] | [x] | [x] | Glass overlay + content/popup; handle where mapped. Showcase: `examples/component-showcase/drawer/`. |
 | `dropdown-menu` | [x] | [x] | [x] | Glass content/sub-content (+ Aria) + separator; shared `cn-menu-translucent`. Showcase: `examples/component-showcase/dropdown-menu/`. |
-| `hover-card` | [ ] | [ ] | [ ] | |
-| `menubar` | [ ] | [ ] | n/a | |
-| `navigation-menu` | [ ] | [ ] | n/a | |
-| `popover` | [ ] | [ ] | [ ] | |
-| `select` | [ ] | [ ] | [ ] | |
-| `sheet` | [ ] | [ ] | [ ] | |
-| `sonner` | [ ] | [ ] | [ ] | |
-| `toast` | [ ] | n/a | n/a | |
-| `tooltip` | [ ] | [ ] | [ ] | |
+| `hover-card` | [x] | [x] | [x] | Glass content (+ Aria). Showcase: `examples/component-showcase/hover-card/`. |
+| `menubar` | [x] | [x] | n/a | Glass shell/menus/trigger. Showcase: `examples/component-showcase/menubar/`. |
+| `navigation-menu` | [x] | [x] | n/a | Glass viewport/popup/content/trigger. Showcase: `examples/component-showcase/navigation-menu/`. |
+| `popover` | [x] | [x] | [x] | Glass content (+ Aria). Showcase: `examples/component-showcase/popover/`. |
+| `select` | [x] | [x] | [x] | Glass trigger + content (+ Aria). Showcase: `examples/component-showcase/select/`. |
+| `sheet` | [x] | [x] | [x] | Glass overlay + content. Showcase: `examples/component-showcase/sheet/`. |
+| `sonner` | [x] | [x] | [x] | Glass via `cn-toast` + glass CSS vars. Showcase: `examples/component-showcase/sonner/`. |
+| `toast` | [x] | n/a | n/a | Base-only glass toast panel. Showcase: `examples/component-showcase/toast/`. |
+| `tooltip` | [x] | [x] | [x] | Inverted frosted tooltip (+ Aria). Showcase: `examples/component-showcase/tooltip/`. |
 
 ### 5. Navigation and layout
 

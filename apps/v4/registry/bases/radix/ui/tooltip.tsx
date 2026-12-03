@@ -41,7 +41,7 @@ function TooltipContent({
         data-slot="tooltip-content"
         sideOffset={sideOffset}
         className={cn(
-          "cn-tooltip-content z-50 w-fit max-w-xs origin-(--radix-tooltip-content-transform-origin) bg-foreground text-background",
+          "cn-tooltip-content z-50 w-fit max-w-xs origin-(--radix-tooltip-content-transform-origin) border-glass-border bg-[color-mix(in_oklch,var(--foreground)_82%,transparent)] text-background supports-backdrop-filter:backdrop-blur-glass-strong shadow-glass-raised",
           className
         )}
         {...props}

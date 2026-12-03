@@ -587,6 +587,93 @@ def transform_command_item(old: str) -> str:
     return " ".join(out)
 
 
+def transform_menubar_root(old: str) -> str:
+    if "bg-glass-tint" in old or "backdrop-blur-glass" in old:
+        return old
+    keep = [
+        t
+        for t in old.split()
+        if t not in ("border", "shadow-xs") and not t.endswith(":shadow-xs")
+    ]
+    return (
+        f"border border-glass-border bg-glass-tint-subtle "
+        f"supports-backdrop-filter:backdrop-blur-glass shadow-glass {GLASS_FALLBACK} "
+        + " ".join(keep)
+    )
+
+
+def transform_menubar_trigger(old: str) -> str:
+    if "bg-glass-tint" in old:
+        return old
+    out: list[str] = []
+    for t in old.split():
+        if "bg-muted" in t:
+            out.append(t.replace("bg-muted", "bg-glass-tint"))
+            continue
+        out.append(t)
+    return " ".join(out)
+
+
+def transform_nav_menu_content(old: str) -> str:
+    if "bg-glass-tint" in old:
+        return old
+    s = old.replace("bg-popover", "bg-glass-tint-strong")
+    s = s.replace("ring-foreground/10", "border-glass-border")
+    extras = (
+        "group-data-[viewport=false]/navigation-menu:supports-backdrop-filter:backdrop-blur-glass-strong "
+        "group-data-[viewport=false]/navigation-menu:shadow-glass-raised "
+        "group-data-[viewport=false]/navigation-menu:reduced-transparency:bg-glass-opaque "
+        "group-data-[viewport=false]/navigation-menu:reduced-transparency:backdrop-blur-none"
+    )
+    return f"{s} {extras}"
+
+
+def transform_nav_menu_trigger(old: str) -> str:
+    if "bg-glass-tint" in old:
+        return old
+    out: list[str] = []
+    for t in old.split():
+        if "bg-muted" in t:
+            out.append(t.replace("bg-muted", "bg-glass-tint").replace("bg-glass-tint/50", "bg-glass-tint-subtle"))
+            continue
+        out.append(t)
+    return " ".join(out)
+
+
+def transform_toast(old: str) -> str:
+    if "bg-glass-tint" in old or "backdrop-blur-glass" in old:
+        return old
+    keep = [t for t in old.split()]
+    return (
+        "bg-glass-tint-strong text-popover-foreground border border-glass-border "
+        "supports-backdrop-filter:backdrop-blur-glass-strong shadow-glass-raised "
+        "reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none "
+        "contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none "
+        "contrast-more:border-foreground " + " ".join(keep)
+    )
+
+
+def transform_tooltip_content(old: str) -> str:
+    # Keep inverted tooltip chrome (dark frosted) for contrast over any backdrop.
+    if "color-mix(in_oklch,var(--foreground)" in old or "backdrop-blur-glass" in old:
+        return old
+    keep = [
+        t
+        for t in old.split()
+        if t not in ("bg-foreground", "text-background")
+        and not t.startswith("bg-foreground")
+        and not t.startswith("text-background")
+        and not t.startswith("bg-glass")
+    ]
+    return (
+        "bg-[color-mix(in_oklch,var(--foreground)_82%,transparent)] text-background "
+        "border border-glass-border supports-backdrop-filter:backdrop-blur-glass-strong "
+        "shadow-glass-raised reduced-transparency:bg-foreground "
+        "reduced-transparency:backdrop-blur-none contrast-more:bg-foreground "
+        "contrast-more:border-background " + " ".join(keep)
+    )
+
+
 TRANSFORMS = {
     "cn-button-variant-default": transform_button_default,
     "cn-button-variant-outline": transform_button_outline,
@@ -650,6 +737,28 @@ TRANSFORMS = {
     "cn-dropdown-menu-sub-content": transform_combobox_content,
     "cn-dropdown-menu-sub-content-aria": transform_combobox_content,
     "cn-dropdown-menu-separator": transform_combobox_separator,
+    "cn-hover-card-content": transform_combobox_content,
+    "cn-hover-card-content-aria": transform_combobox_content,
+    "cn-popover-content": transform_combobox_content,
+    "cn-popover-content-aria": transform_combobox_content,
+    "cn-select-trigger": transform_field_control,
+    "cn-select-content": transform_combobox_content,
+    "cn-select-content-aria": transform_combobox_content,
+    "cn-select-separator": transform_combobox_separator,
+    "cn-sheet-overlay": transform_dialog_overlay,
+    "cn-sheet-content": transform_dialog_content,
+    "cn-menubar": transform_menubar_root,
+    "cn-menubar-content": transform_combobox_content,
+    "cn-menubar-sub-content": transform_combobox_content,
+    "cn-menubar-separator": transform_combobox_separator,
+    "cn-menubar-trigger": transform_menubar_trigger,
+    "cn-navigation-menu-viewport": transform_combobox_content,
+    "cn-navigation-menu-popup": transform_combobox_content,
+    "cn-navigation-menu-content": transform_nav_menu_content,
+    "cn-navigation-menu-trigger": transform_nav_menu_trigger,
+    "cn-toast": transform_toast,
+    "cn-tooltip-content": transform_tooltip_content,
+    "cn-tooltip-content-aria": transform_tooltip_content,
 }
 
 
