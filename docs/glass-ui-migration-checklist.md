@@ -47,7 +47,7 @@ The inventory below was derived from the `.tsx` files in the three `ui` director
 
 | Component | Base UI | Radix | Aria | Notes |
 | --- | --- | --- | --- | --- |
-| `button` | [ ] | [ ] | [ ] | |
+| `button` | [x] | [x] | [x] | Glass variants via style maps. Showcase: `examples/component-showcase/button/`. Chrome verified; Safari/Firefox skipped. |
 | `card` | [ ] | [ ] | [ ] | |
 | `input` | [ ] | [ ] | [ ] | |
 | `dialog` | [ ] | [ ] | [ ] | |
