@@ -156,6 +156,38 @@ def transform_dialog_content(old: str) -> str:
     return glass + " " + " ".join(keep)
 
 
+def transform_button_group_text(old: str) -> str:
+    if "bg-glass-tint" in old or "backdrop-blur-glass" in old:
+        return old
+    keep = []
+    for t in old.split():
+        bare = t.split(":")[-1]
+        if bare.startswith("bg-muted") or bare == "bg-transparent":
+            continue
+        if t == "shadow-xs" or t.endswith(":shadow-xs"):
+            continue
+        if bare in ("border-transparent", "border-b-input"):
+            continue
+        if t == "group-has-[>[data-variant=outline]]/button-group:border-border":
+            keep.append(
+                "group-has-[>[data-variant=outline]]/button-group:border-glass-border"
+            )
+            continue
+        keep.append(t)
+    glass = (
+        f"bg-glass-tint-subtle border-glass-border "
+        f"supports-backdrop-filter:backdrop-blur-glass shadow-glass {GLASS_FALLBACK}"
+    )
+    return glass + " " + " ".join(keep)
+
+
+def transform_button_group_separator(old: str) -> str:
+    if "bg-glass-border" in old:
+        return old
+    keep = [t for t in old.split() if t != "bg-input" and not t.startswith("bg-input")]
+    return ("bg-glass-border " + " ".join(keep)).strip()
+
+
 TRANSFORMS = {
     "cn-button-variant-default": transform_button_default,
     "cn-button-variant-outline": transform_button_outline,
@@ -168,6 +200,8 @@ TRANSFORMS = {
     "cn-dialog-content": transform_dialog_content,
     "cn-dialog-overlay-aria": transform_dialog_overlay,
     "cn-dialog-content-aria": transform_dialog_content,
+    "cn-button-group-text": transform_button_group_text,
+    "cn-button-group-separator": transform_button_group_separator,
 }
 
 
