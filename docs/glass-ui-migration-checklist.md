@@ -79,7 +79,7 @@ The inventory below was derived from the `.tsx` files in the three `ui` director
 | `alert-dialog` | [x] | [x] | [x] | Overlay/content glass like dialog. Showcase: `examples/component-showcase/alert-dialog/`. |
 | `avatar` | [x] | [x] | [x] | Glass fallback/count via style maps. Showcase: `examples/component-showcase/avatar/`. |
 | `badge` | [x] | [x] | [x] | Glass secondary/outline/ghost. Showcase: `examples/component-showcase/badge/`. |
-| `collapsible` | [ ] | [ ] | [ ] | |
+| `collapsible` | [x] | [x] | [x] | Behavior primitive; no glass surface. Showcase: `examples/component-showcase/collapsible/`. |
 | `empty` | [ ] | [ ] | [ ] | |
 | `item` | [ ] | [ ] | [ ] | |
 | `kbd` | [ ] | [ ] | [ ] | |
