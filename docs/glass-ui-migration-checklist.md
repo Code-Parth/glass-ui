@@ -49,7 +49,7 @@ The inventory below was derived from the `.tsx` files in the three `ui` director
 | --- | --- | --- | --- | --- |
 | `button` | [x] | [x] | [x] | Glass variants via style maps. Showcase: `examples/component-showcase/button/`. Chrome verified; Safari/Firefox skipped. |
 | `card` | [x] | [x] | [x] | Glass surface via `cn-card`. Showcase: `examples/component-showcase/card/`. |
-| `input` | [ ] | [ ] | [ ] | |
+| `input` | [x] | [x] | [x] | Glass field via `cn-input`. Showcase: `examples/component-showcase/input/`. |
 | `dialog` | [ ] | [ ] | [ ] | |
 
 ### 2. Basic controls and forms
