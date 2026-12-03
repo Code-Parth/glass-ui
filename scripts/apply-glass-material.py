@@ -360,13 +360,34 @@ def transform_slider_thumb(old: str) -> str:
     )
 
 
+# Pressed/on fills must read on flat dark pages where --glass-tint matches the
+# background. Prefer a foreground wash over tint-on-same-color.
+TOGGLE_ON = (
+    "text-muted-foreground aria-pressed:bg-foreground/15 aria-pressed:text-foreground "
+    "aria-pressed:border-foreground/25 data-[state=on]:bg-foreground/15 "
+    "data-[state=on]:text-foreground data-[state=on]:border-foreground/25 "
+    "data-[state=on]:shadow-glass"
+)
+TOGGLE_SELECTED = "data-selected:bg-foreground/15 data-selected:text-foreground"
+
+
 def transform_toggle(old: str) -> str:
-    if "aria-pressed:bg-glass" in old:
-        return old
-    return " ".join(
-        "aria-pressed:bg-glass-tint" if t == "aria-pressed:bg-muted" else t
-        for t in old.split()
-    )
+    tokens = old.split()
+    out: list[str] = []
+    for t in tokens:
+        if t.startswith("aria-pressed:bg-") or t.startswith("data-[state=on]:bg-"):
+            continue
+        if t in (
+            "aria-pressed:text-foreground",
+            "aria-pressed:border-glass-border",
+            "data-[state=on]:text-foreground",
+            "data-[state=on]:text-accent-foreground",
+            "data-[state=on]:border-glass-border",
+            "data-[state=on]:shadow-glass",
+        ):
+            continue
+        out.append(t)
+    return " ".join(out + TOGGLE_ON.split())
 
 
 def transform_toggle_outline(old: str) -> str:
@@ -379,7 +400,7 @@ def transform_toggle_outline(old: str) -> str:
         if t == "border-input" or t.endswith(":border-input"):
             continue
         if t == "hover:bg-muted":
-            keep.append("hover:bg-glass-tint")
+            keep.append("hover:bg-foreground/5")
             continue
         keep.append(t)
     return (
@@ -399,12 +420,21 @@ def transform_toggle_group(old: str) -> str:
 
 
 def transform_toggle_group_item(old: str) -> str:
-    if "data-[state=on]:bg-glass" in old:
-        return old
-    return " ".join(
-        "data-[state=on]:bg-glass-tint" if t == "data-[state=on]:bg-muted" else t
-        for t in old.split()
+    tokens = old.split()
+    out: list[str] = []
+    for t in tokens:
+        if t.startswith("data-[state=on]:bg-") or t in (
+            "data-[state=on]:text-foreground",
+            "data-[state=on]:border-glass-border",
+            "data-[state=on]:shadow-glass",
+        ):
+            continue
+        out.append(t)
+    on = (
+        "data-[state=on]:bg-foreground/15 data-[state=on]:text-foreground "
+        "data-[state=on]:border-foreground/25 data-[state=on]:shadow-glass"
     )
+    return " ".join(out + on.split())
 
 
 def transform_accordion_shell(old: str) -> str:
