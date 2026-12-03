@@ -83,7 +83,7 @@ The inventory below was derived from the `.tsx` files in the three `ui` director
 | `empty` | [x] | [x] | [x] | Glass dashed panel via cn-empty. Showcase: `examples/component-showcase/empty/`. |
 | `item` | [x] | [x] | [x] | Glass borders/muted fills via cn-item*. Showcase: `examples/component-showcase/item/`. |
 | `kbd` | [x] | [x] | [x] | Glass chip via cn-kbd. Showcase: `examples/component-showcase/kbd/`. |
-| `progress` | [ ] | [ ] | [ ] | |
+| `progress` | [x] | [x] | [x] | Glass track via cn-progress*. Showcase: `examples/component-showcase/progress/`. |
 | `separator` | [ ] | [ ] | [ ] | |
 | `skeleton` | [ ] | [ ] | [ ] | |
 | `spinner` | [ ] | [ ] | [ ] | |
