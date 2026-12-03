@@ -66,7 +66,7 @@ The inventory below was derived from the `.tsx` files in the three `ui` director
 | `checkbox` | [x] | [x] | [x] | Glass unchecked via `cn-checkbox`. Showcase: `examples/component-showcase/checkbox/`. |
 | `radio-group` | [x] | [x] | [x] | Glass items via cn-radio-group-item. Showcase: examples/component-showcase/radio-group/. |
 | `switch` | [x] | [x] | [x] | Glass unchecked track via cn-switch. Showcase: examples/component-showcase/switch/. |
-| `slider` | [ ] | [ ] | [ ] | |
+| `slider` | [x] | [x] | [x] | Glass track/thumb via cn-slider-*. Showcase: examples/component-showcase/slider/. |
 | `toggle` | [ ] | [ ] | [ ] | |
 | `toggle-group` | [ ] | [ ] | [ ] | |
 
