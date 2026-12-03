@@ -80,7 +80,7 @@ The inventory below was derived from the `.tsx` files in the three `ui` director
 | `avatar` | [x] | [x] | [x] | Glass fallback/count via style maps. Showcase: `examples/component-showcase/avatar/`. |
 | `badge` | [x] | [x] | [x] | Glass secondary/outline/ghost. Showcase: `examples/component-showcase/badge/`. |
 | `collapsible` | [x] | [x] | [x] | Behavior primitive; no glass surface. Showcase: `examples/component-showcase/collapsible/`. |
-| `empty` | [ ] | [ ] | [ ] | |
+| `empty` | [x] | [x] | [x] | Glass dashed panel via cn-empty. Showcase: `examples/component-showcase/empty/`. |
 | `item` | [ ] | [ ] | [ ] | |
 | `kbd` | [ ] | [ ] | [ ] | |
 | `progress` | [ ] | [ ] | [ ] | |
