@@ -517,13 +517,14 @@ def write_tokens() -> None:
 }
 
 .dark {
-  --glass-tint: oklch(0.32 0.02 250 / 0.48);
-  --glass-tint-strong: oklch(0.38 0.02 250 / 0.66);
-  --glass-tint-subtle: oklch(0.4 0.02 250 / 0.28);
-  --glass-border: oklch(0.85 0.02 230 / 0.22);
-  --glass-highlight: oklch(1 0 0 / 0.28);
-  --glass-opaque: oklch(0.22 0.015 250);
-  --glass-overlay: oklch(0.1 0.02 250 / 0.48);
+  /* Match page background so dark glass reads transparent rather than tinted. */
+  --glass-tint: oklch(0.145 0 0 / 0.28);
+  --glass-tint-strong: oklch(0.145 0 0 / 0.48);
+  --glass-tint-subtle: oklch(0.145 0 0 / 0.14);
+  --glass-border: oklch(1 0 0 / 0.16);
+  --glass-highlight: oklch(1 0 0 / 0.22);
+  --glass-opaque: oklch(0.145 0 0);
+  --glass-overlay: oklch(0 0 0 / 0.48);
   --glass-shadow-surface:
     0 0.5px 1px oklch(0 0 0 / 0.35),
     0 8px 22px oklch(0 0 0 / 0.28),

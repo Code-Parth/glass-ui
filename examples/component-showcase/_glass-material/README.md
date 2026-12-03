@@ -25,9 +25,10 @@ Shared material preview for Gate 1 covering `button`, `card`, `input` and `dialo
 - Browser: Google Chrome 157 (headless) on Linux
 - Viewport: 1440×900 desktop and 390×844 mobile
 - States exercised in the demo: default, disabled, invalid, focus-visible target, dialog open trigger
-- Themes: light and dark
+- Themes: light and dark (dark glass tint matches page background / stays near-transparent)
 - Fallbacks encoded in style maps (`reduced-transparency`, `contrast-more`, `supports-backdrop-filter`); not visually forced in these captures
 - Safari / Firefox: not available in this environment (skipped)
+- Regenerated via `scripts/regenerate-glass-showcase-screenshots.mjs` after dark tint token reset
 
 ## Limitations
 
