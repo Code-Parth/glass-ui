@@ -63,9 +63,26 @@ pnpm --filter=v4 typecheck
 
 The style build uses Bun internally and builds workspace dependencies first. Confirm installed runtimes and review output before relying on these commands. The full registry build is `pnpm --filter=v4 registry:build`.
 
+## Working decisions (provisional)
+
+Recorded so migration can proceed. Revisit before publishing.
+
+| Topic | Working choice |
+| --- | --- |
+| Library / distribution | Keep converting this repository in place as an installable glass-styled shadcn registry. Final package name and public URL remain open. |
+| Bases | Convert Base UI, Radix and Aria in lockstep where files exist. Release support for Aria is still a separate publish decision. |
+| Material | Frosted glass with cool translucent tint, backdrop blur, inset highlight/bevel via `shadow-glass` / `shadow-glass-raised`, and hairline `glass-border`. Clearer surfaces for fields; stronger frost for dialogs; primary actions keep a tinted primary mix for affordance. |
+| Tokens | Semantic CSS variables in `apps/v4/app/glass-tokens.css` (`--glass-tint`, `--glass-tint-strong`, `--glass-tint-subtle`, `--glass-border`, `--glass-highlight`, `--glass-opaque`, `--glass-overlay`, `--glass-blur`, `--glass-blur-strong`, shadow tokens). Mapped into Tailwind via `@theme inline`. |
+| Fallbacks | `reduced-transparency` and `contrast-more` variants force opaque surfaces; `supports-backdrop-filter:` gates blur. No SVG displacement in the baseline. |
+| Consumer CSS | Installable components inline Tailwind from style maps; consumers still need the glass CSS variables (and the two custom variants) in their theme. Document beside init instructions before release. |
+| Browsers | Chromium is the verification browser in this environment. Safari and Firefox remain unchecked until available; record skips per component. |
+| First release scope | Prototype set first: `button`, `card`, `input`, `dialog`. Broader batches follow the checklist order after Gate 1–2. |
+| Refraction | Deferred. Cursor SVG filter stays reference-only. |
+
 ## Decisions still open
 
-- Library name, public distribution and whether all three bases are release targets.
-- The visual balance between clear glass and frosted glass, including dark mode.
-- Which components and browsers constitute the first release.
+- Final library name and public distribution URL.
+- Whether Aria ships in the first published release.
+- Exact frosted vs clearer balance after broader visual review.
+- Safari / Firefox sign-off and mobile viewport pass for release.
 - Whether optional refraction is worth its compatibility and performance costs.

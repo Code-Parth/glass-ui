@@ -1,0 +1,276 @@
+#!/usr/bin/env python3
+"""Apply glass material @apply transforms to registry style CSS files."""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+GLASS_FALLBACK = (
+    "reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none "
+    "contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none "
+    "contrast-more:border-foreground/80"
+)
+GLASS_CONTROL = (
+    f"bg-glass-tint-subtle text-foreground border-glass-border "
+    f"supports-backdrop-filter:backdrop-blur-glass shadow-glass {GLASS_FALLBACK}"
+)
+
+
+def set_apply(css: str, selector: str, transform) -> tuple[str, bool]:
+    pattern = re.compile(
+        rf"(\.{re.escape(selector)}\s*\{{\s*\n\s*@apply )([^;]+)(;)",
+        re.M,
+    )
+    found = False
+
+    def repl(m: re.Match[str]) -> str:
+        nonlocal found
+        found = True
+        return m.group(1) + transform(m.group(2)) + m.group(3)
+
+    return pattern.sub(repl, css), found
+
+
+def transform_button_default(_old: str) -> str:
+    return (
+        "bg-[color-mix(in_oklch,var(--primary)_78%,transparent)] text-primary-foreground "
+        "border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass-raised "
+        "hover:bg-[color-mix(in_oklch,var(--primary)_90%,transparent)] "
+        "reduced-transparency:bg-primary reduced-transparency:backdrop-blur-none "
+        "contrast-more:bg-primary contrast-more:backdrop-blur-none contrast-more:border-foreground"
+    )
+
+
+def transform_button_outline(_old: str) -> str:
+    return (
+        f"border-glass-border {GLASS_CONTROL} "
+        "hover:bg-glass-tint hover:text-foreground "
+        "dark:bg-glass-tint-subtle dark:border-glass-border dark:hover:bg-glass-tint "
+        "aria-expanded:bg-glass-tint aria-expanded:text-foreground"
+    )
+
+
+def transform_button_secondary(_old: str) -> str:
+    return (
+        "bg-[color-mix(in_oklch,var(--secondary)_70%,transparent)] text-secondary-foreground "
+        "border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass "
+        "hover:bg-[color-mix(in_oklch,var(--secondary)_85%,var(--foreground)_5%)] "
+        "aria-expanded:bg-glass-tint-strong aria-expanded:text-secondary-foreground "
+        "reduced-transparency:bg-secondary reduced-transparency:backdrop-blur-none "
+        "contrast-more:bg-secondary contrast-more:backdrop-blur-none"
+    )
+
+
+def transform_button_ghost(_old: str) -> str:
+    return (
+        "hover:bg-glass-tint-subtle hover:text-foreground hover:shadow-glass "
+        "hover:supports-backdrop-filter:backdrop-blur-glass "
+        "dark:hover:bg-glass-tint-subtle aria-expanded:bg-glass-tint-subtle "
+        "aria-expanded:text-foreground "
+        "reduced-transparency:hover:bg-muted contrast-more:hover:bg-muted"
+    )
+
+
+def transform_button_destructive(_old: str) -> str:
+    return (
+        "bg-[color-mix(in_oklch,var(--destructive)_18%,transparent)] text-destructive "
+        "border-[color-mix(in_oklch,var(--destructive)_35%,transparent)] "
+        "supports-backdrop-filter:backdrop-blur-glass shadow-glass "
+        "hover:bg-[color-mix(in_oklch,var(--destructive)_28%,transparent)] "
+        "focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 "
+        "focus-visible:border-destructive/40 "
+        "dark:bg-[color-mix(in_oklch,var(--destructive)_28%,transparent)] "
+        "dark:hover:bg-[color-mix(in_oklch,var(--destructive)_38%,transparent)] "
+        "reduced-transparency:bg-destructive/10 reduced-transparency:backdrop-blur-none "
+        "contrast-more:bg-destructive/20 contrast-more:backdrop-blur-none"
+    )
+
+
+def transform_card(old: str) -> str:
+    keep = []
+    for t in old.split():
+        bare = t.split(":")[-1]
+        if bare.startswith("bg-card") or bare == "shadow-xs":
+            continue
+        if bare.startswith("ring-foreground") or bare == "ring-1":
+            continue
+        keep.append(t)
+    glass = (
+        "bg-glass-tint text-card-foreground border border-glass-border "
+        "supports-backdrop-filter:backdrop-blur-glass shadow-glass "
+        "reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none "
+        "contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground"
+    )
+    return glass + " " + " ".join(keep)
+
+
+def transform_input(old: str) -> str:
+    keep = []
+    for t in old.split():
+        bare = t.split(":")[-1]
+        if re.search(r"(^|:)bg-", t):
+            continue
+        if t == "shadow-xs" or t.endswith(":shadow-xs"):
+            continue
+        if bare in ("border-input",) or t in ("border-input", "dark:border-input"):
+            continue
+        if t == "border-transparent":
+            continue
+        keep.append(t)
+    glass = (
+        "bg-glass-tint-subtle border-glass-border "
+        "supports-backdrop-filter:backdrop-blur-glass shadow-glass "
+        "reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none "
+        "contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none"
+    )
+    return glass + " " + " ".join(keep)
+
+
+def transform_dialog_overlay(old: str) -> str:
+    tokens = [t for t in old.split() if not t.startswith("bg-black")]
+    return (
+        "bg-glass-overlay supports-backdrop-filter:backdrop-blur-glass "
+        "reduced-transparency:bg-black/50 reduced-transparency:backdrop-blur-none "
+        + " ".join(tokens)
+    )
+
+
+def transform_dialog_content(old: str) -> str:
+    keep = []
+    for t in old.split():
+        bare = t.split(":")[-1]
+        if bare.startswith("bg-popover") or bare.startswith("text-popover"):
+            continue
+        if bare.startswith("ring-foreground") or bare == "ring-1":
+            continue
+        keep.append(t)
+    glass = (
+        "bg-glass-tint-strong text-popover-foreground border border-glass-border "
+        "supports-backdrop-filter:backdrop-blur-glass-strong shadow-glass-raised "
+        "reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none "
+        "contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground"
+    )
+    return glass + " " + " ".join(keep)
+
+
+TRANSFORMS = {
+    "cn-button-variant-default": transform_button_default,
+    "cn-button-variant-outline": transform_button_outline,
+    "cn-button-variant-secondary": transform_button_secondary,
+    "cn-button-variant-ghost": transform_button_ghost,
+    "cn-button-variant-destructive": transform_button_destructive,
+    "cn-card": transform_card,
+    "cn-input": transform_input,
+    "cn-dialog-overlay": transform_dialog_overlay,
+    "cn-dialog-content": transform_dialog_content,
+    "cn-dialog-overlay-aria": transform_dialog_overlay,
+    "cn-dialog-content-aria": transform_dialog_content,
+}
+
+
+def write_tokens() -> None:
+    tokens = ROOT / "apps/v4/app/glass-tokens.css"
+    tokens.write_text(
+        """/* Glass material tokens for the glass UI conversion.
+   Installed components that reference these variables need the same
+   declarations in the consumer theme (see docs/glass-ui-conversion.md). */
+
+@custom-variant reduced-transparency (@media (prefers-reduced-transparency: reduce));
+@custom-variant contrast-more (@media (prefers-contrast: more));
+
+@theme inline {
+  --color-glass-tint: var(--glass-tint);
+  --color-glass-tint-strong: var(--glass-tint-strong);
+  --color-glass-tint-subtle: var(--glass-tint-subtle);
+  --color-glass-border: var(--glass-border);
+  --color-glass-highlight: var(--glass-highlight);
+  --color-glass-opaque: var(--glass-opaque);
+  --color-glass-overlay: var(--glass-overlay);
+  --blur-glass: var(--glass-blur);
+  --blur-glass-strong: var(--glass-blur-strong);
+  --shadow-glass: var(--glass-shadow-surface);
+  --shadow-glass-raised: var(--glass-shadow-raised);
+}
+
+:root {
+  /* Cool translucent tint inspired by examples/glass-cursor-reference. */
+  --glass-tint: oklch(1 0 0 / 0.52);
+  --glass-tint-strong: oklch(1 0 0 / 0.72);
+  --glass-tint-subtle: oklch(1 0 0 / 0.28);
+  --glass-border: oklch(0.55 0.02 230 / 0.32);
+  --glass-highlight: oklch(1 0 0 / 0.62);
+  --glass-opaque: oklch(0.99 0.005 230);
+  --glass-overlay: oklch(0.35 0.02 250 / 0.28);
+  --glass-blur: 14px;
+  --glass-blur-strong: 22px;
+  --glass-shadow-surface:
+    0 0.5px 1px oklch(0.35 0.03 230 / 0.14),
+    0 6px 16px oklch(0.4 0.03 230 / 0.1),
+    inset 0 1px 0 oklch(1 0 0 / 0.55),
+    inset 0 -1px 0 oklch(0.55 0.02 230 / 0.12);
+  --glass-shadow-raised:
+    0 0.5px 1px oklch(0.35 0.03 230 / 0.16),
+    0 8px 20px oklch(0.4 0.03 230 / 0.12),
+    inset 0 1px 0 oklch(1 0 0 / 0.65),
+    inset 0 -1px 0 oklch(0.55 0.02 230 / 0.14);
+}
+
+.dark {
+  --glass-tint: oklch(0.32 0.02 250 / 0.48);
+  --glass-tint-strong: oklch(0.38 0.02 250 / 0.66);
+  --glass-tint-subtle: oklch(0.4 0.02 250 / 0.28);
+  --glass-border: oklch(0.85 0.02 230 / 0.22);
+  --glass-highlight: oklch(1 0 0 / 0.28);
+  --glass-opaque: oklch(0.22 0.015 250);
+  --glass-overlay: oklch(0.1 0.02 250 / 0.48);
+  --glass-shadow-surface:
+    0 0.5px 1px oklch(0 0 0 / 0.35),
+    0 8px 22px oklch(0 0 0 / 0.28),
+    inset 0 1px 0 oklch(1 0 0 / 0.18),
+    inset 0 -1px 0 oklch(0 0 0 / 0.25);
+  --glass-shadow-raised:
+    0 0.5px 1px oklch(0 0 0 / 0.4),
+    0 10px 28px oklch(0 0 0 / 0.32),
+    inset 0 1px 0 oklch(1 0 0 / 0.22),
+    inset 0 -1px 0 oklch(0 0 0 / 0.3);
+}
+"""
+    )
+    print("wrote", tokens)
+
+    globals_path = ROOT / "apps/v4/app/globals.css"
+    g = globals_path.read_text()
+    if "glass-tokens.css" not in g:
+        g = g.replace(
+            '@import "./legacy-themes.css";',
+            '@import "./legacy-themes.css";\n@import "./glass-tokens.css";',
+        )
+        globals_path.write_text(g)
+        print("patched globals.css")
+    else:
+        print("globals already imports glass-tokens")
+
+
+def patch_styles() -> None:
+    styles_dir = ROOT / "apps/v4/registry/styles"
+    for path in sorted(styles_dir.glob("style-*.css")):
+        css = path.read_text()
+        report: list[str] = []
+        for sel, fn in TRANSFORMS.items():
+            css2, found = set_apply(css, sel, fn)
+            if found:
+                css = css2
+                report.append(sel)
+            elif not sel.endswith("-aria"):
+                report.append(f"MISSING:{sel}")
+        path.write_text(css)
+        print(path.name, ",".join(report))
+
+
+if __name__ == "__main__":
+    write_tokens()
+    patch_styles()
+    print("done")

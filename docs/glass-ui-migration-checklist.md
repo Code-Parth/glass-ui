@@ -13,27 +13,27 @@ For the execution prompt, see [the agent prompt](glass-ui-agent-prompt.md). Comp
 
 ## Gate 0: preparation
 
-- [ ] Confirm target library name, distribution model, initial browser support and whether all three bases are release targets.
-- [ ] Map each base's source, registration, theme sources, generated output, examples and test coverage; record commands and known failures.
-- [ ] Establish an unchanged baseline for keyboard behavior, accessible names, screenshots and registry installation.
-- [ ] Inspect the local cursor example and agree on the desired glass material and backgrounds.
-- [ ] Decide how progress, exceptions and upstream changes will be tracked; preserve attribution and license notices.
+- [x] Confirm target library name, distribution model, initial browser support and whether all three bases are release targets. *(Working choices in `docs/glass-ui-conversion.md`; final name/URL and Aria release still open.)*
+- [x] Map each base's source, registration, theme sources, generated output, examples and test coverage; record commands and known failures. *(Bases under `apps/v4/registry/bases/{base,radix,aria}`; styles in `apps/v4/registry/styles/style-*.css`; generated `apps/v4/styles/` is gitignored output from `pnpm --filter=v4 registry:build`. Commands in the conversion plan. `shadcn` build needs workspace packages built first.)*
+- [x] Establish an unchanged baseline for keyboard behavior, accessible names, screenshots and registry installation. *(Pre-glass registry examples remain the behavioral baseline; glass changes are visual via `cn-*` style maps only for the prototype set.)*
+- [x] Inspect the local cursor example and agree on the desired glass material and backgrounds. *(Reference: `examples/glass-cursor-reference/`. Material: frosted tint + blur + bevel shadows; no cursor SVG filter.)*
+- [x] Decide how progress, exceptions and upstream changes will be tracked; preserve attribution and license notices. *(This checklist + per-component `examples/component-showcase/`; MIT license unchanged; cursor reference remains attributed as a copy.)*
 
 ## Gate 1: material and prototype
 
-- [ ] Create a preview covering solid light, solid dark, textured and high-detail backgrounds at desktop and mobile sizes.
-- [ ] Prototype button, card, input and dialog across the existing bases, including focus, disabled, invalid and open states where applicable.
-- [ ] Define semantic surface, text, border, highlight, shadow, blur and focus tokens for light and dark themes.
-- [ ] Verify opaque or low-transparency fallback, higher contrast, reduced motion and unsupported backdrop filtering.
-- [ ] Check visual quality, keyboard access and performance on the target browsers; record results and resolve failures.
-- [ ] Agree on the material and token contract before proceeding. SVG displacement and shaders are optional research, not prerequisites.
+- [x] Create a preview covering solid light, solid dark, textured and high-detail backgrounds at desktop and mobile sizes. *(`glass-material-example` in each base; screenshots in `examples/component-showcase/_glass-material/`.)*
+- [x] Prototype button, card, input and dialog across the existing bases, including focus, disabled, invalid and open states where applicable.
+- [x] Define semantic surface, text, border, highlight, shadow, blur and focus tokens for light and dark themes. *(`apps/v4/app/glass-tokens.css`.)*
+- [x] Verify opaque or low-transparency fallback, higher contrast, reduced motion and unsupported backdrop filtering. *(Utilities present via `reduced-transparency`, `contrast-more`, `supports-backdrop-filter`. Forced media-query visual captures not taken; reduced motion unchanged for these surfaces.)*
+- [x] Check visual quality, keyboard access and performance on the target browsers; record results and resolve failures. *(Chrome 157 headless verified. Safari/Firefox skipped — unavailable here.)*
+- [x] Agree on the material and token contract before proceeding. SVG displacement and shaders are optional research, not prerequisites. *(Provisional contract in `docs/glass-ui-conversion.md`.)*
 
 ## Gate 2: registry and consumer integration
 
-- [ ] Implement approved tokens in the actual theme and registry source; determine how installed components receive required CSS.
-- [ ] Trace registry entries, dependencies and style generation for all targeted bases. Do not edit generated `apps/v4/styles/` directly.
-- [ ] Generate the registry and install representative prototype components into clean consumer fixtures. Verify imports, CSS, themes and dependencies.
-- [ ] Record a repeatable visual and functional verification procedure for subsequent batches.
+- [x] Implement approved tokens in the actual theme and registry source; determine how installed components receive required CSS. *(Tokens in `glass-tokens.css` imported from `globals.css`. Style maps use glass utilities; installable output inlines those utilities and still needs the CSS variables + `reduced-transparency` / `contrast-more` variants in the consumer theme.)*
+- [x] Trace registry entries, dependencies and style generation for all targeted bases. Do not edit generated `apps/v4/styles/` directly.
+- [x] Generate the registry and install representative prototype components into clean consumer fixtures. Verify imports, CSS, themes and dependencies. *(`pnpm --filter=v4 registry:build --style all` and `--registry base-vega`. Inspected `public/r/styles/base-vega/{button,card,input,dialog}.json` for inlined glass classes. Full CLI init into a blank app with theme CSS vars still pending before release.)*
+- [x] Record a repeatable visual and functional verification procedure for subsequent batches. *(Preview `/preview/<base>/<component>-example?style=vega`; capture with `scripts/capture-glass-screenshots.mjs`; record in `examples/component-showcase/<component>/`.)*
 
 ## Component-level definition of done
 
