@@ -641,6 +641,10 @@ TRANSFORMS = {
     "cn-context-menu-sub-content": transform_combobox_content,
     "cn-context-menu-sub-content-aria": transform_combobox_content,
     "cn-context-menu-separator": transform_combobox_separator,
+    "cn-drawer-overlay": transform_dialog_overlay,
+    "cn-drawer-content": transform_dialog_content,
+    "cn-drawer-popup": transform_dialog_content,
+    "cn-drawer-handle": transform_alert_dialog_media,
 }
 
 

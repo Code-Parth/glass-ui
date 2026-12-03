@@ -242,7 +242,7 @@
 
   /* MARK: Card */
   .cn-card {
-    @apply bg-glass-tint text-card-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground bg-glass-tint text-card-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground bg-glass-tint text-card-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground bg-glass-tint text-card-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground text-card-foreground gap-(--card-spacing) overflow-hidden rounded-2xl py-(--card-spacing) text-sm [--card-spacing:--spacing(6)] has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(4)] *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl;
+    @apply bg-glass-tint text-card-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground bg-glass-tint text-card-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground bg-glass-tint text-card-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground bg-glass-tint text-card-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground bg-glass-tint text-card-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground text-card-foreground gap-(--card-spacing) overflow-hidden rounded-2xl py-(--card-spacing) text-sm [--card-spacing:--spacing(6)] has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(4)] *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl;
   }
 
   .cn-card-header {
@@ -490,7 +490,7 @@
 
   /* MARK: Drawer */
   .cn-drawer-overlay {
-    @apply bg-black/80 supports-backdrop-filter:backdrop-blur-xs;
+    @apply bg-glass-overlay supports-backdrop-filter:backdrop-blur-glass reduced-transparency:bg-black/50 reduced-transparency:backdrop-blur-none supports-backdrop-filter:backdrop-blur-xs;
   }
 
   .cn-drawer-content {
@@ -499,11 +499,11 @@
   }
 
   .cn-drawer-popup {
-    @apply bg-popover text-popover-foreground border-popover dark:border-border rounded-4xl border text-sm [--drawer-bleed-background:transparent] [--drawer-inset:--spacing(2)];
+    @apply bg-glass-tint-strong text-popover-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass-strong shadow-glass-raised reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground border-popover dark:border-border rounded-4xl text-sm [--drawer-bleed-background:transparent] [--drawer-inset:--spacing(2)];
   }
 
   .cn-drawer-handle {
-    @apply bg-muted mx-auto mt-4 hidden h-1.5 w-[100px] shrink-0 rounded-full;
+    @apply bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground/80 mx-auto mt-4 hidden h-1.5 w-[100px] shrink-0 rounded-full;
   }
 
   .cn-drawer-swipe-handle {
@@ -676,7 +676,7 @@
 
   /* MARK: Input */
   .cn-input {
-    @apply bg-glass-tint-subtle border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:backdrop-blur-none contrast-more:backdrop-blur-none border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:backdrop-blur-none contrast-more:backdrop-blur-none border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:backdrop-blur-none contrast-more:backdrop-blur-none focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 h-9 rounded-4xl border px-3 py-1 text-base transition-colors file:h-7 file:text-sm file:font-medium focus-visible:ring-[3px] aria-invalid:ring-[3px] md:text-sm;
+    @apply bg-glass-tint-subtle border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:backdrop-blur-none contrast-more:backdrop-blur-none border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:backdrop-blur-none contrast-more:backdrop-blur-none border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:backdrop-blur-none contrast-more:backdrop-blur-none border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:backdrop-blur-none contrast-more:backdrop-blur-none focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 h-9 rounded-4xl border px-3 py-1 text-base transition-colors file:h-7 file:text-sm file:font-medium focus-visible:ring-[3px] aria-invalid:ring-[3px] md:text-sm;
   }
 
   /* MARK: Input OTP */

@@ -33,6 +33,7 @@ const COMPONENTS = [
   "command",
   "context-menu",
   "dialog",
+  "drawer",
   "empty",
   "field",
   "input",
