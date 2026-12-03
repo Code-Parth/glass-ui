@@ -233,7 +233,7 @@
   }
 
   .cn-calendar-dropdown-root {
-    @apply has-focus:border-ring border-input has-focus:ring-ring/50 border has-focus:ring-3;
+    @apply border-glass-border bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground/80 has-focus:border-ring has-focus:ring-ring/50 border has-focus:ring-3;
   }
 
   .cn-calendar-caption-label {
@@ -242,7 +242,7 @@
 
   /* MARK: Card */
   .cn-card {
-    @apply bg-glass-tint text-card-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground bg-glass-tint text-card-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground bg-glass-tint text-card-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground bg-glass-tint text-card-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground bg-glass-tint text-card-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground bg-glass-tint text-card-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground bg-glass-tint text-card-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground bg-glass-tint text-card-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground bg-glass-tint text-card-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground bg-glass-tint text-card-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground text-card-foreground gap-(--card-spacing) overflow-hidden rounded-xl py-(--card-spacing) text-sm [--card-spacing:--spacing(4)] has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(3)] data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl;
+    @apply bg-glass-tint text-card-foreground border border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground gap-(--card-spacing) overflow-hidden rounded-xl py-(--card-spacing) text-sm [--card-spacing:--spacing(4)] has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(3)] data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl;
   }
 
   .cn-card-header {
@@ -276,7 +276,7 @@
 
   /* MARK: Chart */
   .cn-chart-tooltip {
-    @apply border-border/50 bg-background gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs shadow-xl;
+    @apply bg-glass-tint-strong border-glass-border supports-backdrop-filter:backdrop-blur-glass-strong shadow-glass-raised reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground/80 gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs;
   }
 
   /* MARK: Checkbox */
@@ -675,7 +675,7 @@
 
   /* MARK: Input */
   .cn-input {
-    @apply bg-glass-tint-subtle border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:backdrop-blur-none contrast-more:backdrop-blur-none border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:backdrop-blur-none contrast-more:backdrop-blur-none border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:backdrop-blur-none contrast-more:backdrop-blur-none border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:backdrop-blur-none contrast-more:backdrop-blur-none border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:backdrop-blur-none contrast-more:backdrop-blur-none border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:backdrop-blur-none contrast-more:backdrop-blur-none border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:backdrop-blur-none contrast-more:backdrop-blur-none border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:backdrop-blur-none contrast-more:backdrop-blur-none border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:backdrop-blur-none contrast-more:backdrop-blur-none focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 h-8 rounded-lg border px-2.5 py-1 text-base transition-colors file:h-6 file:text-sm file:font-medium focus-visible:ring-3 aria-invalid:ring-3 md:text-sm;
+    @apply bg-glass-tint-subtle border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:backdrop-blur-none contrast-more:backdrop-blur-none border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:backdrop-blur-none contrast-more:backdrop-blur-none border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:backdrop-blur-none contrast-more:backdrop-blur-none border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:backdrop-blur-none contrast-more:backdrop-blur-none border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:backdrop-blur-none contrast-more:backdrop-blur-none border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:backdrop-blur-none contrast-more:backdrop-blur-none border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:backdrop-blur-none contrast-more:backdrop-blur-none border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:backdrop-blur-none contrast-more:backdrop-blur-none border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:backdrop-blur-none contrast-more:backdrop-blur-none border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:backdrop-blur-none contrast-more:backdrop-blur-none focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 h-8 rounded-lg border px-2.5 py-1 text-base transition-colors file:h-6 file:text-sm file:font-medium focus-visible:ring-3 aria-invalid:ring-3 md:text-sm;
   }
 
   /* MARK: Input OTP */
@@ -1281,15 +1281,15 @@
   }
 
   .cn-table-footer {
-    @apply bg-muted/50 border-t font-medium [&>tr]:last:border-b-0;
+    @apply bg-glass-tint-subtle border-t font-medium [&>tr]:last:border-b-0;
   }
 
   .cn-table-row {
-    @apply hover:bg-muted/50 data-[state=selected]:bg-muted border-b transition-colors;
+    @apply hover:bg-glass-tint-subtle data-[state=selected]:bg-glass-tint border-b transition-colors;
   }
 
   .cn-table-row-aria {
-    @apply data-selected:bg-muted;
+    @apply data-selected:bg-glass-tint;
   }
 
   .cn-table-head {
@@ -1465,7 +1465,7 @@
   }
 
   .cn-bubble-variant-default {
-    @apply *:data-[slot=bubble-content]:bg-primary *:data-[slot=bubble-content]:text-primary-foreground [&>[data-slot=bubble-content]:is(button,a):hover]:bg-primary/80;
+    @apply *:data-[slot=bubble-content]:bg-[color-mix(in_oklch,var(--primary)_78%,transparent)] *:data-[slot=bubble-content]:text-primary-foreground *:data-[slot=bubble-content]:border-glass-border *:data-[slot=bubble-content]:supports-backdrop-filter:backdrop-blur-glass *:data-[slot=bubble-content]:shadow-glass [&>[data-slot=bubble-content]:is(button,a):hover]:bg-[color-mix(in_oklch,var(--primary)_90%,transparent)] ;
   }
 
   .cn-bubble-variant-secondary {
@@ -1473,7 +1473,7 @@
   }
 
   .cn-bubble-variant-muted {
-    @apply *:data-[slot=bubble-content]:bg-muted [&>[data-slot=bubble-content]:is(button,a):hover]:bg-[color-mix(in_oklch,var(--muted),var(--foreground)_5%)];
+    @apply *:data-[slot=bubble-content]:bg-glass-tint *:data-[slot=bubble-content]:border-glass-border *:data-[slot=bubble-content]:supports-backdrop-filter:backdrop-blur-glass *:data-[slot=bubble-content]:shadow-glass [&>[data-slot=bubble-content]:is(button,a):hover]:bg-glass-tint-strong [&>[data-slot=bubble-content]:is(button,a):hover]:bg-[color-mix(in_oklch,var(--muted),var(--foreground)_5%)];
   }
 
   .cn-bubble-variant-tinted {
@@ -1481,19 +1481,19 @@
   }
 
   .cn-bubble-variant-outline {
-    @apply *:data-[slot=bubble-content]:bg-background *:data-[slot=bubble-content]:border-border [&>[data-slot=bubble-content]:is(button,a):hover]:bg-muted [&>[data-slot=bubble-content]:is(button,a):hover]:text-foreground dark:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-input/30;
+    @apply *:data-[slot=bubble-content]:bg-glass-tint-subtle *:data-[slot=bubble-content]:border-glass-border *:data-[slot=bubble-content]:supports-backdrop-filter:backdrop-blur-glass *:data-[slot=bubble-content]:shadow-glass [&>[data-slot=bubble-content]:is(button,a):hover]:bg-glass-tint [&>[data-slot=bubble-content]:is(button,a):hover]:text-foreground ;
   }
 
   .cn-bubble-variant-ghost {
-    @apply *:data-[slot=bubble-content]:rounded-none *:data-[slot=bubble-content]:bg-transparent *:data-[slot=bubble-content]:p-0 [&>[data-slot=bubble-content]:is(button,a):hover]:bg-muted [&>[data-slot=bubble-content]:is(button,a):hover]:text-foreground dark:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-muted/50 border-none;
+    @apply *:data-[slot=bubble-content]:rounded-none *:data-[slot=bubble-content]:bg-transparent *:data-[slot=bubble-content]:p-0 [&>[data-slot=bubble-content]:is(button,a):hover]:bg-glass-tint-subtle [&>[data-slot=bubble-content]:is(button,a):hover]:text-foreground dark:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-glass-tint-subtle border-none;
   }
 
   .cn-bubble-variant-destructive {
-    @apply *:data-[slot=bubble-content]:bg-destructive/10 dark:*:data-[slot=bubble-content]:bg-destructive/20 *:data-[slot=bubble-content]:text-destructive [&>[data-slot=bubble-content]:is(button,a):hover]:bg-destructive/20 dark:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-destructive/30;
+    @apply *:data-[slot=bubble-content]:bg-[color-mix(in_oklch,var(--destructive)_18%,transparent)] *:data-[slot=bubble-content]:text-destructive *:data-[slot=bubble-content]:border-[color-mix(in_oklch,var(--destructive)_35%,transparent)] *:data-[slot=bubble-content]:supports-backdrop-filter:backdrop-blur-glass *:data-[slot=bubble-content]:shadow-glass [&>[data-slot=bubble-content]:is(button,a):hover]:bg-[color-mix(in_oklch,var(--destructive)_28%,transparent)] ;
   }
 
   .cn-bubble-reactions {
-    @apply rounded-full ring-3 ring-card bg-muted shrink-0 gap-1 px-1.5 py-0.5 has-[button]:p-0 text-sm;
+    @apply bg-glass-tint-strong border border-glass-border ring-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground/80 rounded-full ring-3 shrink-0 gap-1 px-1.5 py-0.5 has-[button]:p-0 text-sm;
   }
 
   .cn-bubble-reactions-side-top {
@@ -1542,7 +1542,7 @@
   }
 
   .cn-attachment-media {
-    @apply bg-muted text-foreground w-10 rounded-lg group-data-[size=sm]/attachment:w-8 group-data-[size=xs]/attachment:w-7 group-data-[size=xs]/attachment:rounded-md [&_svg:not([class*='size-'])]:size-4 group-data-[size=xs]/attachment:[&_svg:not([class*='size-'])]:size-3.5 group-data-[orientation=vertical]/attachment:w-full group-data-[orientation=vertical]/attachment:[&_svg:not([class*='size-'])]:size-6 group-data-[orientation=vertical]/attachment:*:data-[slot=spinner]:size-6!;
+    @apply bg-glass-tint-subtle text-foreground w-10 rounded-lg group-data-[size=sm]/attachment:w-8 group-data-[size=xs]/attachment:w-7 group-data-[size=xs]/attachment:rounded-md [&_svg:not([class*='size-'])]:size-4 group-data-[size=xs]/attachment:[&_svg:not([class*='size-'])]:size-3.5 group-data-[orientation=vertical]/attachment:w-full group-data-[orientation=vertical]/attachment:[&_svg:not([class*='size-'])]:size-6 group-data-[orientation=vertical]/attachment:*:data-[slot=spinner]:size-6!;
   }
 
   .cn-attachment-media-variant-image {
@@ -1579,11 +1579,11 @@
   }
 
   .cn-marker-variant-separator {
-    @apply before:h-px before:min-w-0 before:flex-1 before:bg-border after:h-px after:min-w-0 after:flex-1 after:bg-border before:mr-1 after:ml-1;
+    @apply before:h-px before:min-w-0 before:flex-1 before:bg-glass-border after:h-px after:min-w-0 after:flex-1 after:bg-glass-border before:mr-1 after:ml-1;
   }
 
   .cn-marker-variant-border {
-    @apply border-b border-border pb-2;
+    @apply border-b border-glass-border pb-2;
   }
 
   .cn-marker-icon {
@@ -1620,7 +1620,7 @@
   }
 
   .cn-questionnaire-choice {
-    @apply border-input dark:bg-input/20 hover:bg-muted/50 data-checked:border-primary/40 data-checked:bg-muted dark:data-checked:bg-muted data-invalid:border-destructive has-[>input:focus-visible]:border-ring has-[>input:focus-visible]:ring-ring/50 gap-2.5 rounded-lg border bg-transparent px-3 py-2.5 text-sm has-[>input:focus-visible]:ring-3;
+    @apply bg-glass-tint-subtle border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground/80 hover:bg-glass-tint data-checked:border-primary/40 data-checked:bg-glass-tint dark:data-checked:bg-glass-tint data-invalid:border-destructive has-[>input:focus-visible]:border-ring has-[>input:focus-visible]:ring-ring/50 gap-2.5 rounded-lg border px-3 py-2.5 text-sm has-[>input:focus-visible]:ring-3;
   }
 
   .cn-questionnaire-choice-indicator {
@@ -1644,7 +1644,7 @@
   }
 
   .cn-questionnaire-shortcut {
-    @apply border-input bg-background text-muted-foreground size-5 translate-y-[--spacing(0.45)] group-has-data-[slot=questionnaire-choice-description]/questionnaire-choice:translate-y-0.5 items-center justify-center rounded-md border font-mono text-[0.625rem] font-medium leading-none;
+    @apply border-glass-border bg-glass-tint-subtle shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground/80 text-muted-foreground size-5 translate-y-[--spacing(0.45)] group-has-data-[slot=questionnaire-choice-description]/questionnaire-choice:translate-y-0.5 items-center justify-center rounded-md border font-mono text-[0.625rem] font-medium leading-none;
   }
 
   .cn-questionnaire-input-wrapper {
@@ -1652,7 +1652,7 @@
   }
 
   .cn-questionnaire-input {
-    @apply dark:bg-input/30 border-input focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 disabled:bg-input/50 dark:disabled:bg-input/80 h-8 rounded-lg border bg-transparent px-2.5 py-1 text-base focus-visible:ring-3 aria-invalid:ring-3 md:text-sm;
+    @apply bg-glass-tint-subtle border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground/80 focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 h-8 rounded-lg border px-2.5 py-1 text-base focus-visible:ring-3 aria-invalid:ring-3 md:text-sm;
   }
 
   .cn-questionnaire-error {
@@ -1685,7 +1685,7 @@
   }
 
   .cn-trace-collapsible-content-inner {
-    @apply mt-2 mb-1 ml-[calc(--spacing(2)-1px)] border-l pr-1 pl-4 leading-relaxed;
+    @apply mt-2 mb-1 ml-[calc(--spacing(2)-1px)] border-l border-glass-border pr-1 pl-4 leading-relaxed;
   }
 
   /* MARK: Code Block */
@@ -1694,7 +1694,7 @@
   }
 
   .cn-code-block-variant-default {
-    @apply border border-input text-foreground dark:bg-input/30 has-[>[data-slot=code-block-content]:focus-visible]:border-ring;
+    @apply border-glass-border bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground/80 border text-foreground has-[>[data-slot=code-block-content]:focus-visible]:border-ring;
   }
 
   .cn-code-block-variant-destructive {
@@ -1729,11 +1729,11 @@
   }
 
   .cn-code-block-line-variant-highlighted {
-    @apply bg-muted;
+    @apply bg-glass-tint;
   }
 
   .cn-code-block-line-variant-added {
-    @apply bg-muted after:content-['+'];
+    @apply bg-glass-tint after:content-['+'];
   }
 
   .cn-code-block-line-variant-removed {

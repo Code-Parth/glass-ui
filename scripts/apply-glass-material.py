@@ -90,20 +90,25 @@ def transform_button_destructive(_old: str) -> str:
 
 
 def transform_card(old: str) -> str:
-    keep = []
-    for t in old.split():
-        bare = t.split(":")[-1]
-        if bare.startswith("bg-card") or bare == "shadow-xs":
-            continue
-        if bare.startswith("ring-foreground") or bare == "ring-1":
-            continue
-        keep.append(t)
     glass = (
         "bg-glass-tint text-card-foreground border border-glass-border "
         "supports-backdrop-filter:backdrop-blur-glass shadow-glass "
         "reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none "
         "contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none contrast-more:border-foreground"
     )
+    glass_tokens = set(glass.split())
+    keep = []
+    seen = set()
+    for t in old.split():
+        bare = t.split(":")[-1]
+        if t in glass_tokens or bare.startswith("bg-card") or bare == "shadow-xs":
+            continue
+        if bare.startswith("ring-foreground") or bare == "ring-1":
+            continue
+        if t in seen:
+            continue
+        seen.add(t)
+        keep.append(t)
     return glass + " " + " ".join(keep)
 
 
@@ -814,6 +819,303 @@ def transform_tabs_trigger(old: str) -> str:
     return " ".join(keep)
 
 
+def transform_calendar_dropdown(old: str) -> str:
+    if "border-glass-border" in old or "bg-glass" in old:
+        return old
+    keep = [
+        t
+        for t in old.split()
+        if t not in ("border-input", "shadow-xs") and not t.endswith(":shadow-xs")
+    ]
+    return (
+        f"border-glass-border bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass "
+        f"shadow-glass {GLASS_FALLBACK} " + " ".join(keep)
+    )
+
+
+def transform_chart_tooltip(old: str) -> str:
+    if "bg-glass" in old or "backdrop-blur-glass" in old:
+        return old
+    keep: list[str] = []
+    for t in old.split():
+        if t.startswith("bg-background") or t == "bg-background":
+            continue
+        if t.startswith("border-border") or t == "border-border/50":
+            continue
+        if t == "shadow-xl":
+            continue
+        keep.append(t)
+    return (
+        "bg-glass-tint-strong border-glass-border supports-backdrop-filter:backdrop-blur-glass-strong "
+        f"shadow-glass-raised {GLASS_FALLBACK} " + " ".join(keep)
+    )
+
+
+def transform_table_footer(old: str) -> str:
+    if "bg-glass" in old:
+        return old
+    keep = []
+    for t in old.split():
+        if t.startswith("bg-muted"):
+            keep.append("bg-glass-tint-subtle")
+            continue
+        keep.append(t)
+    return " ".join(keep)
+
+
+def transform_table_row(old: str) -> str:
+    if "hover:bg-glass" in old or "data-[state=selected]:bg-glass" in old:
+        return old
+    keep = []
+    for t in old.split():
+        if t.startswith("hover:bg-muted"):
+            keep.append("hover:bg-glass-tint-subtle")
+            continue
+        if t.startswith("data-[state=selected]:bg-muted") or t == "data-[state=selected]:bg-muted":
+            keep.append("data-[state=selected]:bg-glass-tint")
+            continue
+        if t.startswith("data-selected:bg-muted"):
+            keep.append("data-selected:bg-glass-tint")
+            continue
+        keep.append(t)
+    return " ".join(keep)
+
+
+def transform_bubble_variant_default(old: str) -> str:
+    if "color-mix(in_oklch,var(--primary)" in old or "backdrop-blur-glass" in old:
+        return old
+    keep = [
+        t
+        for t in old.split()
+        if "bg-primary" not in t and "text-primary-foreground" not in t and "hover]:bg-primary" not in t
+    ]
+    return (
+        "*:data-[slot=bubble-content]:bg-[color-mix(in_oklch,var(--primary)_78%,transparent)] "
+        "*:data-[slot=bubble-content]:text-primary-foreground "
+        "*:data-[slot=bubble-content]:border-glass-border "
+        "*:data-[slot=bubble-content]:supports-backdrop-filter:backdrop-blur-glass "
+        "*:data-[slot=bubble-content]:shadow-glass "
+        "[&>[data-slot=bubble-content]:is(button,a):hover]:bg-[color-mix(in_oklch,var(--primary)_90%,transparent)] "
+        + " ".join(keep)
+    )
+
+
+def transform_bubble_variant_secondary(old: str) -> str:
+    if "color-mix(in_oklch,var(--secondary)" in old or "backdrop-blur-glass" in old:
+        return old
+    keep = [
+        t
+        for t in old.split()
+        if "bg-secondary" not in t and "text-secondary-foreground" not in t
+    ]
+    return (
+        "*:data-[slot=bubble-content]:bg-[color-mix(in_oklch,var(--secondary)_70%,transparent)] "
+        "*:data-[slot=bubble-content]:text-secondary-foreground "
+        "*:data-[slot=bubble-content]:border-glass-border "
+        "*:data-[slot=bubble-content]:supports-backdrop-filter:backdrop-blur-glass "
+        "*:data-[slot=bubble-content]:shadow-glass "
+        "[&>[data-slot=bubble-content]:is(button,a):hover]:bg-[color-mix(in_oklch,var(--secondary)_85%,var(--foreground)_5%)] "
+        + " ".join(keep)
+    )
+
+
+def transform_bubble_variant_muted(old: str) -> str:
+    if "bg-glass-tint" in old or "backdrop-blur-glass" in old:
+        return old
+    keep = [t for t in old.split() if "bg-muted" not in t]
+    return (
+        "*:data-[slot=bubble-content]:bg-glass-tint "
+        "*:data-[slot=bubble-content]:border-glass-border "
+        "*:data-[slot=bubble-content]:supports-backdrop-filter:backdrop-blur-glass "
+        "*:data-[slot=bubble-content]:shadow-glass "
+        "[&>[data-slot=bubble-content]:is(button,a):hover]:bg-glass-tint-strong "
+        + " ".join(keep)
+    )
+
+
+def transform_bubble_variant_outline(old: str) -> str:
+    if "bg-glass-tint-subtle" in old or "backdrop-blur-glass" in old:
+        return old
+    keep = [
+        t
+        for t in old.split()
+        if "bg-background" not in t
+        and "border-border" not in t
+        and "hover]:bg-muted" not in t
+        and "hover]:bg-input" not in t
+        and "hover]:text-foreground" not in t
+    ]
+    return (
+        "*:data-[slot=bubble-content]:bg-glass-tint-subtle "
+        "*:data-[slot=bubble-content]:border-glass-border "
+        "*:data-[slot=bubble-content]:supports-backdrop-filter:backdrop-blur-glass "
+        "*:data-[slot=bubble-content]:shadow-glass "
+        "[&>[data-slot=bubble-content]:is(button,a):hover]:bg-glass-tint "
+        "[&>[data-slot=bubble-content]:is(button,a):hover]:text-foreground "
+        + " ".join(keep)
+    )
+
+
+def transform_bubble_variant_ghost(old: str) -> str:
+    if "hover]:bg-glass" in old:
+        return old
+    keep = []
+    for t in old.split():
+        if "hover]:bg-muted" in t:
+            keep.append(t.replace("bg-muted/50", "bg-glass-tint-subtle").replace("bg-muted", "bg-glass-tint-subtle"))
+            continue
+        keep.append(t)
+    return " ".join(keep)
+
+
+def transform_bubble_variant_destructive(old: str) -> str:
+    if "backdrop-blur-glass" in old or "border-[color-mix(in_oklch,var(--destructive)" in old:
+        return old
+    keep = [
+        t
+        for t in old.split()
+        if "bg-destructive" not in t and "text-destructive" not in t
+    ]
+    return (
+        "*:data-[slot=bubble-content]:bg-[color-mix(in_oklch,var(--destructive)_18%,transparent)] "
+        "*:data-[slot=bubble-content]:text-destructive "
+        "*:data-[slot=bubble-content]:border-[color-mix(in_oklch,var(--destructive)_35%,transparent)] "
+        "*:data-[slot=bubble-content]:supports-backdrop-filter:backdrop-blur-glass "
+        "*:data-[slot=bubble-content]:shadow-glass "
+        "[&>[data-slot=bubble-content]:is(button,a):hover]:bg-[color-mix(in_oklch,var(--destructive)_28%,transparent)] "
+        + " ".join(keep)
+    )
+
+
+def transform_bubble_reactions(old: str) -> str:
+    if "bg-glass" in old or "backdrop-blur-glass" in old:
+        return old
+    keep = [
+        t
+        for t in old.split()
+        if t not in ("bg-muted", "ring-card") and not t.startswith("ring-card")
+    ]
+    return (
+        f"bg-glass-tint-strong border border-glass-border ring-glass-border "
+        f"supports-backdrop-filter:backdrop-blur-glass shadow-glass {GLASS_FALLBACK} "
+        + " ".join(keep)
+    )
+
+
+def transform_attachment_media(old: str) -> str:
+    if "bg-glass" in old:
+        return old
+    keep = []
+    for t in old.split():
+        if t == "bg-muted":
+            keep.append("bg-glass-tint-subtle")
+            continue
+        keep.append(t)
+    return " ".join(keep)
+
+
+def transform_marker_separator(old: str) -> str:
+    if "before:bg-glass-border" in old:
+        return old
+    return " ".join(
+        t.replace("before:bg-border", "before:bg-glass-border").replace(
+            "after:bg-border", "after:bg-glass-border"
+        )
+        for t in old.split()
+    )
+
+
+def transform_marker_border(old: str) -> str:
+    if "border-glass-border" in old:
+        return old
+    return " ".join(
+        "border-glass-border" if t == "border-border" else t for t in old.split()
+    )
+
+
+def transform_questionnaire_choice(old: str) -> str:
+    if "bg-glass" in old or "backdrop-blur-glass" in old:
+        return old
+    keep: list[str] = []
+    for t in old.split():
+        if t in ("border-input", "bg-transparent", "shadow-xs") or t.startswith(
+            "dark:bg-input"
+        ):
+            continue
+        if t.startswith("hover:bg-muted"):
+            keep.append("hover:bg-glass-tint")
+            continue
+        if t.startswith("data-checked:bg-muted") or t == "data-checked:bg-muted":
+            keep.append("data-checked:bg-glass-tint")
+            continue
+        if t.startswith("dark:data-checked:bg-muted"):
+            keep.append("dark:data-checked:bg-glass-tint")
+            continue
+        if t.startswith("data-checked:border-primary"):
+            keep.append(t)
+            continue
+        keep.append(t)
+    return (
+        f"bg-glass-tint-subtle border-glass-border supports-backdrop-filter:backdrop-blur-glass "
+        f"shadow-glass {GLASS_FALLBACK} " + " ".join(keep)
+    )
+
+
+def transform_questionnaire_shortcut(old: str) -> str:
+    if "bg-glass" in old or "backdrop-blur-glass" in old:
+        return old
+    keep = [
+        t
+        for t in old.split()
+        if t not in ("border-input", "bg-background", "shadow-xs")
+    ]
+    return f"border-glass-border bg-glass-tint-subtle shadow-glass {GLASS_FALLBACK} " + " ".join(
+        keep
+    )
+
+
+def transform_questionnaire_input(old: str) -> str:
+    return transform_field_control(old)
+
+
+def transform_code_block_default(old: str) -> str:
+    if "bg-glass" in old or "backdrop-blur-glass" in old:
+        return old
+    keep = [
+        t
+        for t in old.split()
+        if t not in ("border-input",) and not t.startswith("dark:bg-input")
+    ]
+    return (
+        f"border-glass-border bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass "
+        f"shadow-glass {GLASS_FALLBACK} " + " ".join(keep)
+    )
+
+
+def transform_code_block_line_highlight(old: str) -> str:
+    if "bg-glass" in old:
+        return old
+    keep = []
+    for t in old.split():
+        if t == "bg-muted":
+            keep.append("bg-glass-tint")
+            continue
+        keep.append(t)
+    return " ".join(keep)
+
+
+def transform_trace_inner(old: str) -> str:
+    if "border-glass-border" in old:
+        return old
+    keep = []
+    for t in old.split():
+        if t == "border-l":
+            keep.extend(["border-l", "border-glass-border"])
+            continue
+        keep.append(t)
+    return " ".join(keep)
+
+
 TRANSFORMS = {
     "cn-button-variant-default": transform_button_default,
     "cn-button-variant-outline": transform_button_outline,
@@ -916,6 +1218,28 @@ TRANSFORMS = {
     "cn-tabs-list": transform_tabs_list,
     "cn-tabs-trigger": transform_tabs_trigger,
     "cn-tabs-trigger-aria": transform_tabs_trigger,
+    "cn-calendar-dropdown-root": transform_calendar_dropdown,
+    "cn-chart-tooltip": transform_chart_tooltip,
+    "cn-table-footer": transform_table_footer,
+    "cn-table-row": transform_table_row,
+    "cn-table-row-aria": transform_table_row,
+    "cn-bubble-variant-default": transform_bubble_variant_default,
+    "cn-bubble-variant-secondary": transform_bubble_variant_secondary,
+    "cn-bubble-variant-muted": transform_bubble_variant_muted,
+    "cn-bubble-variant-outline": transform_bubble_variant_outline,
+    "cn-bubble-variant-ghost": transform_bubble_variant_ghost,
+    "cn-bubble-variant-destructive": transform_bubble_variant_destructive,
+    "cn-bubble-reactions": transform_bubble_reactions,
+    "cn-attachment-media": transform_attachment_media,
+    "cn-marker-variant-separator": transform_marker_separator,
+    "cn-marker-variant-border": transform_marker_border,
+    "cn-questionnaire-choice": transform_questionnaire_choice,
+    "cn-questionnaire-shortcut": transform_questionnaire_shortcut,
+    "cn-questionnaire-input": transform_questionnaire_input,
+    "cn-code-block-variant-default": transform_code_block_default,
+    "cn-code-block-line-variant-highlighted": transform_code_block_line_highlight,
+    "cn-code-block-line-variant-added": transform_code_block_line_highlight,
+    "cn-trace-collapsible-content-inner": transform_trace_inner,
 }
 
 

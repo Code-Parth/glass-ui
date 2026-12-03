@@ -124,18 +124,18 @@ The inventory below was derived from the `.tsx` files in the three `ui` director
 
 | Component | Base UI | Radix | Aria | Notes |
 | --- | --- | --- | --- | --- |
-| `attachment` | [ ] | [ ] | [ ] | |
-| `bubble` | [ ] | [ ] | [ ] | |
-| `calendar` | [ ] | [ ] | [ ] | |
-| `chart` | [ ] | [ ] | [ ] | |
-| `code-block` | [ ] | [ ] | [ ] | |
-| `direction` | [ ] | [ ] | [ ] | |
-| `marker` | [ ] | [ ] | [ ] | |
-| `message` | [ ] | [ ] | [ ] | |
-| `message-scroller` | [ ] | [ ] | [ ] | |
-| `questionnaire` | [ ] | [ ] | [ ] | |
-| `table` | [ ] | [ ] | [ ] | |
-| `trace` | [ ] | [ ] | [ ] | |
+| `attachment` | [x] | [x] | [x] | Frosted shell + glass media. Showcase: `examples/component-showcase/attachment/`. |
+| `bubble` | [x] | [x] | [x] | Glass/color-mix variants + reactions. Showcase: `examples/component-showcase/bubble/`. |
+| `calendar` | [x] | [x] | [x] | Frosted shell + glass dropdown/range. Showcase: `examples/component-showcase/calendar/`. |
+| `chart` | [x] | [x] | [x] | Glass tooltip via `cn-chart-tooltip`. Showcase: `examples/component-showcase/chart/`. |
+| `code-block` | [x] | [x] | [x] | Frosted shell + glass line highlights. Showcase: `examples/component-showcase/code-block/`. |
+| `direction` | [x] | [x] | [x] | Behavior primitive; no glass surface. Showcase: `examples/component-showcase/direction/`. |
+| `marker` | [x] | [x] | [x] | Glass-border separator/border variants. Showcase: `examples/component-showcase/marker/`. |
+| `message` | [x] | [x] | [x] | Glass avatar; inherits bubble/attachment. Showcase: `examples/component-showcase/message/`. |
+| `message-scroller` | [x] | [x] | [x] | Frosted jump button. Showcase: `examples/component-showcase/message-scroller/`. |
+| `questionnaire` | [x] | [x] | [x] | Glass choices/shortcut/input. Showcase: `examples/component-showcase/questionnaire/`. |
+| `table` | [x] | [x] | [x] | Glass row hover/selected + footer. Showcase: `examples/component-showcase/table/`. |
+| `trace` | [x] | [x] | [x] | Glass collapsible rail border. Showcase: `examples/component-showcase/trace/`. |
 
 ## Gate 3: batch verification
 

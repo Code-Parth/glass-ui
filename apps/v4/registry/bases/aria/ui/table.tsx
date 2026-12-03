@@ -69,7 +69,7 @@ function TableRow<T>({ className, ...props }: RowProps<T>) {
     <RowPrimitive
       data-slot="table-row"
       className={cn(
-        "cn-table-row cn-table-row-aria has-aria-expanded:bg-muted/50",
+        "cn-table-row cn-table-row-aria has-aria-expanded:bg-glass-tint-subtle",
         className
       )}
       {...props}
