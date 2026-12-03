@@ -96,7 +96,7 @@ The inventory below was derived from the `.tsx` files in the three `ui` director
 | `command` | [x] | [x] | [x] | Glass shell via `cn-command`; input group + separator + selected item tint. Showcase: `examples/component-showcase/command/`. |
 | `context-menu` | [x] | [x] | [x] | Glass content/sub-content (+ Aria) + separator; uses shared `cn-menu-translucent`. Showcase: `examples/component-showcase/context-menu/`. |
 | `drawer` | [x] | [x] | [x] | Glass overlay + content/popup; handle where mapped. Showcase: `examples/component-showcase/drawer/`. |
-| `dropdown-menu` | [ ] | [ ] | [ ] | |
+| `dropdown-menu` | [x] | [x] | [x] | Glass content/sub-content (+ Aria) + separator; shared `cn-menu-translucent`. Showcase: `examples/component-showcase/dropdown-menu/`. |
 | `hover-card` | [ ] | [ ] | [ ] | |
 | `menubar` | [ ] | [ ] | n/a | |
 | `navigation-menu` | [ ] | [ ] | n/a | |

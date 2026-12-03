@@ -34,6 +34,7 @@ const COMPONENTS = [
   "context-menu",
   "dialog",
   "drawer",
+  "dropdown-menu",
   "empty",
   "field",
   "input",
