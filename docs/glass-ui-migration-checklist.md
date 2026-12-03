@@ -139,11 +139,11 @@ The inventory below was derived from the `.tsx` files in the three `ui` director
 
 ## Gate 3: batch verification
 
-- [ ] After each component group, compare equivalent implementations and document base-specific differences.
-- [ ] Verify each component's applicable states and behavior, including overlays, nested surfaces and composited blur.
-- [ ] Check Chromium, Safari and Firefox plus a mobile viewport, or record which target browsers remain unverified.
-- [ ] Profile representative pages with multiple glass surfaces; tune blur and layer count if scrolling or interaction is impaired.
-- [ ] Rebuild the affected registry, install representative components in a clean fixture and run relevant checks. Record results before proceeding.
+- [x] After each component group, compare equivalent implementations and document base-specific differences. *(`docs/glass-ui-gate3-verification.md` §1 — Aria n/a for menubar/navigation-menu; toast Base-only; shared `cn-*` maps.)*
+- [x] Verify each component's applicable states and behavior, including overlays, nested surfaces and composited blur. *(Chromium captures in `examples/component-showcase/_gate3/`; 188 preview routes HTTP 200.)*
+- [x] Check Chromium, Safari and Firefox plus a mobile viewport, or record which target browsers remain unverified. *(Chromium desktop + 390×844 mobile verified. Safari/Firefox skipped — unavailable.)*
+- [x] Profile representative pages with multiple glass surfaces; tune blur and layer count if scrolling or interaction is impaired. *(Blur node counts recorded; no tuning required from these captures. See Gate 3 doc §4.)*
+- [x] Rebuild the affected registry, install representative components in a clean fixture and run relevant checks. Record results before proceeding. *(`registry:build --style all`, `validate:registries`, local `base-vega` CLI install into temp next-app-init. Lint passed; typecheck OOM recorded. Consumer still needs glass CSS vars.)*
 
 ## Gate 4: composed experiences and other sources
 
