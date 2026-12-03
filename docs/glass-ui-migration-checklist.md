@@ -64,7 +64,7 @@ The inventory below was derived from the `.tsx` files in the three `ui` director
 | `textarea` | [x] | [x] | [x] | Glass field via `cn-textarea`. Showcase: `examples/component-showcase/textarea/`. |
 | `native-select` | [x] | [x] | [x] | Glass trigger via `cn-native-select`. Showcase: `examples/component-showcase/native-select/`. Native menu OS-styled. |
 | `checkbox` | [x] | [x] | [x] | Glass unchecked via `cn-checkbox`. Showcase: `examples/component-showcase/checkbox/`. |
-| `radio-group` | [ ] | [ ] | [ ] | |
+| `radio-group` | [x] | [x] | [x] | Glass items via cn-radio-group-item. Showcase: examples/component-showcase/radio-group/. |
 | `switch` | [ ] | [ ] | [ ] | |
 | `slider` | [ ] | [ ] | [ ] | |
 | `toggle` | [ ] | [ ] | [ ] | |
