@@ -107,12 +107,12 @@ export default async function Page(props: {
                   <div className="hidden sm:block">
                     <DocsCopyPage page={raw} url={absoluteUrl(page.url)} />
                   </div>
-                  <div className="ml-auto flex gap-2">
+                  <div className="ml-auto flex items-center gap-2">
                     {neighbours.previous && (
                       <Button
-                        variant="secondary"
-                        size="icon"
-                        className="extend-touch-target size-8 shadow-none md:size-7"
+                        variant="outline"
+                        size="icon-sm"
+                        className="extend-touch-target"
                         asChild
                       >
                         <Link href={neighbours.previous.url}>
@@ -123,9 +123,9 @@ export default async function Page(props: {
                     )}
                     {neighbours.next && (
                       <Button
-                        variant="secondary"
-                        size="icon"
-                        className="extend-touch-target size-8 shadow-none md:size-7"
+                        variant="outline"
+                        size="icon-sm"
+                        className="extend-touch-target"
                         asChild
                       >
                         <Link href={neighbours.next.url}>

@@ -18,7 +18,7 @@ export function CodeTabs({ children }: React.ComponentProps<typeof Tabs>) {
       onValueChange={(value) =>
         setConfig({ ...config, installationType: value as "cli" | "manual" })
       }
-      className="relative mt-6 w-full *:data-[slot=tabs-list]:gap-6"
+      className="relative mt-6 w-full *:data-[slot=tabs-list]:h-auto *:data-[slot=tabs-list]:gap-6 *:data-[slot=tabs-list]:rounded-none *:data-[slot=tabs-list]:border-0 *:data-[slot=tabs-list]:bg-transparent *:data-[slot=tabs-list]:p-0 *:data-[slot=tabs-list]:shadow-none"
     >
       {children}
     </Tabs>
