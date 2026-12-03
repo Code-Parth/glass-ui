@@ -364,6 +364,35 @@ def transform_toggle_group_item(old: str) -> str:
     )
 
 
+def transform_accordion_shell(old: str) -> str:
+    if "bg-glass-tint" in old or "backdrop-blur-glass" in old:
+        return old
+    keep = [t for t in old.split() if t not in ("border", "overflow-hidden")]
+    return (
+        "overflow-hidden bg-glass-tint-subtle border-glass-border "
+        f"supports-backdrop-filter:backdrop-blur-glass shadow-glass {GLASS_FALLBACK} "
+        + " ".join(keep)
+    )
+
+
+def transform_accordion_item(old: str) -> str:
+    if "border-glass-border" in old and (
+        "data-open:bg-glass" in old or "data-open:bg-glass-tint" in old or "not-last:border-b" in old
+    ):
+        # still ensure glass border present when already partially converted
+        if "border-glass-border" in old and "bg-glass" in old.replace("border-glass", ""):
+            return old
+    keep: list[str] = []
+    for t in old.split():
+        if t == "data-open:bg-muted/50":
+            keep.append("data-open:bg-glass-tint")
+            continue
+        keep.append(t)
+    if "border-glass-border" not in " ".join(keep):
+        keep.append("border-glass-border")
+    return " ".join(keep)
+
+
 TRANSFORMS = {
     "cn-button-variant-default": transform_button_default,
     "cn-button-variant-outline": transform_button_outline,
@@ -383,6 +412,8 @@ TRANSFORMS = {
     "cn-textarea": transform_field_control,
     "cn-native-select": transform_field_control,
     "cn-input-otp-slot": transform_field_control,
+    "cn-accordion": transform_accordion_shell,
+    "cn-accordion-item": transform_accordion_item,
     "cn-checkbox": transform_checkbox_like,
     "cn-radio-group-item": transform_checkbox_like,
     "cn-switch": transform_switch,

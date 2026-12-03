@@ -1,7 +1,7 @@
 .style-nova {
   /* MARK: Accordion */
   .cn-accordion-item {
-    @apply not-last:border-b;
+    @apply not-last:border-b border-glass-border;
   }
 
   .cn-accordion-trigger {

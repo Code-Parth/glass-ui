@@ -1,11 +1,11 @@
 .style-maia {
   /* MARK: Accordion */
   .cn-accordion {
-    @apply overflow-hidden rounded-2xl border;
+    @apply overflow-hidden bg-glass-tint-subtle border-glass-border supports-backdrop-filter:backdrop-blur-glass shadow-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none rounded-2xl;
   }
 
   .cn-accordion-item {
-    @apply data-open:bg-muted/50 not-last:border-b;
+    @apply data-open:bg-glass-tint not-last:border-b border-glass-border;
   }
 
   .cn-accordion-trigger {
