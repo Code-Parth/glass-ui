@@ -139,7 +139,7 @@ The inventory below was derived from the `.tsx` files in the `ui` directories. B
 
 ## Gate 3: batch verification
 
-- [x] After each component group, compare equivalent implementations and document base-specific differences. *(`docs/glass-ui-gate3-verification.md` §1 — Aria n/a for menubar/navigation-menu; toast Base-only; shared `cn-*` maps.)*
+- [x] After each component group, compare equivalent implementations and document base-specific differences. *(`docs/glass-ui-gate3-verification.md` §1 + `docs/glass-ui-sdk.md` — Aria n/a for menubar/navigation-menu; toast on Base + UI SDK; shared `cn-*` maps + UI SDK extras.)*
 - [x] Verify each component's applicable states and behavior, including overlays, nested surfaces and composited blur. *(Chromium captures in `examples/component-showcase/_gate3/`; 188 preview routes HTTP 200.)*
 - [x] Check Chromium, Safari and Firefox plus a mobile viewport, or record which target browsers remain unverified. *(Chromium desktop + 390×844 mobile verified. Safari/Firefox skipped — unavailable.)*
 - [x] Profile representative pages with multiple glass surfaces; tune blur and layer count if scrolling or interaction is impaired. *(Blur node counts recorded; no tuning required from these captures. See Gate 3 doc §4.)*

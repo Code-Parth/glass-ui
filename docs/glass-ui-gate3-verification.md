@@ -8,11 +8,12 @@ Shared visual intent is delivered primarily through `apps/v4/registry/styles/sty
 
 | Topic | Finding |
 | --- | --- |
-| Inventory gaps | `menubar`, `navigation-menu`: no Aria UI (n/a). `toast`: Base UI only. |
-| Style maps | 136 unique glass-bearing selectors in `style-vega.css` after Sections 1–6. |
-| TSX glass (aligned) | Where glass lives in TSX (`tabs`, `sidebar`, `calendar`, `attachment`, `tooltip`, `table`, `scroll-area`, `resizable`, `message`, `message-scroller`), Base / Radix / Aria copies match for glass tokens. |
+| Inventory gaps | `menubar`, `navigation-menu`: no Aria UI (n/a). `toast`: Base UI + UI SDK (not Radix/Aria). UI SDK n/a: `direction`, `sonner`. |
+| Style maps | 136 unique glass-bearing selectors in `style-vega.css` after Sections 1–6. UI SDK extras (`cn-*-ui-sdk`) glassified across styles. |
+| TSX glass (aligned) | Where glass lives in TSX (`tabs`, `sidebar`, `calendar`, `attachment`, `tooltip`, `table`, `scroll-area`, `resizable`, `message`, `message-scroller`, …), Base / Radix / Aria / UI SDK copies match for glass tokens where files exist. |
 | Style-map-only | Most controls (button, card, input, dialog, menus, etc.) rely on shared `cn-*` maps — intentional. |
 | Aria differences | Aria uses `data-selected` / `*-aria` selectors (tabs, table, menus) already mirrored in style maps. |
+| UI SDK differences | Uses `@ui-sdk/*` primitives (`data-[selected]`, etc.) + `cn-*-ui-sdk` map overrides; requires `@layer ui-sdk;` in consumer CSS. |
 | Intentional exceptions | Inverted tooltip chrome for contrast; `direction` / `aspect-ratio` / `collapsible` remain non-visual. |
 
 ## 2. States, overlays, nested blur
