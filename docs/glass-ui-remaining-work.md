@@ -7,7 +7,8 @@ Status check of **documentation completeness** and **surfaces still not glass**.
 All inventory components under `apps/v4/registry/bases/{base,radix,aria,ui-sdk}/ui` are marked done in the checklist (with `n/a` where a base has no file). **UI SDK** glass work on `dev`:
 
 - Shared `cn-*` style maps already frosted buttons/cards/dialogs/menus/etc.
-- Inline solids in UI SDK TSX synced to Base glass (`attachment`, `calendar`, `field`, `message`, `message-scroller`, `resizable`, `scroll-area`, `sidebar`, `table`, `tabs`, `toast`, `tooltip`, …)
+- Inline solids in UI SDK TSX synced to Base glass (`attachment`, `calendar`, `field`, `message`, `message-scroller`, `resizable`, `scroll-area`, `separator`, `sidebar`, `table`, `tabs`, `toast`, `tooltip`, …)
+- UI SDK style-map extras glassified (`cn-command-item-ui-sdk`, `cn-tabs-trigger-ui-sdk`) across `style-*.css`
 - Preview/block scaffolds glassified like the other bases
 - Showcases under `examples/component-showcase/` remain shared; optional UI SDK-specific captures can follow
 

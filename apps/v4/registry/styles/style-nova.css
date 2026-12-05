@@ -411,7 +411,7 @@
   }
 
   .cn-command-item-ui-sdk {
-    @apply data-highlighted:bg-muted data-highlighted:text-foreground data-highlighted:*:[svg]:text-foreground;
+    @apply data-highlighted:bg-glass-tint data-highlighted:text-foreground data-highlighted:*:[svg]:text-foreground;
   }
 
   .cn-command-shortcut {
@@ -1841,6 +1841,6 @@
 
   /* UI SDK. */
   .cn-tabs-trigger-ui-sdk {
-    @apply group-data-[variant=default]/tabs-list:data-[selected]:shadow-sm group-data-[variant=line]/tabs-list:data-[selected]:shadow-none;
+    @apply group-data-[variant=default]/tabs-list:data-[selected]:shadow-glass group-data-[variant=line]/tabs-list:data-[selected]:shadow-none;
   }
 }
