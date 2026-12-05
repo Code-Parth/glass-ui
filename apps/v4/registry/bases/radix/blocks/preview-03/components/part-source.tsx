@@ -34,7 +34,7 @@ export function PartSource({
           className
         )}
       >
-        <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-background text-muted-foreground">
+        <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass contrast-more:bg-background contrast-more:backdrop-blur-none reduced-transparency:bg-background reduced-transparency:backdrop-blur-none text-muted-foreground">
           <IconPlaceholder
             lucide="ExternalLinkIcon"
             tabler="IconExternalLink"
@@ -69,7 +69,7 @@ export function PartSource({
           className
         )}
       >
-        <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-background text-muted-foreground">
+        <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass contrast-more:bg-background contrast-more:backdrop-blur-none reduced-transparency:bg-background reduced-transparency:backdrop-blur-none text-muted-foreground">
           <IconPlaceholder
             lucide="FileSearchIcon"
             tabler="IconFileSearch"

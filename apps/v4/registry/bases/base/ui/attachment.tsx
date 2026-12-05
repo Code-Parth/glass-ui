@@ -7,7 +7,7 @@ import { cn } from "cn"
 import { Button } from "@/registry/bases/base/ui/button"
 
 const attachmentVariants = cva(
-  "cn-attachment group/attachment relative flex max-w-full min-w-0 shrink-0 flex-wrap border bg-card text-card-foreground transition-colors has-[>a,>button]:hover:bg-muted/50 data-[state=error]:border-destructive/30 data-[state=idle]:border-dashed",
+  "cn-attachment group/attachment relative flex max-w-full min-w-0 shrink-0 flex-wrap border border-glass-border bg-glass-tint text-card-foreground supports-backdrop-filter:backdrop-blur-glass shadow-glass transition-colors has-[>a,>button]:hover:bg-glass-tint-strong reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none data-[state=error]:border-destructive/30 data-[state=idle]:border-dashed",
   {
     variants: {
       size: {

@@ -49,7 +49,7 @@ function ButtonGroupText({
   return (
     <Comp
       className={cn(
-        "flex items-center gap-2 rounded-md border bg-muted px-4 text-sm font-medium shadow-xs [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
+        "flex items-center gap-2 rounded-md border bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none px-4 text-sm font-medium shadow-glass [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}

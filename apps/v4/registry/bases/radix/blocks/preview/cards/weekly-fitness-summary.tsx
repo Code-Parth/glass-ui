@@ -37,7 +37,7 @@ export function WeeklyFitnessSummary() {
               className="rounded-md p-1.5 text-center ring ring-border"
             >
               <div className="text-sm text-muted-foreground">{day.day}</div>
-              <div className="relative mt-1 h-16 overflow-hidden rounded-sm bg-muted">
+              <div className="relative mt-1 h-16 overflow-hidden rounded-sm bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass contrast-more:bg-muted contrast-more:backdrop-blur-none reduced-transparency:bg-muted reduced-transparency:backdrop-blur-none">
                 <div
                   className="absolute inset-x-0 bottom-0 rounded-sm bg-chart-3"
                   style={

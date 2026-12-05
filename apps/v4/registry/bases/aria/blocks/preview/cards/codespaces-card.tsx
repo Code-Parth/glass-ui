@@ -250,7 +250,7 @@ export function CodespacesCard() {
                 <TabsTrigger id="ssh">SSH</TabsTrigger>
                 <TabsTrigger id="cli">GitHub CLI</TabsTrigger>
               </TabsList>
-              <div className="rounded-md border bg-muted/30 p-2">
+              <div className="rounded-md border bg-glass-tint-subtle/80 supports-backdrop-filter:backdrop-blur-glass contrast-more:bg-muted/50 contrast-more:backdrop-blur-none reduced-transparency:bg-muted/50 reduced-transparency:backdrop-blur-none p-2">
                 <TabsContent id="https">
                   <Field className="gap-2">
                     <FieldLabel htmlFor="https-url" className="sr-only">

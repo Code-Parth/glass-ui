@@ -1,0 +1,229 @@
+/* Reference example only. See README.md in this directory. */
+/* The glass cursor (see @codeparth/ui/glass-cursor). It is page-level, not
+   part of the hardware skin, so it is scoped to its own data-kit and skin.css
+   does not import it; the component does.
+
+   The glass is a stack of layers on one shell, the shell sized and rounded by
+   the component (--tl, --tr, --br, --bl): a drop shadow, the lens that bends
+   what is behind it, a faint tint, an inner bevel, a highlight, and a hairline
+   metal rim. data-mode says what it is doing: free, latch or text. */
+/* The root is a manual popover, so it can sit in the top layer over modal
+   dialogs (see the component); this takes back what a popover is given by
+   default, a box of its own size with a border and a background. */
+[data-kit="glass-cursor"] {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  overflow: visible;
+  background: none;
+  color: inherit;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* Only where there is a mouse to replace. While it shows, every native cursor
+   is hidden, the I-beam too: over text the glass draws its own. */
+@media (any-hover: hover) and (any-pointer: fine) {
+  [data-kit="glass-cursor"][data-visible="true"] {
+    visibility: visible;
+  }
+
+  /* Pseudo-elements are named too: * does not reach them, and a cursor set
+     on one directly is not inherited. A modal dialog's backdrop is one, and
+     the resizable sets its drag cursor on every ::before and ::after. */
+  html[data-glass-cursor],
+  html[data-glass-cursor] *,
+  html[data-glass-cursor] *::before,
+  html[data-glass-cursor] *::after,
+  html[data-glass-cursor] ::backdrop {
+    cursor: none !important;
+  }
+}
+
+[data-kit="glass-cursor"] [data-part="defs"] {
+  position: absolute;
+}
+
+[data-kit="glass-cursor"] [data-part="position"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+/* Each corner is its own (--tl, --tr, --br, --bl), so the glass can follow a
+   target rounded more on one corner than the rest. */
+[data-kit="glass-cursor"] [data-part="shell"] {
+  --tl: 14px;
+  --tr: 14px;
+  --br: 14px;
+  --bl: 14px;
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--tl) var(--tr) var(--br) var(--bl);
+  transform: translate(-50%, -50%);
+
+  & > span {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    corner-shape: inherit;
+  }
+}
+
+/* A soft shadow close under the glass, and a wider, fainter one below it. */
+[data-kit="glass-cursor"] [data-part="shadow"] {
+  box-shadow:
+    0 0.5px 1px rgb(22 42 56 / 0.16),
+    0 4px 8px rgb(32 52 70 / 0.14),
+    0 12px 20px rgb(32 52 70 / 0.08);
+  opacity: 0.65;
+}
+
+/* The lens. Without the SVG filter it is frosted, lightly. */
+[data-kit="glass-cursor"] [data-part="refractor"] {
+  backdrop-filter: blur(0.5px) saturate(1.08);
+}
+
+[data-kit="glass-cursor"][data-refracts="true"] [data-part="refractor"] {
+  backdrop-filter: var(--lens) saturate(1.06);
+}
+
+/* Latched, only the rim bends: the target inside stays sharp to read. */
+[data-kit="glass-cursor"][data-mode="latch"] [data-part="refractor"] {
+  padding: 5px;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+/* A faint tint, lighter at the top-left where the light comes from. */
+[data-kit="glass-cursor"] [data-part="tint"] {
+  background: linear-gradient(
+    160deg,
+    rgb(255 255 255 / 0.2),
+    rgb(255 255 255 / 0.04) 40%,
+    rgb(255 255 255 / 0.03) 65%,
+    rgb(178 204 214 / 0.12)
+  );
+  box-shadow:
+    inset 0 0 0 0.6px rgb(38 64 80 / 0.36),
+    inset 0 2px 2px rgb(255 255 255 / 0.8),
+    inset 1px 0 3px rgb(255 255 255 / 0.5),
+    inset 0 -2px 3px rgb(112 142 156 / 0.18);
+}
+
+[data-kit="glass-cursor"][data-mode="latch"] [data-part="tint"] {
+  background: linear-gradient(
+    165deg,
+    rgb(255 255 255 / 0.08),
+    rgb(255 255 255 / 0) 30%,
+    rgb(255 255 255 / 0) 72%,
+    rgb(184 208 218 / 0.08)
+  );
+}
+
+/* The bevel: the glass's thickness, a darker line just inside the top edge
+   and a bright one along the bottom. */
+[data-kit="glass-cursor"] [data-part="shell"] > [data-part="bevel"] {
+  inset: 1.5px;
+  border-radius: max(0px, calc(var(--tl) - 1.5px))
+    max(0px, calc(var(--tr) - 1.5px)) max(0px, calc(var(--br) - 1.5px))
+    max(0px, calc(var(--bl) - 1.5px));
+  box-shadow:
+    inset 0 0 0 0.6px rgb(255 255 255 / 0.7),
+    inset 0 1px 1.5px rgb(52 82 96 / 0.4),
+    inset 0 -1.2px 1px rgb(255 255 255 / 0.95);
+}
+
+/* The light: a bright spot at the top-left and a dimmer one opposite. */
+[data-kit="glass-cursor"] [data-part="highlight"] {
+  background:
+    radial-gradient(
+      ellipse 34% 16% at 28% 13%,
+      #fff 0 15%,
+      rgb(255 255 255 / 0.55) 33%,
+      rgb(255 255 255 / 0) 75%
+    ),
+    radial-gradient(
+      ellipse 26% 12% at 72% 88%,
+      rgb(255 255 255 / 0.8),
+      rgb(255 255 255 / 0) 76%
+    );
+  opacity: 0.7;
+}
+
+[data-kit="glass-cursor"][data-mode="latch"] [data-part="highlight"] {
+  opacity: 0.55;
+}
+
+/* The rim: a hairline ring whose shine turns round it like polished metal,
+   bright where it faces the light and blue-gray where it turns away. */
+[data-kit="glass-cursor"] [data-part="rim"] {
+  padding: 0.8px;
+  background: conic-gradient(
+    from 30deg,
+    rgb(255 255 255 / 0.92),
+    rgb(255 255 255 / 0.6) 40deg,
+    rgb(132 158 170 / 0.7) 85deg,
+    rgb(62 90 104 / 0.7) 122deg,
+    rgb(150 174 185 / 0.6) 158deg,
+    rgb(255 255 255 / 0.92) 196deg,
+    #fff 236deg,
+    rgb(180 184 180 / 0.62) 272deg,
+    rgb(96 126 142 / 0.68) 310deg,
+    #fff 344deg
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+/* Over text, an I-beam: a bar too thin to bend anything, so it is drawn
+   nearly solid, light with a dark hairline to read over a dark field or a
+   light one. */
+[data-kit="glass-cursor"][data-mode="text"]
+  :is(
+    [data-part="refractor"],
+    [data-part="bevel"],
+    [data-part="highlight"],
+    [data-part="rim"]
+  ) {
+  display: none;
+}
+
+[data-kit="glass-cursor"][data-mode="text"] [data-part="tint"] {
+  background: rgb(255 255 255 / 0.94);
+  box-shadow:
+    inset 0 0 0 0.6px rgb(38 64 80 / 0.55),
+    0 0 0 0.6px rgb(255 255 255 / 0.5);
+}
+
+/* For anyone who asked for less transparency or more contrast: no glass, a
+   plain ring that reads over anything. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  [data-kit="glass-cursor"]
+    :is(
+      [data-part="refractor"],
+      [data-part="bevel"],
+      [data-part="highlight"],
+      [data-part="rim"]
+    ) {
+    display: none;
+  }
+
+  [data-kit="glass-cursor"] [data-part="tint"] {
+    background: rgb(255 255 255 / 0.35);
+    box-shadow:
+      inset 0 0 0 1.5px #1c1c1c,
+      0 0 0 1px #fff;
+  }
+}

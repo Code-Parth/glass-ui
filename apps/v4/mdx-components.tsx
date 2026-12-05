@@ -20,21 +20,21 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@/registry/new-york-v4/ui/accordion"
+} from "@/styles/radix-nova/ui/accordion"
 import {
   Alert,
   AlertDescription,
   AlertTitle,
-} from "@/registry/new-york-v4/ui/alert"
-import { AspectRatio } from "@/registry/new-york-v4/ui/aspect-ratio"
-import { Button } from "@/registry/new-york-v4/ui/button"
-import { Kbd } from "@/registry/new-york-v4/ui/kbd"
+} from "@/styles/radix-nova/ui/alert"
+import { AspectRatio } from "@/styles/radix-nova/ui/aspect-ratio"
+import { Button } from "@/styles/radix-nova/ui/button"
+import { Kbd } from "@/styles/radix-nova/ui/kbd"
 import {
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
-} from "@/registry/new-york-v4/ui/tabs"
+} from "@/styles/radix-nova/ui/tabs"
 
 function getComponentsFolder() {
   const componentsFolder = source.pageTree.children.find(
@@ -297,8 +297,9 @@ export const mdxComponents = {
     ...props
   }: React.ComponentProps<typeof TabsList>) => (
     <TabsList
+      variant="line"
       className={cn(
-        "justify-start gap-4 rounded-none bg-transparent px-0",
+        "h-auto justify-start gap-4 rounded-none border-0 bg-transparent p-0 shadow-none",
         className
       )}
       {...props}
@@ -310,7 +311,7 @@ export const mdxComponents = {
   }: React.ComponentProps<typeof TabsTrigger>) => (
     <TabsTrigger
       className={cn(
-        "not-typset rounded-none border-0 border-b-2 border-transparent bg-transparent px-0 pb-3 text-base text-muted-foreground hover:text-primary data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none! dark:data-[state=active]:border-primary dark:data-[state=active]:bg-transparent",
+        "not-typset rounded-none border-0 bg-transparent px-0 pb-3 text-base text-muted-foreground shadow-none hover:text-primary data-active:bg-transparent data-active:text-foreground data-active:shadow-none! dark:data-active:border-transparent dark:data-active:bg-transparent",
         className
       )}
       {...props}

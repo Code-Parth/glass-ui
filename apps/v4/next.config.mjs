@@ -37,11 +37,24 @@ if (process.env.NODE_ENV === "development") {
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   devIndicators: false,
+  // Keep the Vercel 8 GB build container under the OOM cliff: skip typecheck
+  // during `next build` (run those in CI elsewhere) and avoid browser source maps.
+  // ESLint is no longer configured via next.config in Next 16; run `pnpm lint` in CI.
   typescript: {
     ignoreBuildErrors: true,
   },
+  productionBrowserSourceMaps: false,
   experimental: {
+    // Next 16 defaults production builds to Turbopack. Writing the Turbopack FS
+    // cache keeps a second copy of the module graph in RAM; on Vercel's 8 GB
+    // machine that peaks past SIGKILL (missing `.next/routes-manifest.json`).
+    // Measured fix on similar Next 16 apps: disable cache write only on Vercel.
+    turbopackFileSystemCacheForBuild: process.env.VERCEL !== "1",
     turbopackSharedRuntime: false,
+    // Lower peak RSS on small build machines (Vercel Hobby/Pro default: 8 GB).
+    webpackMemoryOptimizations: true,
+    // Serialize static generation / compile workers on Vercel only.
+    ...(process.env.VERCEL ? { cpus: 1 } : {}),
     // Rewrite barrel imports to deep imports so a single icon doesn't pull the
     // whole package into the module graph. Next already optimizes lucide-react,
     // @tabler/icons-react, date-fns and lodash-es by default; these are the
@@ -52,6 +65,14 @@ const nextConfig = {
       "@phosphor-icons/react",
       "@remixicon/react",
     ],
+  },
+  // Webpack's filesystem cache can hold multiple GB on this monorepo; on Vercel
+  // that competes with the compiler for the same 8 GB if `--webpack` is used.
+  webpack: (config, { dev }) => {
+    if (process.env.VERCEL && !dev) {
+      config.cache = false
+    }
+    return config
   },
   outputFileTracingIncludes: {
     "/*": [

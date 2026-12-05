@@ -17,7 +17,7 @@ import { type source } from "@/lib/source"
 import { useConfig } from "@/hooks/use-config"
 import { useMutationObserver } from "@/hooks/use-mutation-observer"
 import { copyToClipboardWithMeta } from "@/components/copy-button"
-import { Button } from "@/registry/new-york-v4/ui/button"
+import { Button } from "@/styles/radix-nova/ui/button"
 import {
   Command,
   CommandEmpty,
@@ -25,7 +25,7 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from "@/registry/new-york-v4/ui/command"
+} from "@/styles/radix-nova/ui/command"
 import {
   Dialog,
   DialogDescription,
@@ -34,9 +34,9 @@ import {
   DialogPortal,
   DialogTitle,
   DialogTrigger,
-} from "@/registry/new-york-v4/ui/dialog"
-import { Separator } from "@/registry/new-york-v4/ui/separator"
-import { Spinner } from "@/registry/new-york-v4/ui/spinner"
+} from "@/styles/radix-nova/ui/dialog"
+import { Separator } from "@/styles/radix-nova/ui/separator"
+import { Spinner } from "@/styles/radix-nova/ui/spinner"
 import { STYLES } from "@/registry/styles"
 
 export function CommandMenu({
@@ -427,7 +427,7 @@ export function CommandMenu({
         <Button
           variant="outline"
           className={cn(
-            "relative h-8 w-full justify-start rounded-lg border-none bg-muted pl-3 text-foreground shadow-none transition-colors hover:bg-muted/50 md:w-48 lg:w-40 xl:w-64 dark:bg-card"
+            "relative h-8 w-full justify-start rounded-lg border border-glass-border bg-glass-tint-subtle pl-3 text-foreground shadow-glass transition-colors hover:bg-glass-tint md:w-48 lg:w-40 xl:w-64 supports-backdrop-filter:backdrop-blur-glass contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none"
           )}
           onClick={() => setOpen(true)}
           {...props}
@@ -436,7 +436,7 @@ export function CommandMenu({
           <span className="inline-flex xl:hidden">Search...</span>
         </Button>
       </DialogTrigger>
-      <DialogContent className="rounded-xl border-none bg-clip-padding p-2 pb-11 shadow-2xl ring-4 ring-neutral-200/80 dark:bg-neutral-900 dark:ring-neutral-800">
+      <DialogContent className="rounded-xl border border-glass-border bg-glass-tint-strong bg-clip-padding p-2 pb-11 shadow-glass-raised ring-4 ring-glass-border/40 supports-backdrop-filter:backdrop-blur-glass-strong contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none dark:ring-glass-border/50">
         <DialogHeader className="sr-only">
           <DialogTitle>Search documentation...</DialogTitle>
           <DialogDescription>Search for a command to run...</DialogDescription>
@@ -545,7 +545,7 @@ function CommandMenuKbd({ className, ...props }: React.ComponentProps<"kbd">) {
   return (
     <kbd
       className={cn(
-        "pointer-events-none flex h-5 items-center justify-center gap-1 rounded border bg-background px-1 font-sans text-[0.7rem] font-medium text-muted-foreground select-none [&_svg:not([class*='size-'])]:size-3",
+        "pointer-events-none flex h-5 items-center justify-center gap-1 rounded border border-glass-border bg-glass-tint-subtle px-1 font-sans text-[0.7rem] font-medium text-muted-foreground select-none [&_svg:not([class*='size-'])]:size-3",
         className
       )}
       {...props}
@@ -630,7 +630,7 @@ function DialogContent({
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(
-          "fixed top-[15%] left-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] gap-4 rounded-lg border bg-background p-6 shadow-lg duration-200 outline-none sm:max-w-lg",
+          "fixed top-[15%] left-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] gap-4 rounded-lg border border-glass-border bg-glass-tint-strong p-6 shadow-glass-raised duration-200 outline-none sm:max-w-lg supports-backdrop-filter:backdrop-blur-glass-strong contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none",
           className
         )}
         {...props}

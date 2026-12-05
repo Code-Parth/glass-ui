@@ -588,6 +588,14 @@ export const Components: Record<string, any> = {
       ) || "button-example"
     return { default: mod.default || mod[exportName] }
   }),
+  "glass-material-example": React.lazy(async () => {
+    const mod = await import("@/registry/bases/base/examples/glass-material-example.tsx")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "glass-material-example"
+    return { default: mod.default || mod[exportName] }
+  }),
   "button-group-example": React.lazy(async () => {
     const mod = await import(
       "@/registry/bases/base/examples/button-group-example"

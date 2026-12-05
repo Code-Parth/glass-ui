@@ -29,18 +29,18 @@ import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard"
 import { getIconForLanguageExtension } from "@/components/icons"
 import { OpenInV0Button } from "@/components/open-in-v0-button"
 import { type Style } from "@/registry/_legacy-styles"
-import { Button } from "@/registry/new-york-v4/ui/button"
+import { Button } from "@/styles/radix-nova/ui/button"
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@/registry/new-york-v4/ui/collapsible"
+} from "@/styles/radix-nova/ui/collapsible"
 import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,
-} from "@/registry/new-york-v4/ui/resizable"
-import { Separator } from "@/registry/new-york-v4/ui/separator"
+} from "@/styles/radix-nova/ui/resizable"
+import { Separator } from "@/styles/radix-nova/ui/separator"
 import {
   Sidebar,
   SidebarGroup,
@@ -51,12 +51,12 @@ import {
   SidebarMenuItem,
   SidebarMenuSub,
   SidebarProvider,
-} from "@/registry/new-york-v4/ui/sidebar"
-import { Tabs, TabsList, TabsTrigger } from "@/registry/new-york-v4/ui/tabs"
+} from "@/styles/radix-nova/ui/sidebar"
+import { Tabs, TabsList, TabsTrigger } from "@/styles/radix-nova/ui/tabs"
 import {
   ToggleGroup,
   ToggleGroupItem,
-} from "@/registry/new-york-v4/ui/toggle-group"
+} from "@/styles/radix-nova/ui/toggle-group"
 
 type BlockViewerContext = {
   item: RegistryItem
@@ -249,7 +249,7 @@ function BlockViewerIframe({
       height={item.meta?.iframeHeight ?? 930}
       loading="lazy"
       className={cn(
-        "relative z-20 no-scrollbar w-full bg-background",
+        "relative z-20 no-scrollbar w-full border-b border-glass-border bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none",
         className
       )}
     />
@@ -269,7 +269,7 @@ function BlockViewerView({ styleName }: { styleName: Style["name"] }) {
         >
           <ResizablePanel
             panelRef={resizablePanelRef}
-            className="relative aspect-[4/2.5] overflow-hidden rounded-lg border bg-background md:aspect-auto md:rounded-xl"
+            className="relative aspect-[4/2.5] overflow-hidden rounded-lg border border-glass-border bg-glass-tint-subtle md:aspect-auto md:rounded-xl supports-backdrop-filter:backdrop-blur-glass contrast-more:bg-glass-opaque contrast-more:backdrop-blur-none reduced-transparency:bg-glass-opaque reduced-transparency:backdrop-blur-none"
             defaultSize="100%"
             minSize="30%"
           >

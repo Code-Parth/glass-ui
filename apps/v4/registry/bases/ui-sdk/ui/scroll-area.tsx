@@ -43,7 +43,7 @@ function ScrollBar({
       )}
       {...props}
     >
-      <ScrollAreaThumb className="cn-scroll-area-thumb relative flex-1 bg-border" />
+      <ScrollAreaThumb className="cn-scroll-area-thumb relative flex-1 bg-glass-border" />
     </ScrollAreaScrollbar>
   )
 }

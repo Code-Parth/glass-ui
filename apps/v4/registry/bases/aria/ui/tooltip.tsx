@@ -51,7 +51,7 @@ function Tooltip({
       offset={offset}
       crossOffset={crossOffset}
       className={cn(
-        "cn-tooltip-content-aria z-50 w-fit max-w-xs origin-(--trigger-anchor-point) bg-foreground text-background",
+        "cn-tooltip-content-aria z-50 w-fit max-w-xs origin-(--trigger-anchor-point) border-glass-border bg-[color-mix(in_oklch,var(--foreground)_82%,transparent)] text-background supports-backdrop-filter:backdrop-blur-glass-strong shadow-glass-raised",
         className
       )}
       {...props}

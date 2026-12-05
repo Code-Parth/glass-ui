@@ -29,7 +29,7 @@ export function RollerShades() {
         <CardDescription>Roller Shades</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
-        <div className="flex h-32 flex-col overflow-hidden rounded-lg border bg-muted">
+        <div className="flex h-32 flex-col overflow-hidden rounded-lg border bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass contrast-more:bg-muted contrast-more:backdrop-blur-none reduced-transparency:bg-muted reduced-transparency:backdrop-blur-none">
           <div
             className="bg-muted-foreground transition-all duration-300"
             style={{ height: `${position[0]}%` }}

@@ -11,7 +11,7 @@ import { DocsBaseSwitcher } from "@/components/docs-base-switcher"
 import { DocsCopyPage } from "@/components/docs-copy-page"
 import { DocsTableOfContents } from "@/components/docs-toc"
 import { OpenInV0Cta } from "@/components/open-in-v0-cta"
-import { Button } from "@/registry/new-york-v4/ui/button"
+import { Button } from "@/styles/radix-nova/ui/button"
 
 export const revalidate = false
 export const dynamic = "force-static"
@@ -107,12 +107,12 @@ export default async function Page(props: {
                   <div className="hidden sm:block">
                     <DocsCopyPage page={raw} url={absoluteUrl(page.url)} />
                   </div>
-                  <div className="ml-auto flex gap-2">
+                  <div className="ml-auto flex items-center gap-2">
                     {neighbours.previous && (
                       <Button
-                        variant="secondary"
-                        size="icon"
-                        className="extend-touch-target size-8 shadow-none md:size-7"
+                        variant="outline"
+                        size="icon-sm"
+                        className="extend-touch-target"
                         asChild
                       >
                         <Link href={neighbours.previous.url}>
@@ -123,9 +123,9 @@ export default async function Page(props: {
                     )}
                     {neighbours.next && (
                       <Button
-                        variant="secondary"
-                        size="icon"
-                        className="extend-touch-target size-8 shadow-none md:size-7"
+                        variant="outline"
+                        size="icon-sm"
+                        className="extend-touch-target"
                         asChild
                       >
                         <Link href={neighbours.next.url}>

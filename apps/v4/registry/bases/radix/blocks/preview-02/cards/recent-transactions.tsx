@@ -43,7 +43,7 @@ export function RecentTransactions() {
           <TableBody>
             <TableRow>
               <TableCell className="w-10">
-                <div className="flex size-10 items-center justify-center rounded-lg bg-muted">
+                <div className="flex size-10 items-center justify-center rounded-lg bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass contrast-more:bg-muted contrast-more:backdrop-blur-none reduced-transparency:bg-muted reduced-transparency:backdrop-blur-none">
                   <IconPlaceholder
                     className="size-4 shrink-0"
                     lucide="CoffeeIcon"
@@ -95,7 +95,7 @@ export function RecentTransactions() {
             </TableRow>
             <TableRow>
               <TableCell className="w-10">
-                <div className="flex size-10 items-center justify-center rounded-lg bg-muted">
+                <div className="flex size-10 items-center justify-center rounded-lg bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass contrast-more:bg-muted contrast-more:backdrop-blur-none reduced-transparency:bg-muted reduced-transparency:backdrop-blur-none">
                   <IconPlaceholder
                     className="size-4 shrink-0"
                     lucide="ShoppingCartIcon"
@@ -147,7 +147,7 @@ export function RecentTransactions() {
             </TableRow>
             <TableRow>
               <TableCell className="w-10">
-                <div className="flex size-10 items-center justify-center rounded-lg bg-muted">
+                <div className="flex size-10 items-center justify-center rounded-lg bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass contrast-more:bg-muted contrast-more:backdrop-blur-none reduced-transparency:bg-muted reduced-transparency:backdrop-blur-none">
                   <IconPlaceholder
                     className="size-4 shrink-0"
                     lucide="WalletIcon"
@@ -197,7 +197,7 @@ export function RecentTransactions() {
             </TableRow>
             <TableRow>
               <TableCell className="w-10">
-                <div className="flex size-10 items-center justify-center rounded-lg bg-muted">
+                <div className="flex size-10 items-center justify-center rounded-lg bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass contrast-more:bg-muted contrast-more:backdrop-blur-none reduced-transparency:bg-muted reduced-transparency:backdrop-blur-none">
                   <IconPlaceholder
                     className="size-4 shrink-0"
                     lucide="CarIcon"
@@ -249,7 +249,7 @@ export function RecentTransactions() {
             </TableRow>
             <TableRow>
               <TableCell className="w-10">
-                <div className="flex size-10 items-center justify-center rounded-lg bg-muted">
+                <div className="flex size-10 items-center justify-center rounded-lg bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass contrast-more:bg-muted contrast-more:backdrop-blur-none reduced-transparency:bg-muted reduced-transparency:backdrop-blur-none">
                   <IconPlaceholder
                     className="size-4 shrink-0"
                     lucide="TvIcon"

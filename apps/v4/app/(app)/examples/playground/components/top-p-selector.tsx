@@ -7,9 +7,9 @@ import {
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
-} from "@/registry/new-york-v4/ui/hover-card"
-import { Label } from "@/registry/new-york-v4/ui/label"
-import { Slider } from "@/registry/new-york-v4/ui/slider"
+} from "@/styles/radix-nova/ui/hover-card"
+import { Label } from "@/styles/radix-nova/ui/label"
+import { Slider } from "@/styles/radix-nova/ui/slider"
 
 interface TopPSelectorProps {
   defaultValue: React.ComponentProps<

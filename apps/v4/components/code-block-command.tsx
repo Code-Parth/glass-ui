@@ -5,18 +5,18 @@ import { IconCheck, IconCopy, IconTerminal } from "@tabler/icons-react"
 
 import { useConfig } from "@/hooks/use-config"
 import { copyToClipboardWithMeta } from "@/components/copy-button"
-import { Button } from "@/registry/new-york-v4/ui/button"
+import { Button } from "@/styles/radix-nova/ui/button"
 import {
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
-} from "@/registry/new-york-v4/ui/tabs"
+} from "@/styles/radix-nova/ui/tabs"
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/registry/new-york-v4/ui/tooltip"
+} from "@/styles/radix-nova/ui/tooltip"
 
 export function CodeBlockCommand({
   __npm__,
@@ -82,13 +82,16 @@ export function CodeBlockCommand({
           <div className="flex size-4 items-center justify-center rounded-[1px] bg-foreground opacity-70">
             <IconTerminal className="size-3 text-code" />
           </div>
-          <TabsList className="rounded-none bg-transparent p-0">
+          <TabsList
+            variant="line"
+            className="h-7 gap-1 rounded-none border-0 bg-transparent p-0 shadow-none"
+          >
             {Object.entries(tabs).map(([key]) => {
               return (
                 <TabsTrigger
                   key={key}
                   value={key}
-                  className="h-7 border border-transparent pt-0.5 shadow-none! data-[state=active]:border-input data-[state=active]:bg-background!"
+                  className="h-7 rounded-md border border-transparent px-2.5 pt-0.5 shadow-none after:hidden group-data-[variant=line]/tabs-list:data-active:border-glass-border group-data-[variant=line]/tabs-list:data-active:bg-glass-tint-subtle group-data-[variant=line]/tabs-list:data-active:text-foreground group-data-[variant=line]/tabs-list:data-active:shadow-glass dark:group-data-[variant=line]/tabs-list:data-active:border-glass-border dark:group-data-[variant=line]/tabs-list:data-active:bg-glass-tint-subtle"
                 >
                   {key}
                 </TabsTrigger>

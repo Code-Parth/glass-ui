@@ -512,7 +512,7 @@ export function DataTable({
               ])
             }}
           >
-            <TableHeader className="sticky top-0 z-10 bg-muted">
+            <TableHeader className="sticky top-0 z-10 bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass contrast-more:bg-muted contrast-more:backdrop-blur-none reduced-transparency:bg-muted reduced-transparency:backdrop-blur-none">
               {table.getFlatHeaders().map((header) => (
                 <TableHead
                   key={header.id}
