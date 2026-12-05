@@ -49,7 +49,7 @@ Preparation record for the glass conversion. **Do not publish** until explicitly
 
 - Base UI and Radix: primary targets, kept aligned.
 - Aria: converted where files exist; release inclusion TBD.
-- UI SDK: merged from upstream; glass via shared style maps + glassified preview scaffolds; release inclusion TBD (`@ui-sdk/react` / `@ui-sdk/core`, `@layer ui-sdk` in consumer CSS).
+- UI SDK: **component glass done** (shared `cn-*` maps + TSX/style-map parity). Preview toaster + `glass-material` / `toast` examples added for verification. Full Chromium capture suite for UI SDK still **pending** (capture scripts default to Base). Release inclusion TBD (`@ui-sdk/react` / `@ui-sdk/core`, `@layer ui-sdk` in consumer CSS).
 - Missing: Aria `menubar` / `navigation-menu`; Radix+Aria `toast`.
 
 ## 3. Checks run (this environment)

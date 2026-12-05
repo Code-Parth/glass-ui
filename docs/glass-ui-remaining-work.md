@@ -10,9 +10,11 @@ All inventory components under `apps/v4/registry/bases/{base,radix,aria,ui-sdk}/
 - Inline solids in UI SDK TSX synced to Base glass (`attachment`, `calendar`, `field`, `message`, `message-scroller`, `resizable`, `scroll-area`, `separator`, `sidebar`, `table`, `tabs`, `toast`, `tooltip`, …)
 - UI SDK style-map extras glassified (`cn-command-item-ui-sdk`, `cn-tabs-trigger-ui-sdk`) across `style-*.css`
 - Preview/block scaffolds glassified like the other bases
-- Showcases under `examples/component-showcase/` remain shared; optional UI SDK-specific captures can follow
+- Preview mounts UI SDK `Toaster` when `base === "ui-sdk"`
+- Added `glass-material-example` + `toast-example` under `bases/ui-sdk/examples/`
+- Showcases under `examples/component-showcase/` remain shared; **UI SDK Chromium captures still pending** (`GLASS_REGISTRY_BASE=ui-sdk` on `scripts/capture-glass-screenshots.mjs`)
 
-UI SDK still lacks `direction` / `sonner` files (n/a).
+UI SDK still lacks `direction` / `sonner` files (n/a). Component glass is done; treat checklist `[x]` as conversion complete, not full UI SDK visual sign-off.
 
 Shared material lives in:
 
