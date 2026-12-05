@@ -30,7 +30,7 @@ export function SignupForm({
             type="text"
             placeholder="John Doe"
             required
-            className="bg-background"
+            className="bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass contrast-more:bg-background contrast-more:backdrop-blur-none reduced-transparency:bg-background reduced-transparency:backdrop-blur-none"
           />
         </Field>
         <Field>
@@ -40,7 +40,7 @@ export function SignupForm({
             type="email"
             placeholder="m@example.com"
             required
-            className="bg-background"
+            className="bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass contrast-more:bg-background contrast-more:backdrop-blur-none reduced-transparency:bg-background reduced-transparency:backdrop-blur-none"
           />
           <FieldDescription>
             We&apos;ll use this to contact you. We will not share your email
@@ -53,7 +53,7 @@ export function SignupForm({
             id="password"
             type="password"
             required
-            className="bg-background"
+            className="bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass contrast-more:bg-background contrast-more:backdrop-blur-none reduced-transparency:bg-background reduced-transparency:backdrop-blur-none"
           />
           <FieldDescription>
             Must be at least 8 characters long.
@@ -65,7 +65,7 @@ export function SignupForm({
             id="confirm-password"
             type="password"
             required
-            className="bg-background"
+            className="bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass contrast-more:bg-background contrast-more:backdrop-blur-none reduced-transparency:bg-background reduced-transparency:backdrop-blur-none"
           />
           <FieldDescription>Please confirm your password.</FieldDescription>
         </Field>

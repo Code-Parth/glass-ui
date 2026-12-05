@@ -1552,6 +1552,22 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: undefined,
     },
+    "glass-material-example": {
+      name: "glass-material-example",
+      title: "Glass Material",
+      description: "",
+      type: "registry:example",
+      registryDependencies: ["button", "card", "dialog", "example", "field", "input"],
+      files: [
+        {
+          path: "registry/bases/base/examples/glass-material-example.tsx",
+          type: "registry:example",
+          target: "",
+        },
+      ],
+      categories: undefined,
+      meta: undefined,
+    },
     "button-group-example": {
       name: "button-group-example",
       title: "Button Group",
@@ -5382,6 +5398,22 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: undefined,
     },
+    "glass-material-example": {
+      name: "glass-material-example",
+      title: "Glass Material",
+      description: "",
+      type: "registry:example",
+      registryDependencies: ["button", "card", "dialog", "example", "field", "input"],
+      files: [
+        {
+          path: "registry/bases/aria/examples/glass-material-example.tsx",
+          type: "registry:example",
+          target: "",
+        },
+      ],
+      categories: undefined,
+      meta: undefined,
+    },
     "button-group-example": {
       name: "button-group-example",
       title: "Button Group",
@@ -9169,6 +9201,22 @@ export const Index: Record<string, Record<string, any>> = {
       files: [
         {
           path: "registry/bases/radix/examples/button-example.tsx",
+          type: "registry:example",
+          target: "",
+        },
+      ],
+      categories: undefined,
+      meta: undefined,
+    },
+    "glass-material-example": {
+      name: "glass-material-example",
+      title: "Glass Material",
+      description: "",
+      type: "registry:example",
+      registryDependencies: ["button", "card", "dialog", "example", "field", "input"],
+      files: [
+        {
+          path: "registry/bases/radix/examples/glass-material-example.tsx",
           type: "registry:example",
           target: "",
         },

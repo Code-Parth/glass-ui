@@ -17,7 +17,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/registry/new-york-v4/ui/table"
+} from "@/styles/radix-nova/ui/table"
 
 import { features, type TasksTableFeatures } from "./data-table-features"
 import { DataTablePagination } from "./data-table-pagination"

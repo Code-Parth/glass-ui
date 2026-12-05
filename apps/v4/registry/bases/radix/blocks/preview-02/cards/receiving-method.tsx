@@ -34,7 +34,7 @@ export function ReceivingMethod() {
         <CardDescription>Payout Preferences</CardDescription>
         <CardTitle>Receiving Method</CardTitle>
         <CardAction>
-          <Button variant="ghost" size="icon-sm" className="bg-muted">
+          <Button variant="ghost" size="icon-sm" className="bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass contrast-more:bg-muted contrast-more:backdrop-blur-none reduced-transparency:bg-muted reduced-transparency:backdrop-blur-none">
             <IconPlaceholder
               lucide="XIcon"
               tabler="IconX"

@@ -7,6 +7,7 @@ import {
 import { Button } from "@/registry/bases/base/ui/button"
 import {
   ButtonGroup,
+  ButtonGroupSeparator,
   ButtonGroupText,
 } from "@/registry/bases/base/ui/button-group"
 import {
@@ -46,6 +47,8 @@ export default function ButtonGroupExample() {
       <ButtonGroupBasic />
       <ButtonGroupWithInput />
       <ButtonGroupWithText />
+      <ButtonGroupWithSeparator />
+      <ButtonGroupDisabledStates />
       <ButtonGroupWithDropdown />
       <ButtonGroupWithSelect />
       <ButtonGroupWithIcons />
@@ -111,6 +114,57 @@ function ButtonGroupWithText() {
             placeholder="Type something here..."
             className="style-luma:border-border"
           />
+        </ButtonGroup>
+      </div>
+    </Example>
+  )
+}
+
+function ButtonGroupWithSeparator() {
+  return (
+    <Example title="With Separator">
+      <div className="flex flex-col gap-4">
+        <ButtonGroup>
+          <Button variant="secondary" size="sm">
+            Copy
+          </Button>
+          <ButtonGroupSeparator />
+          <Button variant="secondary" size="sm">
+            Paste
+          </Button>
+        </ButtonGroup>
+        <ButtonGroup>
+          <Button variant="outline">Archive</Button>
+          <ButtonGroupSeparator />
+          <Button variant="outline">Report</Button>
+          <ButtonGroupSeparator />
+          <Button variant="outline">Snooze</Button>
+        </ButtonGroup>
+      </div>
+    </Example>
+  )
+}
+
+function ButtonGroupDisabledStates() {
+  return (
+    <Example title="Disabled States">
+      <div className="flex flex-col gap-4">
+        <ButtonGroup>
+          <Button variant="outline" disabled>
+            Left
+          </Button>
+          <Button variant="outline" disabled>
+            Center
+          </Button>
+          <Button variant="outline" disabled>
+            Right
+          </Button>
+        </ButtonGroup>
+        <ButtonGroup>
+          <ButtonGroupText>Prefix</ButtonGroupText>
+          <Button variant="outline" disabled>
+            Action
+          </Button>
         </ButtonGroup>
       </div>
     </Example>

@@ -98,6 +98,25 @@ export const examples: Registry["items"] = [
     ],
   },
   {
+    name: "glass-material-example",
+    title: "Glass Material",
+    type: "registry:example",
+    registryDependencies: [
+      "button",
+      "card",
+      "dialog",
+      "example",
+      "field",
+      "input",
+    ],
+    files: [
+      {
+        path: "examples/glass-material-example.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "button-group-example",
     title: "Button Group",
     type: "registry:example",

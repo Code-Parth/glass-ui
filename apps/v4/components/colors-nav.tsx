@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation"
 import { cn } from "cn"
 
 import { getColors } from "@/lib/colors"
-import { ScrollArea, ScrollBar } from "@/registry/new-york-v4/ui/scroll-area"
+import { ScrollArea, ScrollBar } from "@/styles/radix-nova/ui/scroll-area"
 
 export function ColorsNav({
   className,

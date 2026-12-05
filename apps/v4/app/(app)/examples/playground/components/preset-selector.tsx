@@ -5,7 +5,7 @@ import { cn } from "cn"
 import { Check, ChevronsUpDown } from "lucide-react"
 import type { Popover as PopoverPrimitive } from "radix-ui"
 
-import { Button } from "@/registry/new-york-v4/ui/button"
+import { Button } from "@/styles/radix-nova/ui/button"
 import {
   Command,
   CommandEmpty,
@@ -14,12 +14,12 @@ import {
   CommandItem,
   CommandList,
   CommandSeparator,
-} from "@/registry/new-york-v4/ui/command"
+} from "@/styles/radix-nova/ui/command"
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/registry/new-york-v4/ui/popover"
+} from "@/styles/radix-nova/ui/popover"
 
 import { type Preset } from "../data/presets"
 

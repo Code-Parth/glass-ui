@@ -66,7 +66,7 @@ export function PartTool({
       )}
     >
       <div className="flex min-w-0 items-center gap-2 px-3 py-2">
-        <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-background text-muted-foreground">
+        <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass contrast-more:bg-background contrast-more:backdrop-blur-none reduced-transparency:bg-background reduced-transparency:backdrop-blur-none text-muted-foreground">
           <IconPlaceholder
             lucide="SettingsIcon"
             tabler="IconSettings"
@@ -95,7 +95,7 @@ export function PartTool({
                 <div className="text-xs font-medium text-muted-foreground">
                   Input
                 </div>
-                <pre className="max-h-32 overflow-auto rounded-md bg-background p-2 text-xs leading-relaxed">
+                <pre className="max-h-32 overflow-auto rounded-md bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass contrast-more:bg-background contrast-more:backdrop-blur-none reduced-transparency:bg-background reduced-transparency:backdrop-blur-none p-2 text-xs leading-relaxed">
                   {formatValue(input)}
                 </pre>
               </div>
@@ -105,7 +105,7 @@ export function PartTool({
                 <div className="text-xs font-medium text-muted-foreground">
                   Output
                 </div>
-                <pre className="max-h-40 overflow-auto rounded-md bg-background p-2 text-xs leading-relaxed">
+                <pre className="max-h-40 overflow-auto rounded-md bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass contrast-more:bg-background contrast-more:backdrop-blur-none reduced-transparency:bg-background reduced-transparency:backdrop-blur-none p-2 text-xs leading-relaxed">
                   {formatValue(output)}
                 </pre>
               </div>

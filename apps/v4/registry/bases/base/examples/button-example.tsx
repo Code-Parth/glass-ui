@@ -15,6 +15,7 @@ export default function ButtonExample() {
       <ButtonIconLeft />
       <ButtonIconOnly />
       <ButtonInvalidStates />
+      <ButtonDisabledStates />
       <ButtonExamples />
     </ExampleWrapper>
   )
@@ -871,6 +872,32 @@ function ButtonIconOnly() {
             phosphor="ArrowRightIcon"
             remixicon="RiArrowRightLine"
           />
+        </Button>
+      </div>
+    </Example>
+  )
+}
+
+
+function ButtonDisabledStates() {
+  return (
+    <Example title="Disabled States">
+      <div className="flex flex-wrap items-center gap-2">
+        <Button disabled>Default</Button>
+        <Button variant="secondary" disabled>
+          Secondary
+        </Button>
+        <Button variant="outline" disabled>
+          Outline
+        </Button>
+        <Button variant="ghost" disabled>
+          Ghost
+        </Button>
+        <Button variant="destructive" disabled>
+          Destructive
+        </Button>
+        <Button variant="link" disabled>
+          Link
         </Button>
       </div>
     </Example>

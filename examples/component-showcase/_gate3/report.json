@@ -1,0 +1,81 @@
+{
+  "browser": "Chromium (google-chrome headless)",
+  "nested": [
+    {
+      "name": "dialog-open",
+      "ok": true,
+      "theme": "light",
+      "viewport": "1440x900"
+    },
+    {
+      "name": "sheet-open",
+      "ok": true,
+      "theme": "light",
+      "viewport": "1440x900"
+    },
+    {
+      "name": "dropdown-open",
+      "ok": true,
+      "theme": "light",
+      "viewport": "1440x900"
+    },
+    {
+      "name": "select-open",
+      "ok": true,
+      "theme": "light",
+      "viewport": "1440x900"
+    }
+  ],
+  "mobile": [
+    {
+      "route": "button-example",
+      "viewport": "390x844",
+      "theme": "light",
+      "ok": true
+    },
+    {
+      "route": "dialog-example",
+      "viewport": "390x844",
+      "theme": "light",
+      "ok": true
+    },
+    {
+      "route": "tabs-example",
+      "viewport": "390x844",
+      "theme": "light",
+      "ok": true
+    },
+    {
+      "route": "sidebar-example",
+      "viewport": "390x844",
+      "theme": "light",
+      "ok": true
+    }
+  ],
+  "profiling": [
+    {
+      "route": "glass-material-example",
+      "blurNodes": 49,
+      "domContentLoaded": 384,
+      "loadEvent": 837
+    },
+    {
+      "route": "sidebar-example",
+      "blurNodes": 2,
+      "domContentLoaded": 610,
+      "loadEvent": 1015
+    },
+    {
+      "route": "dialog-example",
+      "blurNodes": 5,
+      "domContentLoaded": 362,
+      "loadEvent": 703
+    },
+    {
+      "route": "command-example",
+      "blurNodes": 7,
+      "domContentLoaded": 545,
+      "loadEvent": 994
+    }
+  ]
+}

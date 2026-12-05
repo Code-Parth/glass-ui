@@ -3,8 +3,8 @@ import { type Column, type RowData } from "@tanstack/react-table"
 import { cn } from "cn"
 import { Check, PlusCircle } from "lucide-react"
 
-import { Badge } from "@/registry/new-york-v4/ui/badge"
-import { Button } from "@/registry/new-york-v4/ui/button"
+import { Badge } from "@/styles/radix-nova/ui/badge"
+import { Button } from "@/styles/radix-nova/ui/button"
 import {
   Command,
   CommandEmpty,
@@ -13,13 +13,13 @@ import {
   CommandItem,
   CommandList,
   CommandSeparator,
-} from "@/registry/new-york-v4/ui/command"
+} from "@/styles/radix-nova/ui/command"
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/registry/new-york-v4/ui/popover"
-import { Separator } from "@/registry/new-york-v4/ui/separator"
+} from "@/styles/radix-nova/ui/popover"
+import { Separator } from "@/styles/radix-nova/ui/separator"
 
 import { type TasksTableFeatures } from "./data-table-features"
 
