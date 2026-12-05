@@ -11,7 +11,7 @@ This is a preparation plan. No component has been converted yet. Validate the vi
 | Path | Role |
 | --- | --- |
 | `examples/glass-cursor-reference/` | Standalone reference copy of the original cursor and its glass layers, not a registry component. |
-| `apps/v4/registry/bases/` | Component registries for Base UI, Radix and React Aria. Inspect the relevant source and its registration before changing a component. |
+| `apps/v4/registry/bases/` | Component registries for Base UI, Radix, React Aria, and UI SDK. Inspect the relevant source and its registration before changing a component. |
 | `apps/v4/registry/styles/` and `apps/v4/registry/styles.tsx` | Style definitions and registry configuration to inspect when deciding how glass is distributed. |
 | `apps/v4/styles/` | Generated, gitignored styles. Change their sources, not generated output. |
 | `apps/v4/scripts/build-registry.mts` | Registry generation pipeline. |
@@ -70,13 +70,13 @@ Recorded so migration can proceed. Revisit before publishing.
 | Topic | Working choice |
 | --- | --- |
 | Library / distribution | Keep converting this repository in place as an installable glass-styled shadcn registry. Final package name and public URL remain open. |
-| Bases | Convert Base UI, Radix and Aria in lockstep where files exist. Release support for Aria is still a separate publish decision. |
+| Bases | Convert Base UI, Radix, Aria, and UI SDK in lockstep where files exist. UI SDK inherits glass via shared `cn-*` style maps; release support for Aria / UI SDK is still a separate publish decision. |
 | Material | Frosted glass with cool translucent tint, backdrop blur, inset highlight/bevel via `shadow-glass` / `shadow-glass-raised`, and hairline `glass-border`. Clearer surfaces for fields; stronger frost for dialogs; primary actions keep a tinted primary mix for affordance. |
 | Tokens | Semantic CSS variables in `apps/v4/app/glass-tokens.css` (`--glass-tint`, `--glass-tint-strong`, `--glass-tint-subtle`, `--glass-border`, `--glass-highlight`, `--glass-opaque`, `--glass-overlay`, `--glass-blur`, `--glass-blur-strong`, shadow tokens). Mapped into Tailwind via `@theme inline`. |
 | Fallbacks | `reduced-transparency` and `contrast-more` variants force opaque surfaces; `supports-backdrop-filter:` gates blur. No SVG displacement in the baseline. |
 | Consumer CSS | Installable components inline Tailwind from style maps; consumers still need the glass CSS variables (and the two custom variants) in their theme. Document beside init instructions before release. |
 | Browsers | Chromium is the verification browser in this environment. Safari and Firefox remain unchecked until available; record skips per component. |
-| First release scope | Converted `bases/{base,radix,aria}` UI (checklist §§1–6) + shared style maps + tokens. Block page scaffolds glassified. Docs/site chrome on `styles/radix-nova`. `new-york-v4` UI/blocks/charts glass-aligned (first cut). Templates include `--glass-*`. |
+| First release scope | Converted `bases/{base,radix,aria,ui-sdk}` UI (checklist §§1–6) + shared style maps + tokens. Block page scaffolds glassified (including UI SDK previews). Docs/site chrome on `styles/radix-nova`. `new-york-v4` UI/blocks/charts glass-aligned (first cut). Templates include `--glass-*`. |
 | Consumer theme | Required `--glass-*` vars + `reduced-transparency` / `contrast-more` variants — see `docs/glass-ui-consumer-theme.md`. |
 | Refraction | Deferred. Cursor SVG filter stays reference-only. |
 | Publish | Not in this PR. Gate 5 procedure recorded; publish only when explicitly requested. |
@@ -84,7 +84,7 @@ Recorded so migration can proceed. Revisit before publishing.
 ## Decisions still open
 
 - Final library name and public distribution URL.
-- Whether Aria ships in the first published release.
+- Whether Aria and/or UI SDK ship in the first published release.
 - Exact frosted vs clearer balance after broader visual review.
 - Safari / Firefox sign-off and mobile viewport pass for release.
 - Whether optional refraction is worth its compatibility and performance costs.

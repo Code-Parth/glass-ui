@@ -30,7 +30,7 @@ export function FrontDoor() {
         </CardAction>
       </CardHeader>
       <CardContent>
-        <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-lg bg-muted bg-[repeating-linear-gradient(45deg,transparent,transparent_10px,var(--border)_10px,var(--border)_11px)]">
+        <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-lg bg-glass-tint-subtle supports-backdrop-filter:backdrop-blur-glass contrast-more:bg-muted contrast-more:backdrop-blur-none reduced-transparency:bg-muted reduced-transparency:backdrop-blur-none bg-[repeating-linear-gradient(45deg,transparent,transparent_10px,var(--border)_10px,var(--border)_11px)]">
           <Badge variant="destructive" className="absolute top-2 right-2">
             Live
           </Badge>

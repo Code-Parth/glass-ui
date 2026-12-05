@@ -4,7 +4,7 @@ Status check of **documentation completeness** and **surfaces still not glass**.
 
 ## Already converted (checklist)
 
-All **64** inventory components under `apps/v4/registry/bases/{base,radix,aria}/ui` are marked done (with `n/a` where a base has no file). Showcases exist under `examples/component-showcase/<component>/`.
+All inventory components under `apps/v4/registry/bases/{base,radix,aria}/ui` are marked done (with `n/a` where a base has no file). **UI SDK** (`bases/ui-sdk`) was merged from upstream main: its UI uses the same `cn-*` glass style maps, and its preview block scaffolds are glassified. Showcases exist under `examples/component-showcase/<component>/` (shared across bases; UI SDK-specific showcase capture is optional follow-up).
 
 Shared material lives in:
 
@@ -44,7 +44,7 @@ Glassified shells include `site-header`, `command-menu`, `mobile-nav`, `docs-toc
 
 ### B. Block page scaffolds — **done (this pass)**
 
-Batch restyle across `bases/{base,radix,aria}/blocks`: decorative `bg-muted` / `bg-muted/50` / page `bg-background` → glass tint + blur with contrast / reduced-transparency fallbacks. Interactive `hover:` / `aria-expanded:` variants left alone.
+Batch restyle across `bases/{base,radix,aria,ui-sdk}/blocks`: decorative `bg-muted` / `bg-muted/50` / page `bg-background` → glass tint + blur with contrast / reduced-transparency fallbacks. Interactive `hover:` / `aria-expanded:` variants left alone.
 
 ### C. `new-york-v4` registry — **done (this pass, first cut)**
 

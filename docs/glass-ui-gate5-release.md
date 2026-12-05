@@ -8,8 +8,8 @@ Preparation record for the glass conversion. **Do not publish** until explicitly
 
 - Semantic glass tokens: `apps/v4/app/glass-tokens.css`
 - Shared style maps: `apps/v4/registry/styles/style-*.css`
-- UI components under `apps/v4/registry/bases/{base,radix,aria}/ui` per checklist Sections 1–6
-- Composed blocks that inherit those UI components (verified Gate 4; scaffolds glassified in remaining-work pass)
+- UI components under `apps/v4/registry/bases/{base,radix,aria,ui-sdk}/ui` per checklist Sections 1–6 (UI SDK inherits shared glass style maps)
+- Composed blocks that inherit those UI components (verified Gate 4; scaffolds glassified including UI SDK previews)
 - Showcases: `examples/component-showcase/`
 - Verification: Gates 3–4 docs
 
@@ -49,6 +49,7 @@ Preparation record for the glass conversion. **Do not publish** until explicitly
 
 - Base UI and Radix: primary targets, kept aligned.
 - Aria: converted where files exist; release inclusion TBD.
+- UI SDK: merged from upstream; glass via shared style maps + glassified preview scaffolds; release inclusion TBD (`@ui-sdk/react` / `@ui-sdk/core`, `@layer ui-sdk` in consumer CSS).
 - Missing: Aria `menubar` / `navigation-menu`; Radix+Aria `toast`.
 
 ## 3. Checks run (this environment)

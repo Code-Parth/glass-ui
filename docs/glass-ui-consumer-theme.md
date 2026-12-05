@@ -67,8 +67,9 @@ Copy from `apps/v4/app/glass-tokens.css`, or paste:
 
 ## Install tips
 
-1. Init / add components from the glass-enabled registry style (for example `base-vega`), not a non-glass legacy style, so `button` and peers keep frosted variants.
+1. Init / add components from the glass-enabled registry style (for example `base-vega` or `ui-sdk-vega`), not a non-glass legacy style, so `button` and peers keep frosted variants.
 2. Prefer `style: "vega"` (or the chosen glass style) in `components.json` when adding from local JSON so the CLI does not remap to New York solids.
 3. Without these variables, utilities like `bg-glass-tint` fall back poorly; blur still gates on `supports-backdrop-filter`.
+4. For the **UI SDK** base, keep `@layer ui-sdk;` as the first line of the consumer CSS (before `@import "tailwindcss"`), and install `@ui-sdk/react` + `@ui-sdk/core`.
 
 See also `docs/glass-ui-conversion.md` and Gate 5 notes in `docs/glass-ui-gate5-release.md`.

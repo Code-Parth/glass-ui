@@ -43,6 +43,7 @@ Custom classes still present in block sources (Base scan; Radix/Aria similar):
 | Source | Contents (approx.) | First-release scope |
 | --- | --- | --- |
 | `apps/v4/registry/bases/{base,radix,aria}` | Converted UI + blocks + examples | **In scope** |
+| `apps/v4/registry/bases/ui-sdk` | Upstream UI SDK base; glass via shared `cn-*` maps + glassified preview scaffolds | **In scope** (merged from main; publish inclusion TBD) |
 | `apps/v4/registry/styles/style-*.css` | Shared glass `cn-*` maps | **In scope** |
 | `apps/v4/registry/new-york-v4/` | Legacy parallel UI (~61), blocks (~27), charts (~70), examples (~239) | **Glass-aligned (first cut)** in remaining-work pass — UI surfaces + block/chart scaffolds; site chrome moved off this tree onto `styles/radix-nova` |
 | Charts | Base-family `chart` UI converted; NY charts inherit glassified NY `chart` UI + scaffold pass | Base chart **in**; NY charts **partially glass** |
