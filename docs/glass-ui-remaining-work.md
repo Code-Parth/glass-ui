@@ -4,7 +4,14 @@ Status check of **documentation completeness** and **surfaces still not glass**.
 
 ## Already converted (checklist)
 
-All inventory components under `apps/v4/registry/bases/{base,radix,aria}/ui` are marked done (with `n/a` where a base has no file). **UI SDK** (`bases/ui-sdk`) was merged from upstream main: its UI uses the same `cn-*` glass style maps, and its preview block scaffolds are glassified. Showcases exist under `examples/component-showcase/<component>/` (shared across bases; UI SDK-specific showcase capture is optional follow-up).
+All inventory components under `apps/v4/registry/bases/{base,radix,aria,ui-sdk}/ui` are marked done in the checklist (with `n/a` where a base has no file). **UI SDK** glass work on `dev`:
+
+- Shared `cn-*` style maps already frosted buttons/cards/dialogs/menus/etc.
+- Inline solids in UI SDK TSX synced to Base glass (`attachment`, `calendar`, `field`, `message`, `message-scroller`, `resizable`, `scroll-area`, `sidebar`, `table`, `tabs`, `toast`, `tooltip`, …)
+- Preview/block scaffolds glassified like the other bases
+- Showcases under `examples/component-showcase/` remain shared; optional UI SDK-specific captures can follow
+
+UI SDK still lacks `direction` / `sonner` files (n/a).
 
 Shared material lives in:
 
