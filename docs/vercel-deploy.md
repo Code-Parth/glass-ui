@@ -10,12 +10,11 @@ Custom domain: **`registry.glass-ui.codeparth.dev`**
 | --- | --- |
 | Git branch | `main-glass-ui` |
 | Framework | Next.js |
-| Root Directory | **empty** (repo root) so workspace filters work |
+| Root Directory | **`apps/v4`** (recommended; matches Turbo detection) |
 | Node | 22.x (match `.nvmrc`) |
-| Include files outside Root | N/A when Root is empty |
-| Install / Build | from root `vercel.json` (`pnpm` + Bun, then `pnpm --filter=v4 build`) |
+| Install / Build | from `apps/v4/vercel.json` (cds to monorepo root, installs Bun, builds packages + v4) |
 
-`apps/v4`’s `build` script already runs `registry:build` then `next build`.
+If Root Directory is left empty, root `vercel.json` is used instead (same commands without `cd ../..`).
 
 ## Environment variables (Production + Preview)
 

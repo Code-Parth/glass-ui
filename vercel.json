@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
-  "installCommand": "corepack enable && pnpm install && npm i -g bun",
-  "buildCommand": "pnpm build:packages && pnpm --filter=v4 build"
+  "installCommand": "corepack enable && pnpm install && curl -fsSL https://bun.sh/install | bash",
+  "buildCommand": "export BUN_INSTALL=\"$HOME/.bun\" && export PATH=\"$BUN_INSTALL/bin:$PATH\" && pnpm run build:packages && pnpm --filter=v4 build"
 }
