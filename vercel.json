@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "installCommand": "corepack enable && pnpm install && npm i -g bun",
+  "buildCommand": "pnpm build:packages && pnpm --filter=v4 build"
+}
