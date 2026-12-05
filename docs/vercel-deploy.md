@@ -20,18 +20,23 @@ If Root Directory is left empty, root `vercel.json` is used instead (same comman
 
 ### Memory-safe build notes (8 GB Vercel default)
 
-The registry app is large enough that a default `next build` can OOM (SIGKILL → missing `.next/routes-manifest.json`). In-repo mitigations:
+The registry app is large enough that a default Next 16 Turbopack `next build` can OOM (SIGKILL → missing `.next/routes-manifest.json`). Turbopack keeps the whole module graph resident; on this app that peaks past the Hobby/Pro Basic 8 GB ceiling even with the FS-cache write disabled.
 
-- `NODE_OPTIONS=--max-old-space-size=6144` in `vercel.json` buildCommand
+In-repo mitigations:
+
+- Production build uses `next build --webpack` (streams the graph; fits 8 GB). Dev stays on Turbopack.
+- `experimental.turbopackFileSystemCacheForBuild: false` when `VERCEL=1` (if Turbopack is used again)
+- `NODE_OPTIONS=--max-old-space-size=4096` in `vercel.json` buildCommand (leave headroom for the build agent; do not raise to 8 GB)
 - `experimental.webpackMemoryOptimizations` + `cpus: 1` on Vercel
 - Webpack filesystem cache disabled when `VERCEL=1`
-- ESLint skipped during `next build`
 
 Optional dashboard env (not required if using `vercel.json`):
 
 ```bash
-NODE_OPTIONS=--max-old-space-size=6144
+NODE_OPTIONS=--max-old-space-size=4096
 ```
+
+If webpack builds still OOM, switch the project Build Machine to Enhanced (16 GB) or Elastic via `vercel project update glass-ui --build-machine enhanced` (Pro+).
 
 ## Environment variables (Production + Preview)
 
